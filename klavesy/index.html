@@ -519,7 +519,7 @@ let pv=[];const hush=()=>{pv.forEach(clearTimeout);pv=[];$('i-play').textContent
 $('i-play').onclick=()=>{if(pv.length)return hush();audio();const n=melody(im.tr[$('i-track').value].n).n.filter(x=>x.t<im.bar*8),k=60000/im.bpm;$('i-play').textContent='Zastavit';
  pv=n.map(x=>setTimeout(()=>sound(x.m,x.d*k/1000),x.t*k));pv.push(setTimeout(hush,im.bar*8*k))};$('i-track').onchange=hush;
 $('i-save').onclick=()=>{const o={id:'moje-'+Date.now().toString(36),t:$('i-name').value.trim()||'Moje písnička',bpm:im.bpm,m:undefined};
- const T=im.tr[$('i-track').value],{q,...M}=melody(T.n,$('i-easy').checked,im.bar);Object.assign(o,M,backing(im,T,q));fingers(o.n);hush();
+ const T=im.tr[$('i-track').value],{q,...M}=melody(T.n,$('i-easy').checked,im.bar);Object.assign(o,M,backing(im,T,q));fingers(o.n);const le=lefty(im,T,q);if(le)o.le=le;hush();
  own.push(o);S.push(mine(o));if(!keep())alertSave=1;$('imp').hidden=true;location.hash=o.id};
 let alertSave=0;
 /*FIN*/
@@ -533,6 +533,10 @@ function fingers(n){const L=[];for(const x of[...n].sort((a,b)=>a.t-b.t||a.m-b.m
  for(let i=1;i<top.length;i++){const fr=top[i].t-top[i-1].t>=2;B=[1,2,3,4,5].map(g=>{let b=null;B.forEach(([c,p],j)=>{const v=c+cost(top[i-1].m,top[i].m,j+1,g,fr)+st(i,g);if(!b||v<b[0])b=[v,p,g]});return[b[0],[...b[1],b[2]]]})}
  const F=B.reduce((a,b)=>b[0]<a[0]?b:a)[1];
  L.forEach((l,i)=>{let g=F[i],prev=l.at(-1);prev.f=g;for(let j=l.length-2;j>=0;j--){const w=di(prev.m)-di(l[j].m);g=Math.max(j+1,g-Math.max(1,Math.min(w,4)));l[j].f=g;prev=l[j]}});return n}
+/* Skutečná levá ruka z MIDI, když ji soubor má. Prstoklad je zrcadlově podle D, aby seděly černé klávesy */
+function lefty(im,T,q){const H=im.tr.find(t=>t!=T&&/^(lev|left|l\.?h\.?$)/i.test(flat(t.name||'')));if(!H)return null;
+ const n=[];for(const x of H.n){const t=q.map(x.t+.05);if(t==null)continue;n.push({t:Math.max(0,Math.round((t-.05)*100)/100),m:124-(x.m+q.sh),d:Math.round(x.d*100)/100,f:0})}
+ if(!n.length)return null;fingers(n);return n.sort((a,b)=>a.t-b.t).map(x=>[x.t,124-x.m,x.d,x.f])}
 /*ENDFIN*/
 /*OBK*/
 /* Obkreslování not: zápis přesně tak, jak je na papíře. s = pořadí na osnově (C4 = 28), a = znaménko u noty */
@@ -624,6 +628,7 @@ $('c-save').onclick=()=>{const{out}=akordy($('c-txt').value);if(!out.length){$('
 const FL={48:5,50:4,52:4,53:2,55:1,57:1};
 function left(s){const o=[],add=(m,t,d,part,f)=>o.push({m,t,d,f,part,l:1});
  if(s.ch){for(const[t,,q,d]of s.ch){const m=q>=7?36+q:48+q;add(m,t,d-.1,s.len.findIndex(([a,z])=>t>=a&&t<z),m<45?5:m<48?4:m<50?3:m<53?2:1)}return o}
+ if(s.le){for(const[t,m,d,f]of s.le){const p=s.len.findIndex(([a,z])=>t>=a-.01&&t<z-.01);if(p>=0)add(m,t,d,p,f)}return o}
  if(s.lh){const lo=Math.min(...s.n.map(n=>n.m))<57;for(const[t,q]of s.lh){const p=s.len.findIndex(([a,z])=>t>=a&&t<z);if(p>=0){const m=q>8||lo&&q>4?q+36:q+48;add(m,t,s.m||4,p,m<47?5:m<50?4:m<52?3:m<53?2:1)}}return o}
  if(s.own){s.len.forEach(([a,z],part)=>{for(let t=a;t<z;t+=4){const w=Array(12).fill(0);let any=0;for(const n of s.n){const x=Math.min(n.t+n.d,t+4)-Math.max(n.t,t);if(x>0){w[n.m%12]+=x;any=1}}if(!any)continue;
    let b=-1,q=0;for(let c=0;c<12;c++)for(const k of[4,3]){const v=w[c]*1.2+w[(c+k)%12]+w[(c+7)%12]-([1,3,6,8,10].includes(c)?.6:0);if(v>b){b=v;q=c}}
