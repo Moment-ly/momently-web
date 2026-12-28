@@ -80,8 +80,8 @@ h1,h2,p{margin:0}
 #list li.no{padding:18px 0;color:var(--soft)}#list #back2{width:auto;display:block;color:#fff;border-radius:99px;padding:8px 20px;font-weight:600}
 #bar2{display:flex;gap:8px;margin:20px auto 0;width:calc(100% - var(--l) - var(--r));max-width:760px}#bar2 label{flex:1;display:flex;align-items:center;gap:10px;border-radius:99px;padding:0 6px 0 16px;height:50px}#bar2 input{flex:1;height:48px;border:0;background:none;color:#fff;font:inherit;font-size:17px;outline:0}#bar2 input::placeholder{color:#ffffffc4}#bar2 label:focus-within{outline:3px solid var(--hit)}#clr{width:40px}#edit{border-radius:99px;padding:0 18px;font-weight:600}#edit[aria-pressed=true]{background:#fff;color:var(--ink)}
 #cho h2{margin-top:0}#cho p{margin:0 0 16px}#cho textarea#c-txt{height:auto;min-height:120px;border-radius:22px;padding:12px 16px;line-height:1.6;resize:vertical}#cho textarea::placeholder{color:#ffffff80}#cho .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px}#c-see:empty,#c-err:empty{display:none}#c-see b{display:inline-block;margin:0 6px 6px 0;padding:3px 11px;border-radius:99px;background:#ffffff26;font-weight:600}#c-err{color:#ffe588;font-weight:500;margin:14px 0 0!important}#c-save{padding:0 28px}#cho details{margin-top:18px}#cho summary{min-height:44px;line-height:44px;cursor:pointer;font-weight:500}#cho details p{margin:0}
-#fam p{margin:0 0 16px}#fam-go{padding:0 28px}#fam-m{color:#ffe588;font-weight:500;margin:14px 0 0!important}#fam-m:empty{display:none}#fam h2{margin-top:0}
-#cho,#fam,#add{margin:18px auto calc(28px + var(--b));padding:24px 20px;border-radius:30px;width:calc(100% - var(--l) - var(--r));max-width:760px}
+#obs h2{margin-top:0}#obs p{margin:0 0 16px}#fam p{margin:0 0 16px}#fam-go,#o-open{padding:0 28px}#fam-m{color:#ffe588;font-weight:500;margin:14px 0 0!important}#fam-m:empty{display:none}#fam h2{margin-top:0}
+#cho,#obs,#fam,#add{margin:18px auto calc(28px + var(--b));padding:24px 20px;border-radius:30px;width:calc(100% - var(--l) - var(--r));max-width:760px}
 #add h2{font-size:26px;line-height:1.1}#add p{margin:8px 0 16px;max-width:52ch}
 #add button{padding:10px 24px;font-weight:600;min-height:50px}
 #cho label,#fam label,#add label{display:block;margin:0 0 14px;font-weight:500}
@@ -102,6 +102,9 @@ h1,h2,p{margin:0}
 <button class="main" id="c-save">Uložit a hrát</button><p id="c-err" role="status"></p>
 <details><summary>Jak akordy psát</summary><p>Rozumím českým i anglickým značkám: C, Ami nebo Am, G7, Fmaj7, Dsus4, F#mi, Es, C/E. B znamená české B, tedy klávesu vedle A. Kde je akord kratší nebo delší, připiš počet dob: C:2 G:2. Opakování řádku zapíšeš na konec jako 2x. Když vložíš i text písničky, řádky bez akordů přeskočím.</p></details>
 </div></section>
+<section id="obs" class="glass"><h2>Obkresli noty</h2>
+<p>Máš obrázek not a neumíš je číst? Klepej na osnovu tam, kde na obrázku vidíš puntíky. Appka z toho udělá padající noty s čísly prstů.</p>
+<button class="main" id="o-open">Začít obkreslovat</button></section>
 <section id="add" class="glass"><div>
 <h2>Přidej si vlastní písničku</h2>
 <p>Nahraj soubor MIDI (.mid). Hvězdička označuje stopu, která vypadá jako melodie. Poslechni si ji, a když to není ona, vyber jinou. Noty zůstanou jen v tomhle telefonu.</p>
@@ -123,7 +126,7 @@ h1,h2,p{margin:0}
 @media (orientation:landscape) and (max-height:500px){
 #home:not([hidden]){display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0 18px;align-items:start;max-width:1000px;margin:auto;padding:0 var(--r) 0 var(--l)}
 .top{grid-row:1/9;position:sticky;top:0;padding:calc(14px + var(--t)) 0 0}.top h1{font-size:36px}.top p{font-size:16px;margin:4px 0 12px}#pic{margin-top:16px;border-radius:18px}
-#les,#bar2,#tabs,#list,#add,#fam,#cho{grid-column:2}#bar2{width:100%;margin:12px 0 0}#les{width:100%;margin:calc(12px + var(--t)) 0 0;padding:16px 20px}#tabs{margin:12px 0 0;max-width:100%}#list,#add,#fam,#cho{width:100%}#pic{margin-top:14px}.row2 button{min-height:44px;padding:6px 16px}
+#les,#bar2,#tabs,#list,#add,#fam,#cho,#obs{grid-column:2}#bar2{width:100%;margin:12px 0 0}#les{width:100%;margin:calc(12px + var(--t)) 0 0;padding:16px 20px}#tabs{margin:12px 0 0;max-width:100%}#list,#add,#fam,#cho,#obs{width:100%}#pic{margin-top:14px}.row2 button{min-height:44px;padding:6px 16px}
 }
 </style>
 <main id="prog" hidden>
@@ -139,6 +142,36 @@ h1,h2,p{margin:0}
 <section class="glass" id="p-num"></section>
 <section class="glass"><h2>Poslední čtyři týdny</h2><div id="p-cal"></div></section>
 <section class="glass" id="p-bad"></section>
+</main>
+<main id="obk" hidden>
+<style>
+#obk{position:fixed;inset:0;z-index:30;overflow:auto;-webkit-overflow-scrolling:touch;background:color-mix(in srgb,var(--base) 62%,#0b0508);padding:calc(8px + var(--t)) 0 calc(20px + var(--b));user-select:none;-webkit-user-select:none}
+#obk>*{max-width:900px;margin-left:auto;margin-right:auto}
+.ob{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px;margin-top:10px;align-items:center}
+.ob button,.ob select{border-radius:14px;background:#ffffff24;min-width:46px;min-height:46px;padding:4px 12px;font:inherit;font-size:16px;font-weight:600;color:#fff;border:0}
+.ob select{flex:1 1 90px;min-width:0}.ob select option{color:#260a0d}
+.ob button[aria-pressed=true]{background:#ffd02e;color:#260a0d}.ob button:disabled{opacity:.35}
+.ob button.main{color:var(--ink);padding:4px 24px}.ob .gr{flex:1 1 0;display:grid;place-items:center;padding:2px}
+.ob input{flex:1 1 180px;min-width:0;height:46px;font:inherit;font-size:16px;padding:0 16px;border:1px solid #ffffff59;border-radius:99px;background:#2b000a59;color:#fff}
+#o-img{margin:10px 12px 0;height:22vh;min-height:130px;overflow:auto;border-radius:16px;background:#fff}#o-img img{display:block;width:100%;max-width:none}
+#o-st{display:flex;margin-top:10px;background:#fffaf5;height:262px;position:relative}
+#o-sc{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}#o-sc::-webkit-scrollbar{display:none}
+#o-pad{flex:none;width:104px;touch-action:none;background:#ffd02e47;border-left:2px dashed #260a0d55;cursor:crosshair}
+#o-st svg{display:block}#o-kb{display:block;width:100%;height:40px;margin-top:0!important}
+#o-msg{padding:8px 16px 0;min-height:34px;font-weight:500}
+@media (orientation:landscape) and (max-height:500px){#o-img{height:46vh}}
+</style>
+<div class="ob"><button id="o-x" aria-label="Zavřít">✕</button><select id="o-load" aria-label="Písnička"></select><button id="o-pic">Fotka</button><button id="o-zoom" hidden>Zvětšit</button><input type="file" id="o-file" accept="image/*" hidden></div>
+<div id="o-img" hidden><img alt="Tvůj obrázek not"></div>
+<div id="o-st"><div id="o-sc"></div><div id="o-pad" role="button" aria-label="Sem klepej noty"></div></div>
+<canvas id="o-kb"></canvas>
+<p id="o-msg" role="status"></p>
+<div class="ob" id="o-dur"></div>
+<div class="ob"><button id="o-dot">Tečka</button><button id="o-rest">Pauza</button><button id="o-ch">Dvě noty pod sebou</button><button id="o-tie">Oblouček</button></div>
+<div class="ob"><button data-a="1">♯ křížek</button><button data-a="-1">♭ béčko</button><button data-a="0">♮ odrážka</button></div>
+<div class="ob"><select id="o-key" aria-label="Křížky a béčka na začátku řádku"></select><select id="o-bar" aria-label="Takt"><option value="4">Takt 4/4</option><option value="3">Takt 3/4 nebo 6/8</option><option value="2">Takt 2/4</option><option value="0">Bez taktů</option></select></div>
+<div class="ob"><button id="o-back">Smazat poslední</button><button id="o-ins" hidden>Vložit za ni</button><button id="o-end" hidden>Hotovo s opravou</button><button id="o-play">Přehrát</button><button id="o-new">Začít znovu</button></div>
+<div class="ob"><input type="text" id="o-name" maxlength="60" placeholder="Název" aria-label="Název"><select id="o-bpm" aria-label="Tempo"><option value="60">Pomalé tempo</option><option value="85" selected>Střední tempo</option><option value="110">Rychlejší tempo</option><option value="140">Rychlé tempo</option></select><button class="main" id="o-save">Uložit a hrát</button></div>
 </main>
 <main id="free" hidden>
 <style>
@@ -486,9 +519,99 @@ let pv=[];const hush=()=>{pv.forEach(clearTimeout);pv=[];$('i-play').textContent
 $('i-play').onclick=()=>{if(pv.length)return hush();audio();const n=melody(im.tr[$('i-track').value].n).n.filter(x=>x.t<im.bar*8),k=60000/im.bpm;$('i-play').textContent='Zastavit';
  pv=n.map(x=>setTimeout(()=>sound(x.m,x.d*k/1000),x.t*k));pv.push(setTimeout(hush,im.bar*8*k))};$('i-track').onchange=hush;
 $('i-save').onclick=()=>{const o={id:'moje-'+Date.now().toString(36),t:$('i-name').value.trim()||'Moje písnička',bpm:im.bpm,m:undefined};
- const T=im.tr[$('i-track').value],{q,...M}=melody(T.n,$('i-easy').checked,im.bar);Object.assign(o,M,backing(im,T,q));hush();
+ const T=im.tr[$('i-track').value],{q,...M}=melody(T.n,$('i-easy').checked,im.bar);Object.assign(o,M,backing(im,T,q));fingers(o.n);hush();
  own.push(o);S.push(mine(o));if(!keep())alertSave=1;$('imp').hidden=true;location.hash=o.id};
 let alertSave=0;
+/*FIN*/
+/* Prstoklad: nejlevnější cesta, malé posuny ruky a palec mimo černé klávesy */
+function fingers(n){const L=[];for(const x of[...n].sort((a,b)=>a.t-b.t||a.m-b.m)){const l=L.at(-1);if(l&&Math.abs(l[0].t-x.t)<.03)l.push(x);else L.push([x])}
+ const D=[0,0,1,1,2,3,3,4,4,5,5,6],di=m=>D[m%12]+7*Math.floor(m/12),bl=m=>[1,3,6,8,10].includes(m%12);
+ const cost=(a,b,f,g,free)=>{let w=di(b)-di(a),k,cr,c;if(a==b)return f==g?0:3;if(w<0){w=-w;k=f-g;cr=f==1&&g>1&&g<5}else{k=g-f;cr=g==1&&f>1&&f<5}
+  if(k>0)c=Math.abs(w-k)*(w>k?1:1.6)+(w-k>2?2*(w-k-2):0);else if(cr&&w<=2)c=3.2;else c=6+w*.5;return c*(free?.55:1)};
+ const top=L.map(l=>l.at(-1)),st=(i,g)=>(bl(top[i].m)&&(g==1||g==5)?1.5:0)+(L[i].length>1?2.5*Math.abs(g-Math.min(5,1+di(top[i].m)-di(L[i][0].m))):0);if(!top.length)return n;
+ let B=[1,2,3,4,5].map(g=>[st(0,g),[g]]);
+ for(let i=1;i<top.length;i++){const fr=top[i].t-top[i-1].t>=2;B=[1,2,3,4,5].map(g=>{let b=null;B.forEach(([c,p],j)=>{const v=c+cost(top[i-1].m,top[i].m,j+1,g,fr)+st(i,g);if(!b||v<b[0])b=[v,p,g]});return[b[0],[...b[1],b[2]]]})}
+ const F=B.reduce((a,b)=>b[0]<a[0]?b:a)[1];
+ L.forEach((l,i)=>{let g=F[i],prev=l.at(-1);prev.f=g;for(let j=l.length-2;j>=0;j--){const w=di(prev.m)-di(l[j].m);g=Math.max(j+1,g-Math.max(1,Math.min(w,4)));l[j].f=g;prev=l[j]}});return n}
+/*ENDFIN*/
+/*OBK*/
+/* Obkreslování not: zápis přesně tak, jak je na papíře. s = pořadí na osnově (C4 = 28), a = znaménko u noty */
+const SHARP=[3,0,4,1,5,2,6];
+function pitches(E,key,bar){let t=0,al={},nb=bar||1e9;const out=[];for(const e of E){if(t>=nb-1e-6){al={};while(nb<=t+1e-6)nb+=bar}
+  out.push({t,d:e.d,tie:e.tie,m:e.p.map(({s,a})=>{if(a!=null)al[s]=a;const i=s%7,k=key>0&&SHARP.slice(0,key).includes(i)?1:key<0&&SHARP.slice(7+key).includes(i)?-1:0;return 12*(Math.floor(s/7)+1)+[0,2,4,5,7,9,11][i]+(al[s]??k)})});t+=e.d}return out}
+function compose(E,key,bar){const n=[];let last=[],end=0;for(const x of pitches(E,key,bar)){end=x.t+x.d;const cur=[];for(const m of x.m){const p=x.tie&&last.find(l=>l.m==m);if(p){p.d+=x.d;cur.push(p)}else{const o={m,t:x.t,d:x.d};n.push(o);cur.push(o)}}last=cur}
+ const P=(bar||4)*4,len=[],by=new Map();for(const x of n){const k=Math.floor(x.t/P+1e-6);if(!by.has(k)){by.set(k,len.length);len.push([k*P,k*P+P])}x.part=by.get(k);x.f=0}return{n,len,m:bar==3?3:undefined}}
+/*ENDOBK*/
+{const LS=20,H=262,Y0=H/2+LS*2,y=s=>Y0-(s-30)*LS/2,INK='#260a0d',SMIN=25,SMAX=42;
+let D,cur,sel=-1,dur=1,dot=0,acc=null,rest=0,cho=0,tie=0,pvT=[],zoom=100,gh=null;
+const blank=()=>({name:'',key:0,bar:4,bpm:85,E:[]});try{D=JSON.parse(localStorage.getItem('klavesy-obkres'))}catch(e){}if(!D?.E)D=blank();cur=D.E.length;
+const store=()=>{try{localStorage.setItem('klavesy-obkres',JSON.stringify(D))}catch(e){}};
+const line=(x1,y1,x2,y2,w,c=INK)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/>`;
+const staff5=(a,b)=>[30,32,34,36,38].map(s=>line(a,y(s),b,y(s),1.4,'#260a0d99')).join('');
+const lead=(x,s)=>{let h='';for(let k=28;k>=s;k-=2)h+=line(x-17,y(k),x+17,y(k),1.6);for(let k=40;k<=s;k+=2)h+=line(x-17,y(k),x+17,y(k),1.6);return h};
+/* tvar noty podle délky */
+function glyph(x,p,d,col,yy=y){const b=[4,2,1,.5,.25].find(k=>d>=k-1e-6)||.25,dt=d>b+1e-6,S=p.map(q=>q.s),hi=Math.max(...S),lo=Math.min(...S),up=(hi+lo)/2<34;let h='';
+ for(const q of p){h+=(yy==y?lead(x,q.s):'')+`<ellipse cx="${x}" cy="${yy(q.s)}" rx="12.500" ry="8.800" transform="rotate(-20 ${x} ${yy(q.s)})" fill="${b>=2?'none':col}" stroke="${col}" stroke-width="${b>=2?3:1}"/>`;if(dt)h+=`<circle cx="${x+20}" cy="${yy(q.s)-(q.s%2?0:LS/4)}" r="3.200" fill="${col}"/>`;if(q.a!=null)h+=`<text x="${x-20}" y="${yy(q.s)+8}" font-size="25" text-anchor="middle" fill="${col}" font-family="system-ui">${{1:'♯','-1':'♭',0:'♮'}[q.a]}</text>`}
+ if(b<4){const sx=up?x+11.5:x-11.5,a=yy(up?lo:hi),z=up?yy(hi)-58:yy(lo)+58;h+=line(sx,a,sx,z,2.6,col);for(let i=0;i<(b==.5?1:b==.25?2:0);i++){const f=z+(up?1:-1)*i*13,g=up?1:-1;h+=`<path d="M${sx} ${f}q3 ${g*12} 13 ${g*18}q5 ${g*8} 0 ${g*16}q0 ${-g*14} -13 ${-g*18}z" fill="${col}"/>`}}return h}
+function pause(x,d,col){const b=[4,2,1,.5,.25].find(k=>d>=k-1e-6)||.25,dt=d>b+1e-6,c=y(34);let h;
+ if(b>=2)h=`<rect x="${x-10}" y="${b==4?y(36):c-LS/2}" width="20" height="${LS/2}" fill="${col}"/>`;else if(b==1)h=`<path d="M${x-5} ${c-28}l11 15q-9 8 2 20q-14 -3 -8 12q-13 -14 1 -18l-10 -13q9 -8 4 -16z" fill="${col}"/>`;
+ else{h=line(x+8,c-14,x-1,c+(b==.5?18:28),2.6,col);for(let i=0;i<(b==.5?1:2);i++)h+=`<circle cx="${x-6-i*3}" cy="${c-10+i*14}" r="4.500" fill="${col}"/><path d="M${x-6-i*3} ${c-6+i*14}q9 5 ${14} -7" stroke="${col}" stroke-width="2.500" fill="none"/>`}
+ return h+(dt?`<circle cx="${x+18}" cy="${c-5}" r="3.200" fill="${col}"/>`:'')}
+const need=()=>dur*(dot?1.5:1);
+function draw(){const sc=$('o-sc'),E=D.E;let x=66,h='';h+=`<path d="${CLEFG}" transform="translate(8 ${y(30)}) scale(${LS/250} ${-LS/250})" fill="${INK}"/>`;
+ const ks=D.key>0?[38,35,39,36,33,37,34].slice(0,D.key):[34,37,33,36,32,35,31].slice(0,-D.key);for(const s of ks){h+=`<text x="${x}" y="${y(s)+9}" font-size="27" text-anchor="middle" fill="${INK}" font-family="system-ui">${D.key>0?'♯':'♭'}</text>`;x+=13}x+=22;
+ let t=0,no=1,bs=0,bad=[];const X=[];const barAt=()=>{const w=t-bs;if(D.bar&&w>=D.bar-1e-6){const er=w>D.bar+1e-6;if(er)bad.push(no);h+=line(x-8,y(38),x-8,y(30),er?4:1.8,er?'#d92a2f':INK);no++;h+=`<text x="${x-2}" y="16" font-size="13" fill="#260a0d99" font-family="system-ui">${no}</text>`;bs=t;x+=20}};
+ E.forEach((e,i)=>{x+=e.p.some(q=>q.a!=null)?16:0;const c=i==sel?'#c2410c':INK;if(i==sel)h+=`<rect x="${x-24}" y="22" width="48" height="${H-30}" rx="12" fill="#ffd02e80"/>`;
+  h+=e.p.length?glyph(x,e.p,e.d,c):pause(x,e.d,c);if(e.tie&&i){const a=X[i-1],s=Math.min(...e.p.map(q=>q.s)),v=y(s)+15;h+=`<path d="M${a+4} ${v}Q${(a+x)/2} ${v+16} ${x-4} ${v}" stroke="${INK}" stroke-width="2.500" fill="none"/>`}
+  X.push(x);if(cur==i+1&&cur<E.length&&sel<0)h+=line(x+21,30,x+21,H-14,3,'#c2410c');t+=e.d;x+=34+Math.min(26,e.d*13);barAt()});
+ const w=Math.max(x+10,sc.clientWidth);sc.innerHTML=`<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}">${staff5(0,w)}${h}</svg>`;sc.X=X;
+ if(sel<0)sc.scrollLeft=cur>=E.length?w:Math.max(0,(X[cur-1]||0)-sc.clientWidth/2);
+ $('o-pad').innerHTML=`<svg width="104" height="${H}" viewBox="0 0 104 ${H}">${staff5(0,104)}${gh!=null?(rest?'':glyph(52,[{s:gh,a:acc}],need(),'#c2410c')):`<text x="52" y="20" text-anchor="middle" font-size="14" font-weight="600" fill="${INK}" font-family="Outfit,system-ui">${rest?'klepni':'klepej sem'}</text>`}</svg>`;
+ $('o-dur').innerHTML=[4,2,1,.5,.25].map(d=>`<button class="gr" data-d="${d}" aria-pressed="${dur==d}" aria-label="${{4:'celá',2:'půlová',1:'čtvrťová',.5:'osminová',.25:'šestnáctinová'}[d]} nota"><svg width="44" height="50" viewBox="0 0 44 82">${glyph(20,[{s:30,a:null}],d,dur==d?INK:'#ffffff',()=>68)}</svg></button>`).join('');
+ for(const[i,v]of[['o-dot',dot],['o-rest',rest],['o-ch',cho],['o-tie',tie]])$(i).setAttribute('aria-pressed',!!v);document.querySelectorAll('#obk [data-a]').forEach(b=>b.setAttribute('aria-pressed',acc===+b.dataset.a));
+ $('o-back').disabled=!E.length;$('o-back').textContent=sel>=0?'Smazat označenou':'Smazat poslední';$('o-ins').hidden=sel<0;$('o-end').hidden=sel<0&&cur>=E.length;$('o-key').value=D.key;$('o-bar').value=D.bar;$('o-bpm').value=D.bpm;if($('o-name')!=document.activeElement)$('o-name').value=D.name;
+ const nn=E.filter(e=>e.p.length).length,left=D.bar?D.bar-(t-bs):0,cz=v=>String(Math.round(v*100)/100).replace('.',',');
+ $('o-msg').textContent=sel>=0?'Oprava: klepni vpravo na jinou výšku nebo změň délku.':bad.length?`Takt ${bad.slice(0,4).join(', ')} je delší, než má být. Zkontroluj délky not.`:!E.length?'Dole nejdřív nastav křížky a takt podle začátku řádku. Pak vyber tvar noty a klepni vpravo na stejné místo jako na obrázku.':D.bar&&t>bs?`${nn} not. Takt ${no}: chybí ještě ${cz(left)} ${left==1?'doba':'doby'}.`:`${nn} not. Teď začíná takt ${no}.`;
+ keys()}
+/* klávesa, která patří k ukazované notě */
+let hot=[];function keys(){const c=$('o-kb'),W=c.clientWidth,h=40,d=Math.min(3,devicePixelRatio||1);if(!W)return;c.width=W*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);const ws=[];for(let m=55;m<=84;m++)if(![1,3,6,8,10].includes(m%12))ws.push(m);const w=W/ws.length;
+ ws.forEach((m,i)=>{g.fillStyle=hot.includes(m)?'#ffd02e':'#fffaf5';g.fillRect(i*w+.5,0,w-1,h);if(hot.includes(m)||m%12==0){g.fillStyle=INK;g.font='600 12px Outfit,sans-serif';g.textAlign='center';g.fillText(nm(m),i*w+w/2,h-6)}});
+ ws.forEach((m,i)=>{if([0,2,5,7,9].includes(m%12)&&m<84){g.fillStyle=hot.includes(m+1)?'#ffb800':INK;g.fillRect(i*w+w*.68,0,w*.64,h*.6)}})}
+const upd=()=>{store();draw()};
+function put(s){const E=D.E,q=s==null?null:{s,a:acc};
+ if(sel>=0){const e=E[sel];if(q){if(cho&&e.p.length){if(!e.p.some(z=>z.s==s))e.p.push(q)}else e.p=[q]}else e.p=[];e.tie=0}
+ else if(cho&&q&&cur>0&&E[cur-1].p.length){if(!E[cur-1].p.some(z=>z.s==s))E[cur-1].p.push(q);cho=0}
+ else{E.splice(cur,0,{p:q?[q]:[],d:need(),...(tie&&q&&cur>0?{tie:1}:{})});cur++;tie=0}
+ acc=null;rest=0;const i=sel>=0?sel:cur-1,x=pitches(E,D.key,D.bar)[i];hot=x.m;if(x.m.length){audio();x.m.forEach(m=>sound(m,Math.min(1.2,.3+x.d*.5)))}upd()}
+const pad=$('o-pad'),at=e=>{const r=pad.getBoundingClientRect();return Math.max(SMIN,Math.min(SMAX,Math.round((Y0-(e.clientY-r.top))/(LS/2))+30))};
+const show1=s=>{gh=s;hot=pitches([...D.E.slice(0,sel>=0?sel:cur),{p:[{s,a:acc}],d:1}],D.key,D.bar).at(-1).m;const k=D.E;draw();$('o-msg').textContent='Tón '+hot.map(nm).join(', ')+'. Posuň prst, když to není ono, a pusť.'};
+pad.onpointerdown=e=>{e.preventDefault();stopP();if(rest)return put(null);try{pad.setPointerCapture(e.pointerId)}catch(x){}show1(at(e))};
+pad.onpointermove=e=>{if(gh!=null){const s=at(e);if(s!=gh)show1(s)}};
+pad.onpointerup=()=>{if(gh==null)return;const s=gh;gh=null;put(s)};pad.onpointercancel=()=>{gh=null;draw()};
+$('o-sc').onclick=e=>{const X=$('o-sc').X||[],x=e.clientX-$('o-sc').getBoundingClientRect().left+$('o-sc').scrollLeft;let b=-1,d=24;X.forEach((v,i)=>{if(Math.abs(v-x)<d){d=Math.abs(v-x);b=i}});if(b<0||b==sel){sel=-1;cho=0}else{sel=b;cho=0;const q=D.E[b],k=[4,2,1,.5,.25].find(k=>q.d>=k-1e-6)||.25;dur=k;dot=q.d>k+1e-6?1:0;hot=pitches(D.E,D.key,D.bar)[b].m}draw()};
+$('o-dur').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;dur=+b.dataset.d;dot=0;if(sel>=0)D.E[sel].d=need();upd()};
+$('o-dot').onclick=()=>{dot=dot?0:1;if(sel>=0)D.E[sel].d=need();upd()};
+$('o-rest').onclick=()=>{if(sel>=0)return put(null);rest=0;put(null)};
+$('o-ch').onclick=()=>{cho=cho?0:1;draw();if(cho)$('o-msg').textContent='Klepni druhou notu. Přidá se k '+(sel>=0?'označené.':'poslední.')};
+$('o-tie').onclick=()=>{if(sel>0){const e=D.E[sel];e.tie=e.tie?0:1;return upd()}tie=tie?0:1;draw();if(tie)$('o-msg').textContent='Další nota se spojí s předchozí, nebude se hrát znovu. Dej ji na stejné místo.'};
+document.querySelectorAll('#obk [data-a]').forEach(b=>b.onclick=()=>{const v=+b.dataset.a;if(sel>=0&&D.E[sel].p.length){const p=D.E[sel].p;p.forEach(q=>q.a=q.a===v?null:v);return upd()}acc=acc===v?null:v;draw()});
+$('o-back').onclick=()=>{const i=sel>=0?sel:cur-1;if(i<0)return;D.E.splice(i,1);if(D.E[0]?.tie)D.E[0].tie=0;cur=sel>=0?D.E.length:i;sel=-1;upd()};
+$('o-ins').onclick=()=>{cur=sel+1;sel=-1;draw();$('o-msg').textContent='Nové noty se teď vkládají sem.'};$('o-end').onclick=()=>{sel=-1;cur=D.E.length;cho=0;draw()};
+const stopP=()=>{pvT.forEach(clearTimeout);pvT=[];$('o-play').textContent='Přehrát'};
+$('o-play').onclick=()=>{if(pvT.length)return stopP();const{n}=compose(D.E,D.key,D.bar);if(!n.length)return;audio();const k=60000/D.bpm,b=sel>=0?pitches(D.E,D.key,D.bar)[sel].t:0,z=n.filter(x=>x.t>=b-1e-6);$('o-play').textContent='Zastavit';
+ pvT=z.map(x=>setTimeout(()=>{sound(x.m,x.d*k/1000);hot=[x.m];keys()},(x.t-b)*k));pvT.push(setTimeout(stopP,Math.max(...z.map(x=>x.t+x.d-b))*k))};
+let sure=0;$('o-new').onclick=()=>{if(D.E.length&&!sure){sure=1;$('o-new').textContent='Opravdu smazat vše?';setTimeout(()=>{sure=0;$('o-new').textContent='Začít znovu'},3000);return}sure=0;$('o-new').textContent='Začít znovu';D=blank();sel=-1;cur=0;hot=[];list();upd()};
+$('o-key').innerHTML=[[0,'Bez křížků a béček']].concat([1,2,3,4,5].map(k=>[k,k+'× ♯ na začátku']),[1,2,3,4,5].map(k=>[-k,k+'× ♭ na začátku'])).map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+$('o-key').onchange=e=>{D.key=+e.target.value;upd()};$('o-bar').onchange=e=>{D.bar=+e.target.value;upd()};$('o-bpm').onchange=e=>{D.bpm=+e.target.value;store()};$('o-name').oninput=e=>{D.name=e.target.value;store()};
+const list=()=>{const L=own.filter(o=>o.tr);$('o-load').innerHTML=`<option value="">${D.id?'Upravuješ: '+esc(D.name):'Rozepsaná písnička'}</option>`+L.map(o=>`<option value="${o.id}">Upravit: ${esc(o.t)}</option>`).join('');$('o-load').value=''};
+$('o-load').onchange=e=>{const o=own.find(o=>o.id==e.target.value);if(!o)return;D={...JSON.parse(JSON.stringify(o.tr)),id:o.id,name:o.t};sel=-1;cur=D.E.length;list();upd()};
+$('o-pic').onclick=()=>$('o-file').click();let url;$('o-file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);$('o-img').firstElementChild.src=url;$('o-img').hidden=$('o-zoom').hidden=false};
+$('o-zoom').onclick=()=>{zoom=zoom>=300?100:zoom+100;$('o-img').firstElementChild.style.width=zoom+'%'};
+const shut=()=>{stopP();$('obk').hidden=true;document.body.style.overflow=''};
+$('o-open').onclick=()=>{$('obk').hidden=false;document.body.style.overflow='hidden';$('obk').scrollTop=0;list();draw()};$('o-x').onclick=shut;addEventListener('resize',()=>{if(!$('obk').hidden)draw()});
+$('o-save').onclick=()=>{const c=compose(D.E,D.key,D.bar);if(!c.n.length){$('o-msg').textContent='Nejdřív zapiš aspoň jednu notu.';return}fingers(c.n);
+ const old=own.findIndex(o=>o.id==D.id),o={id:old>=0?D.id:'moje-'+Date.now().toString(36),t:D.name.trim()||'Obkreslená písnička',bpm:D.bpm,...c,tr:{key:D.key,bar:D.bar,bpm:D.bpm,E:D.E}};
+ if(old>=0){own[old]=o;const i=S.findIndex(s=>s.id==o.id);S[i]=mine(o)}else{own.push(o);S.push(mine(o))}if(!keep())alertSave=1;D=blank();cur=0;sel=-1;store();shut();location.hash=o.id}}
 /* Formulář s akordy */
 const cSee=()=>{const{out,bad}=akordy($('c-txt').value),u=[...new Set(out.flat().map(c=>c.nm))];$('c-err').textContent='';
  $('c-see').innerHTML=u.map(x=>`<b>${esc(x)}</b>`).join('')+(bad.length?`<br>Nerozumím: ${esc([...new Set(bad)].slice(0,8).join(', '))}. ${out.length?'Přeskočím to.':''}`:'')};
@@ -819,7 +942,7 @@ function glow(now){const y0=H-R.h;fx=fx.filter(f=>now-f.t<520);for(const f of fx
   g.strokeStyle=`rgba(${c},${.9*(1-p)})`;g.lineWidth=3*(1-p)+.5;g.beginPath();g.ellipse(x,y0,8+k.w*.75*e,4+16*e,0,Math.PI,2*Math.PI);g.stroke();
   g.fillStyle=`rgba(255,255,255,${1-p})`;for(const[a,v]of f.s){const d=70*e*v;g.beginPath();g.arc(x+Math.sin(a)*d,y0-Math.cos(a)*d+26*p*p,2.4*(1-p)+.6,0,7);g.fill()}}}
 /* Notová osnova. Tvary klíčů: Noto Music, licence OFL */
-const CLEF={G:new Path2D('M314 801Q300 854 291 906Q282 958 282 1012Q282 1059 288 1100Q295 1142 307 1177Q320 1217 341 1252Q362 1288 386 1311Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524 1156Q534 1106 534 1049Q534 978 515 908Q496 837 460 775Q423 713 372 666L407 498Q422 500 432 501Q442 502 447 502Q508 502 556 468Q604 433 632 377Q661 321 661 254Q661 177 622 116Q582 54 503 25Q508 8 532 -117Q538 -147 541 -164Q544 -182 545 -195Q546 -208 546 -225Q546 -275 522 -314Q497 -354 456 -376Q414 -398 363 -398Q311 -398 271 -378Q231 -359 208 -324Q185 -290 185 -245Q185 -197 212 -165Q238 -133 287 -133Q329 -133 356 -164Q382 -194 382 -236Q382 -272 357 -299Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472 -320Q511 -275 511 -205Q511 -188 507 -160Q503 -131 493 -91Q483 -51 478 -25Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96 184Q50 266 50 361Q50 451 91 530Q132 609 192 675Q253 741 314 801ZM341 826Q364 838 390 870Q416 903 440 945Q464 987 479 1030Q494 1072 494 1106Q494 1142 483 1163Q472 1184 445 1184Q421 1184 398 1162Q376 1140 358 1104Q341 1067 331 1022Q321 977 321 930Q321 898 328 872Q334 846 341 826ZM495 55Q593 97 593 227Q593 270 571 306Q549 341 512 362Q475 383 429 383ZM398 379Q371 373 347 354Q323 334 308 306Q294 279 294 248Q294 223 307 196Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 302 151Q271 176 254 212Q236 247 236 287Q236 330 254 370Q271 410 302 442Q334 474 374 490L345 641Q229 547 174 456Q120 366 120 277Q120 212 154 156Q188 100 247 66Q306 31 380 31Q400 31 420 35Q441 39 464 45Z'),F:new Path2D('M50 123Q216 231 288 301Q336 348 373 408Q410 469 432 536Q453 603 453 669Q453 728 435 774Q417 819 383 845Q349 871 302 871Q284 871 264 867Q245 863 224 855Q181 839 158 814Q135 788 135 765Q135 756 143 752Q151 748 158 748Q168 748 183 752Q190 754 196 755Q203 756 210 756Q248 756 272 734Q296 711 296 674Q296 638 266 612Q236 586 195 586Q146 586 111 617Q76 648 76 697Q76 756 109 802Q142 848 198 874Q255 900 324 900Q400 900 460 867Q520 834 556 776Q591 719 591 646Q591 551 538 464Q511 419 476 379Q442 339 389 298Q336 256 256 208Q176 160 57 101ZM687 809Q710 809 726 793Q742 777 742 754Q742 731 726 716Q710 700 687 700Q664 700 648 716Q632 731 632 754Q632 777 648 793Q664 809 687 809ZM687 589Q710 589 726 573Q742 557 742 534Q742 511 726 496Q710 480 687 480Q664 480 648 496Q632 511 632 534Q632 557 648 573Q664 589 687 589Z')};
+const CLEFG='M314 801Q300 854 291 906Q282 958 282 1012Q282 1059 288 1100Q295 1142 307 1177Q320 1217 341 1252Q362 1288 386 1311Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524 1156Q534 1106 534 1049Q534 978 515 908Q496 837 460 775Q423 713 372 666L407 498Q422 500 432 501Q442 502 447 502Q508 502 556 468Q604 433 632 377Q661 321 661 254Q661 177 622 116Q582 54 503 25Q508 8 532 -117Q538 -147 541 -164Q544 -182 545 -195Q546 -208 546 -225Q546 -275 522 -314Q497 -354 456 -376Q414 -398 363 -398Q311 -398 271 -378Q231 -359 208 -324Q185 -290 185 -245Q185 -197 212 -165Q238 -133 287 -133Q329 -133 356 -164Q382 -194 382 -236Q382 -272 357 -299Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472 -320Q511 -275 511 -205Q511 -188 507 -160Q503 -131 493 -91Q483 -51 478 -25Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96 184Q50 266 50 361Q50 451 91 530Q132 609 192 675Q253 741 314 801ZM341 826Q364 838 390 870Q416 903 440 945Q464 987 479 1030Q494 1072 494 1106Q494 1142 483 1163Q472 1184 445 1184Q421 1184 398 1162Q376 1140 358 1104Q341 1067 331 1022Q321 977 321 930Q321 898 328 872Q334 846 341 826ZM495 55Q593 97 593 227Q593 270 571 306Q549 341 512 362Q475 383 429 383ZM398 379Q371 373 347 354Q323 334 308 306Q294 279 294 248Q294 223 307 196Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 302 151Q271 176 254 212Q236 247 236 287Q236 330 254 370Q271 410 302 442Q334 474 374 490L345 641Q229 547 174 456Q120 366 120 277Q120 212 154 156Q188 100 247 66Q306 31 380 31Q400 31 420 35Q441 39 464 45Z',CLEF={G:new Path2D(CLEFG),F:new Path2D('M50 123Q216 231 288 301Q336 348 373 408Q410 469 432 536Q453 603 453 669Q453 728 435 774Q417 819 383 845Q349 871 302 871Q284 871 264 867Q245 863 224 855Q181 839 158 814Q135 788 135 765Q135 756 143 752Q151 748 158 748Q168 748 183 752Q190 754 196 755Q203 756 210 756Q248 756 272 734Q296 711 296 674Q296 638 266 612Q236 586 195 586Q146 586 111 617Q76 648 76 697Q76 756 109 802Q142 848 198 874Q255 900 324 900Q400 900 460 867Q520 834 556 776Q591 719 591 646Q591 551 538 464Q511 419 476 379Q442 339 389 298Q336 256 256 208Q176 160 57 101ZM687 809Q710 809 726 793Q742 777 742 754Q742 731 726 716Q710 700 687 700Q664 700 648 716Q632 731 632 754Q632 777 648 793Q664 809 687 809ZM687 589Q710 589 726 573Q742 557 742 534Q742 511 726 496Q710 480 687 480Q664 480 648 496Q632 511 632 534Q632 557 648 573Q664 589 687 589Z')};
 const DIA=[0,0,1,1,2,3,3,4,4,5,5,6],bars=()=>song.own||song.id.startsWith('eliska')?0:song.id=='oda'||song.id=='ovcaci'?4:LH[song.id]?.[0]||4;
 function staff(now,nl){const{y,sp,two,h}=Q,x0=side.matches&&run?62:10,x1=W-(side.matches&&run?mic?160:122:10),w=x1-x0,hx=x0+sp*7.5,px=Math.max(40,sp*6);
  g.save();g.fillStyle='#fffaf5f2';rr(x0,y,w,h,16);g.fill();g.clip();const ink='#260a0d';
