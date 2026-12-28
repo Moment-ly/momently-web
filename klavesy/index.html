@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Klávesy">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="robots" content="noindex">
+<meta name="theme-color" id="tc" content="#5a0d1c">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <style>
@@ -57,7 +58,7 @@ h1,h2,p{margin:0}
 <div class="top"><div class="in">
 <h1>Klávesy</h1>
 <p>Polož iPhone na pultík, vyber melodii a hraj noty, které padají.</p>
-<div class="row2"><button id="go" class="glass"></button><button id="stat" class="glass">Pokrok</button></div>
+<div class="row2"><button id="go" class="glass"></button><button id="stat" class="glass">Pokrok</button><button id="fr" class="glass">Volné hraní</button></div>
 <svg id="pic" viewBox="0 0 700 150" aria-hidden="true"></svg>
 </div></div>
 <section id="les" class="glass">
@@ -117,6 +118,20 @@ h1,h2,p{margin:0}
 <section class="glass"><h2>Poslední čtyři týdny</h2><div id="p-cal"></div></section>
 <section class="glass" id="p-bad"></section>
 </main>
+<main id="free" hidden>
+<style>
+#free{height:100%;height:100dvh;display:flex;flex-direction:column;padding:calc(8px + var(--t)) 0 var(--b);overflow:hidden;user-select:none;-webkit-user-select:none;background:color-mix(in srgb,var(--base) 62%,#0b0508)}
+#free header{display:flex;align-items:center;gap:4px;margin:0 var(--r) 0 var(--l);padding:4px;border-radius:28px}#free h1{flex:1;font-size:19px;font-weight:600}
+#f-ch{text-align:center;padding:14px 16px 6px;min-height:104px}#f-ch b{display:block;font-size:46px;line-height:1.1;font-weight:700}#f-ch span{font-size:17px;color:var(--soft)}
+#fc{flex:1;width:100%;min-height:0;touch-action:none;display:block}
+#f-log{display:flex;gap:8px;overflow:hidden;justify-content:flex-end;padding:0 var(--r) 8px var(--l);min-height:38px}#f-log i{font-style:normal;flex:none;background:#ffffff1f;border-radius:99px;padding:4px 14px;font-size:15px}
+@media (orientation:landscape) and (max-height:500px){#f-ch{position:absolute;left:var(--l);top:calc(62px + var(--t));width:230px;text-align:left;padding:0}#f-ch b{font-size:36px}#f-log{position:absolute;right:0;top:calc(14px + var(--t));padding-right:calc(var(--r) + 12px);max-width:55%}}
+</style>
+<header class="glass"><button class="ic" id="f-back" aria-label="Zpět"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Volné hraní</h1></header>
+<div id="f-ch" role="status"><b></b><span></span></div>
+<div id="f-log"></div>
+<canvas id="fc" aria-label="Osnova a klaviatura"></canvas>
+</main>
 <main id="play" hidden>
 <style>
 #play{height:100%;height:100dvh;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none}
@@ -128,7 +143,7 @@ h1,h2,p{margin:0}
 #opts small{display:block;font-size:14px;font-weight:400;line-height:1.3;color:var(--soft)}
 #opts u{width:52px;height:32px;border-radius:99px;background:#0005;position:relative}#opts u::after{content:"";position:absolute;width:26px;height:26px;left:3px;top:3px;border-radius:99px;background:#fff;transition:transform .2s}
 #opts [aria-pressed=true] u{background:#ffc21a}#opts [aria-pressed=true] u::after{transform:translateX(20px)}
-#opts .main{display:block;text-align:center}
+#opts .main,#opts .pl{display:block;text-align:center;font-weight:600;color:inherit;text-decoration:none;border-radius:99px;padding:12px 16px;margin-top:10px;min-height:48px}#opts .pl{background:#ffffff2e;box-shadow:inset 0 1px 1px #ffffff80}
 #hud{position:relative;z-index:1;padding:calc(8px + var(--t)) max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px));pointer-events:none}
 #hud>*{pointer-events:auto}
 #bar{border-radius:28px;padding:6px}
@@ -158,18 +173,18 @@ h1,h2,p{margin:0}
 #bar{border-radius:26px;padding:5px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;flex:none}
 #bar .row{display:contents}
 #bar button{min-height:40px}
-#back{width:38px}#bar h2{flex:1 0 calc(100% - 46px);font-size:16px;padding-right:6px}
-#mic{flex:1}.seg{flex:1 0 100%}#opt{background:#2b000a4d}#tempo,#hand{flex:1}
+#back{width:38px}#opt{width:36px}#bar h2{flex:1 0 calc(100% - 86px);font-size:16px;padding-right:6px}
+#mic,#hand{flex:1 1 40%;order:3;padding:0 6px}.seg{flex:1 1 118px;order:4}#tempo{flex:0 0 58px!important;order:4;padding:0}.seg button{font-size:14px;padding:0 4px}#back,#bar h2,#opt{order:1}#bar #start{order:2;position:static;translate:none;flex:1 0 100%;min-height:46px;font-size:18px;padding:0}
 #parts{margin:0;padding:5px;border-radius:26px;flex-wrap:wrap;width:100%;overflow:visible;flex:none}
-#parts .pill{min-height:38px;padding:0 13px;flex:1 0 auto}#parts [data-p=demo]{flex:1 0 100%}#parts span{display:none}
+#parts .pill{min-height:38px;padding:0 13px;flex:1 0 auto}#parts span{display:none}
 #wrap{left:calc(210px + env(safe-area-inset-left,0px));right:env(safe-area-inset-right,0px)}
 #say{top:calc(var(--T) + 4px);font-size:16px;padding:4px 16px}#start{top:calc(var(--T) + 46px);min-height:52px}#cnt{top:calc(var(--T) + 8px);font-size:72px}#opt{border-radius:99px}
 #play.run #wrap{left:env(safe-area-inset-left,0px)}
 #play.run #hud{left:auto;right:env(safe-area-inset-right,0px);bottom:auto;width:auto;padding:calc(6px + var(--t)) 6px 0 0}
-#play.run #back,#play.run #name,#play.run .seg,#play.run #tempo,#play.run #hand{display:none}
-#play.run #bar{padding:3px}#play.run #mic{flex:none;background:none}
+#play.run #back,#play.run #name,#play.run .seg,#play.run #tempo,#play.run #hand{display:none}#parts .pill{padding:0 8px;font-size:14px}
+#play.run #bar{padding:3px}#play.run #mic{flex:none;background:none;color:#fff;box-shadow:none;padding:0 14px}
 #halt{width:46px;height:46px;top:calc(8px + var(--t));left:max(8px,env(safe-area-inset-left,0px))}
-#opts>div{gap:8px}#opts button{flex:1 1 100%;padding:5px 16px}#opts h2{display:none}
+#opts>div{gap:8px}#opts button{flex:1 1 100%;padding:5px 16px}#opts h2{display:none}#opts .main,#opts .pl{flex:1 1 40%;margin:0;min-height:44px;padding:9px 12px}
 .sheet{padding:10px 14px}.sheet>div{max-width:540px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.sheet h2{font-size:24px;margin:0}.sheet p{flex:1 0 100%}.sheet button{width:auto;flex:1 1 auto;margin:0;min-height:44px}
 }
 </style>
@@ -328,7 +343,7 @@ function left(s){const o=[],add=(m,t,d,part,f)=>o.push({m,t,d,f,part,l:1});
   const h=x.split('+');for(const c of h){add(N[c],t,L[0]/h.length,part,FL[N[c]]);t+=L[0]/h.length}}});return o}
 
 /* ---------- Uložené nastavení ---------- */
-let st={hand:'r',mode:'wait',speed:.75,stars:{},last:S[0].id,loop:false,acc:false,staff:true,days:{},err:{},wrong:{},les:null};
+let st={hand:'r',mode:'wait',speed:.75,stars:{},last:S[0].id,loop:false,acc:false,staff:true,mo:true,days:{},err:{},wrong:{},les:null};
 try{st={...st,...JSON.parse(localStorage.getItem('klavesy')||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem('klavesy',JSON.stringify(st))}catch(e){}};
 
@@ -346,7 +361,7 @@ function pic(){let h='<defs><linearGradient id="gb" x2="0" y2="1"><stop stop-col
  $('pic').innerHTML=h+'<rect x="14" y="50" width="672" height="5" fill="#3a0c12"/>'}
 let tab='';
 $('tabs').onclick=e=>{const g=e.target.dataset.g;if(g){tab=g;home()}};
-const theme=g=>{document.documentElement.dataset.th=g};
+const theme=g=>{const e=document.documentElement;e.dataset.th=g;$('tc').content=getComputedStyle(e).getPropertyValue('--base').trim()};
 const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const ago=n=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()-n);return d};
 const by=id=>S.find(s=>s.id==id);
@@ -385,7 +400,31 @@ function progress(){stop();micOff();$('home').hidden=$('play').hidden=true;$('pr
 $('stat').onclick=()=>location.hash='pokrok';
 $('p-back').onclick=()=>{history.replaceState(null,'','#');route()};
 
-function home(){stop();micOff();cs=null;$('play').hidden=$('prog').hidden=true;$('home').hidden=false;lessonCard();
+/* ---------- Volné hraní: názvy tónů a akordů ---------- */
+const CH=[['047',' dur'],['037',' moll'],['0'+'47a','7'],['047b',' maj7'],['037a',' moll7'],['036',' zmenšený'],['048',' zvětšený'],['057','sus4'],['027','sus2'],['04a','7'],['0369',' zmenšený7'],['07','5']];
+function chord(L){if(!L.length)return'';const p=[...new Set(L.map(m=>m%12))];if(p.length<2)return nm(L[0]);const bass=L[0]%12;
+ for(const r of[bass,...p.filter(x=>x!=bass)]){const k=p.map(x=>(x-r+12)%12).sort((a,b)=>a-b).map(x=>x.toString(16)).join(''),c=CH.find(x=>x[0]==k);if(c&&(p.length>2||r==bass))return CZ[r]+c[1]+(r!=bass?' / '+CZ[bass]:'')}
+ return L.map(nm).join(' ')}
+let fl=[],ft=0;
+function freeOn(){clearTimeout(ft);ft=setTimeout(()=>{const L=[...held].sort((a,b)=>a-b),c=chord(L);if(!c)return;$('f-ch').children[0].textContent=c;$('f-ch').children[1].textContent=L.map(m=>nm(m)).join(' · ');if(fl.at(-1)!=c){fl.push(c);fl=fl.slice(-12);$('f-log').innerHTML=fl.slice(0,-1).map(x=>`<i>${x}</i>`).join('')}},45)}
+function free(){stop();micOff();$('home').hidden=$('play').hidden=$('prog').hidden=true;$('free').hidden=false;theme('Moje');held.clear();fl=[];$('f-log').innerHTML='';$('f-ch').children[0].textContent='Hraj cokoli';$('f-ch').children[1].textContent=md.n?'Uvidíš název tónu nebo akordu.':'Dotkni se kláves, i několika najednou. S kabelem hraj na skutečné.';awake();requestAnimationFrame(freeDraw)}
+$('fr').onclick=()=>location.hash='volne';$('f-back').onclick=()=>{held.clear();history.replaceState(null,'','#');route()};
+const fc=$('fc'),fg=fc.getContext('2d');let FK={};
+function freeDraw(){if($('free').hidden)return;const W=fc.clientWidth,H=fc.clientHeight,d=Math.min(3,devicePixelRatio||1);if(fc.width!=Math.round(W*d)||fc.height!=Math.round(H*d)){fc.width=Math.round(W*d);fc.height=Math.round(H*d)}const g=fg;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+ const a=md.n?36:60,b=md.n?96:W>600?84:76,wh=[];for(let m=a;m<=b;m++)if(!black(m))wh.push(m);const w=W/wh.length,kh=Math.min(H*.42,md.n?Math.max(70,w*5.2):190),y0=H-kh;FK={};
+ wh.forEach((m,i)=>FK[m]={x:i*w,w});for(let m=a;m<=b;m++)if(black(m))FK[m]={x:FK[m-1].x+w*.69,w:w*.62,b:1};FK.y=y0;FK.h=kh;
+ const box=(x,y,w,h,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)};
+ for(const bl of[0,1])for(let m=a;m<=b;m++){const k=FK[m];if(!!k.b!=!!bl)continue;g.fillStyle=held.has(m)?'#ffd02e':k.b?'#260a0d':'#f4efe8';box(k.x+(k.b?0:.6),y0,k.w-(k.b?0:1.2),k.b?kh*.6:kh-3,[0,0,Math.min(10,k.w/3),Math.min(10,k.w/3)]);g.fill();if(!k.b&&(w>20||m%12==0)){g.fillStyle='#260a0d';g.font='600 '+(w>20?16:13)+'px Outfit,sans-serif';g.textAlign='center';g.fillText(nm(m),k.x+k.w/2,H-12)}}
+ const land=side.matches,sx=land?250:16,sw=W-sx-16,sp=Math.max(4,Math.min(11,(y0-24)/17)),top=(y0-sp*16)/2+sp*5.5;
+ if(y0>70){g.fillStyle='#fffaf5f2';box(sx,(y0-sp*16.5)/2,sw,sp*16.5,18);g.fill();const sys=[['G',top+sp*1.6],['F',top+sp*8.1]];
+  for(const[c,b]of sys){g.strokeStyle='#260a0d88';g.lineWidth=1;for(let i=0;i<5;i++){g.beginPath();g.moveTo(sx+10,b-i*sp);g.lineTo(sx+sw-10,b-i*sp);g.stroke()}g.save();g.translate(sx+12,b);g.scale(sp/250,-sp/250);g.fillStyle='#260a0d';g.fill(CLEF[c]);g.restore()}
+  let pv=null;for(const m of[...held].sort((a,b)=>a-b)){const gs=m>=60,[c,b]=sys[gs?0:1],p=DIA[m%12]+7*(Math.floor(m/12)-1)-(gs?30:18),y=b-p*sp/2,cx=sx+sw*.5+(pv!=null&&p-pv==1?sp*1.25:0);pv=p;g.strokeStyle='#260a0d';g.lineWidth=1.2;for(let q=-2;q>=p;q-=2){g.beginPath();g.moveTo(cx-sp,b-q*sp/2);g.lineTo(cx+sp,b-q*sp/2);g.stroke()}for(let q=10;q<=p;q+=2){g.beginPath();g.moveTo(cx-sp,b-q*sp/2);g.lineTo(cx+sp,b-q*sp/2);g.stroke()}
+   g.fillStyle=gs?'#d0201f':'#0b6fae';g.beginPath();g.ellipse(cx,y,sp*.68,sp*.5,-.35,0,7);g.fill();if(black(m)){g.font=`600 ${sp*2}px Outfit,sans-serif`;g.textAlign='center';g.fillText('♯',cx-sp*1.5,y+sp*.7)}}}
+ requestAnimationFrame(freeDraw)}
+const fp={};fc.addEventListener('pointerdown',e=>{const r=fc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top-FK.y;if(y<0)return;let q;for(const s in FK){const k=FK[s];if(k.w&&x>=k.x&&x<k.x+k.w){if(k.b){if(y<FK.h*.6){q=+s;break}}else q??=+s}}for(const s in FK){const k=FK[s];if(k.b&&x>=k.x&&x<k.x+k.w&&y<FK.h*.6)q=+s}if(q==null)return;e.preventDefault();fp[e.pointerId]=q;held.add(q);sound(q,.8);freeOn()});
+for(const t of['pointerup','pointercancel','pointerleave'])fc.addEventListener(t,e=>{if(fp[e.pointerId]!=null){held.delete(fp[e.pointerId]);delete fp[e.pointerId]}});
+
+function home(){stop();$('free').hidden=true;micOff();cs=null;$('play').hidden=$('prog').hidden=true;$('home').hidden=false;lessonCard();
  const l=S.find(s=>s.id==st.last)||S[0];
  $('go').textContent=(Object.keys(st.stars).length||l!=S[0]?'Pokračovat: ':'Začít: ')+l.t;
  const G=[...new Set(S.map(s=>s.g))];if(!G.includes(tab))tab=l.g;theme(tab);$('tabs').innerHTML=G.map(g=>`<button data-g="${g}" aria-pressed="${g==tab}">${g}</button>`).join('');
@@ -395,7 +434,7 @@ $('list').onclick=e=>{const d=e.target.closest('[data-d]');if(d){if(!d.dataset.s
  const b=e.target.closest('[data-s]');if(b)location.hash=b.dataset.s};
 $('go').onclick=()=>location.hash=(S.find(s=>s.id==st.last)||S[0]).id;
 $('back').onclick=()=>{history.replaceState(null,'','#');route()};
-function route(){const s=by(location.hash.slice(1));cs=null;s?open(s):location.hash=='#pokrok'?progress():home()}
+function route(){const s=by(location.hash.slice(1));cs=null;s?open(s):location.hash=='#pokrok'?progress():location.hash=='#volne'?free():home()}
 addEventListener('hashchange',route);
 
 /* ---------- Zvuk ---------- */
@@ -434,8 +473,8 @@ function expect(){let H={},off={};const X=new Float32Array(2048),win=X.map((_,i)
   for(const n of want){const c=n.m%12;if(ms<(off[c]||0))continue;if([n.m,n.m+12,n.m-12].some(up)){off[c]=ms+200;want.filter(x=>x.m%12==c).forEach(hit)}}
   for(const k in A){if(ms<(off[k%12]||0))H[k]=[];else{(H[k]??=[]).push(A[k]);if(H[k].length>8)H[k].shift()}}}}
 /*END*/
-let mic=null;const md={n:0,a:null};
-function micOff(){if(mic){mic.s.getTracks().forEach(t=>t.stop());clearInterval(mic.i);mic.src.disconnect();mic=null;sess('playback')}label()}
+let mic=null;const md={n:0,a:null,o:null,nm:'Klávesy',e:''};
+function micOff(){if(mic){mic.s.getTracks().forEach(t=>t.stop());clearInterval(mic.i);mic.src.disconnect();mic=null;sess('playback');size()}label()}
 async function micOn(){
  try{sess('play-and-record');const c=audio(),s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
   if($('play').hidden){s.getTracks().forEach(t=>t.stop());return}
@@ -444,23 +483,44 @@ async function micOn(){
   const two=()=>st.hand=='b'&&(run=='wait'||run=='time');
   const d=detector((m,strong)=>{if(!two())return noteOn(m,'mic',strong);if(strong&&run=='wait'){const t=performance.now();setTimeout(()=>{if(two()&&run=='wait'&&okT<t-250){const w=cur();miss(w);say('Ještě ne, hledej '+names(w))}},350)}});let q=0;
   mic={s,src,i:setInterval(()=>{a.getFloatTimeDomainData(b);const now=performance.now(),m=d(b,c.sampleRate,now);if(two()){a2.getFloatTimeDomainData(b2);ex(b2,c.sampleRate,now,new Set(notes.map(n=>n.m)),run=='wait'?(pos>-.6?cur():[]):notes.filter(n=>!n.hit&&!n.miss&&Math.abs((pos-n.t)/bps()-.1)<.28),n=>{good(n);pos=run=='wait'?Math.max(pos,n.t):pos;okT=now;say('')})}if(m!=null){$('mic').textContent='Slyším '+nm(m);q=0}else if(++q>30)$('mic').textContent='Poslouchám'},22)};
-  $('mic').setAttribute('aria-pressed',true);$('mic').textContent='Poslouchám';say(st.acc?'Nasaď si sluchátka, ať neslyším doprovod.':'Zahraj cokoli. Vpravo nahoře uvidíš, co slyším.',4000)
+  $('mic').setAttribute('aria-pressed',true);$('mic').textContent='Poslouchám';size();say(st.acc?'Nasaď si sluchátka, ať neslyším doprovod.':'Zahraj cokoli. Vpravo nahoře uvidíš, co slyším.',4000)
  }catch(e){micOff();say(e&&e.name=='NotFoundError'?'Nenašel jsem žádný mikrofon. Hraj zatím na displeji.':'Mikrofon není povolený. Povol ho pro tuhle stránku v nastavení Safari. Zatím hraj na displeji.',9000)}}
-$('mic').onclick=async()=>{if(mic)return micOff();if(md.n)return say('Klávesy jsou připojené, mikrofon nepotřebuješ.');
- if(navigator.requestMIDIAccess){await midiOn();if(md.n)return;say('Klávesy nevidím. Zkontroluj kabel a jestli jsou zapnuté. Zatím zkusím mikrofon.',6000)}micOn()};
+$('mic').onclick=async()=>{if(mic)return micOff();if(md.n)return conn();
+ if(!hasMidi())return micOn();say('Hledám klávesy…',4000);await midiOn();if(md.n)say('Klávesy jsou připojené. Hraj.');else{say('');conn()}};
 
 /* ---------- Klávesy přes MIDI (prohlížeč s Web MIDI, Safari ho nemá) ---------- */
-function label(){$('mic').setAttribute('aria-pressed',!!md.n);$('mic').textContent=md.n?'Klávesy ✓':navigator.requestMIDIAccess?'Připojit':'Mikrofon'}
-async function midiOn(){try{md.a??=await navigator.requestMIDIAccess();md.a.onstatechange=bind;bind()}catch(e){md.n=0}}
-function bind(){const was=md.n,I=[...md.a.inputs.values()].filter(i=>i.state!='disconnected');md.n=I.length;I.forEach(i=>i.onmidimessage=e=>{const[c,m,v]=e.data;if((c&240)==144&&v>0&&!$('play').hidden)noteOn(m,'midi')});
- if(md.n&&mic)micOff();if(!mic)label();if(md.n&&!was){st.midi=1;save();if(!$('play').hidden)say('Klávesy jsou připojené. Hraj.')}else if(was&&!md.n&&!$('play').hidden)say('Klávesy se odpojily.',5000)}
-if(st.midi&&navigator.requestMIDIAccess)midiOn();label();
+const hasMidi=()=>!!(navigator.requestMIDIAccess||window.midiweb),virt=p=>/midiweb|network|session|iac|bus \d/i.test(p.name||''),real=()=>!!(md.n||mic);
+function label(){$('mic').setAttribute('aria-pressed',!!md.n);$('mic').textContent=md.n?md.nm+' ✓':hasMidi()?'Připojit':'Mikrofon'}
+async function midiOn(){for(let i=0;i<8&&!navigator.requestMIDIAccess;i++)await new Promise(r=>setTimeout(r,150));
+ try{md.a??=await navigator.requestMIDIAccess();md.a.onstatechange=bind;bind();md.e=''}catch(e){md.n=0;md.e=e?.name=='NotAllowedError'?'deny':'none';label()}}
+function linked(p){const was=md.n;md.n=1;md.nm=/casio/i.test(p?.name||'')?'Casio':'Klávesy';if(mic)micOff();label();if(!was){st.midi=1;save();size();if(!$('play').hidden)say('Klávesy jsou připojené. Hraj.')}}
+function bind(){const live=p=>p.state!='disconnected',I=[...md.a.inputs.values()].filter(live),O=[...md.a.outputs?.values()||[]].filter(p=>live(p)&&!virt(p));
+ I.forEach(p=>p.onmidimessage=e=>midiIn(e,p));if(O[0]&&md.o!=O[0]){md.o=O[0];try{md.o.send([0xC1,0])}catch(e){}}if(!O[0])md.o=null;
+ const k=I.find(p=>!virt(p));if(k)linked(k);else if(md.n){md.n=0;held.clear();label();size();if(!$('play').hidden)say('Klávesy se odpojily.',5000)}else label()}
+const held=new Set();
+function midiIn(e,p){const[c,m,v]=e.data,k=c&240;if(k!=144&&k!=128)return;if(k==144&&v>0){if(!md.n)linked(p);held.add(m);if(!$('free').hidden)freeOn();else if(!$('play').hidden)keyIn(m)}else held.delete(m)}
+/* Zvuk hraje přímo z kláves na druhém kanálu, jinak z telefonu */
+function sound(m,d=1){if(md.o&&st.mo)try{const t=performance.now();md.o.send([0x91,m,72]);md.o.send([0x81,m,0],t+Math.max(.15,d)*1000);return}catch(e){}tone(m,d)}
+function tick(hi){if(md.o&&st.mo)try{const n=hi?76:77;md.o.send([0x99,n,85]);md.o.send([0x89,n,0],performance.now()+90);return}catch(e){}click(hi)}
+/* Ovládání bez sahání na telefon: první tón spustí hru, krajní C potvrzují */
+function keyIn(m){if(!$('res').hidden){const b=$('res').querySelectorAll('button');if(m==96)b[0].click();else if(m==36)b[b.length-1].click();return}
+ if(!$('opts').hidden)return;if(run&&run!='demo'&&m==36)return play();
+ if(!run){const f=cur();if(m==96)return play();if(f.some(n=>st.hand=='b'?n.m==m:(n.m-m)%12==0)){play();if(run!='wait')return}}
+ noteOn(m,'midi')}
+const here='midiweb://open-url?url='+encodeURIComponent(location.origin+location.pathname)+'&fullscreen=1';
+function conn(){load();const mw=!!window.midiweb,b=(o,t,c='')=>`<button data-o="${o}" class="${c||'pl'}">${t}</button>`;
+ $('opts').firstElementChild.innerHTML=`<h2>${md.n?md.nm+' je připojené':'Připojení kláves'}</h2><p>${md.n?(md.o?'Ukázky, doprovod i metronom hrají přímo z kláves.':'Klávesy slyším. Zvuk ukázek hraje z telefonu.')+' První tón spustí písničku, nejvyšší C potvrdí další krok a nejnižší C ji pustí znovu.'
+  :md.e=='deny'?'Přístup k MIDI je pro tuhle stránku zakázaný. Povol ho v nastavení prohlížeče a zkus to znovu.':hasMidi()?'Klávesy zatím nevidím. Zapni je, zapoj kabel do konektoru USB TO HOST a zkus to znovu.':'Safari klávesy přes kabel nevidí. Otevři aplikaci v bezplatném prohlížeči MIDIWeb.'}</p>`
+  +(md.n?b('','Hotovo','main'):hasMidi()?b('retry','Zkusit znovu','main'):`<a class="main" href="${here}">Otevřít v MIDIWeb</a>`)
+  +(!md.n&&window.midiweb?.bluetoothMIDIAvailable&&window.midiweb.openBluetoothMIDI?b('bt','Připojit přes Bluetooth'):'')+(mw?`<a class="pl" href="${here}">Celá obrazovka</a>`:'')
+  +(md.n?'':b('micro','Hrát přes mikrofon')+b('','Zavřít'));$('opts').hidden=false}
+if(st.midi||window.midiweb)midiOn();label();[400,1200,3000].forEach(t=>setTimeout(()=>{if(!md.n&&!mic){label();if(window.midiweb&&!md.a&&!md.e)midiOn()}},t));
 
 /* ---------- Hra ---------- */
 let song,part=-1,notes=[],end=0,okT=0,pos=0,run=null,errs,keys={},lastT=0,beat,sayT=0;
 function say(t,ms=2600){$('say').textContent=t;clearTimeout(sayT);if(t)sayT=setTimeout(()=>$('say').textContent='',ms)}
 let lp=null,acc=[],fx=[],still=matchMedia('(prefers-reduced-motion:reduce)').matches,played=0,lastHit=0;
-function open(s,p=-1){song=s;part=p<s.len.length?p:-1;theme(s.g);$('prog').hidden=true;st.last=s.id;tab=s.g;save();$('home').hidden=true;$('play').hidden=false;$('name').textContent=s.t;load();ui();scrollTo(0,0);if(alertSave){alertSave=0;say('Písnička se nevešla do paměti, po zavření zmizí.',6000)}}
+function open(s,p=-1){song=s;part=p<s.len.length?p:-1;theme(s.g);$('prog').hidden=$('free').hidden=true;st.last=s.id;tab=s.g;save();$('home').hidden=true;$('play').hidden=false;$('name').textContent=s.t;load();ui();scrollTo(0,0);if(alertSave){alertSave=0;say('Písnička se nevešla do paměti, po zavření zmizí.',6000)}}
 const cur=()=>{const f=notes.find(n=>!n.hit);return f?notes.filter(n=>!n.hit&&Math.abs(n.t-f.t)<.02):[]};
 const names=w=>w.map(n=>nm(n.m)).join(' + ');
 const line=()=>{song.l??=left(song);return st.hand=='r'?song.n:st.hand=='l'?song.l:[...song.n,...song.l].sort((a,b)=>a.t-b.t||a.m-b.m)};
@@ -470,7 +530,7 @@ function load(){stop();const[a,z]=part<0?[0,song.len.at(-1)[1]]:song.len[part];
 const wantAcc=()=>st.acc&&st.hand!='b';
 const mode=()=>cs?.mode||st.mode,loopOn=()=>cs?!!cs.loop:st.loop;
 function ui(){$('m-wait').setAttribute('aria-pressed',mode()=='wait');$('m-time').setAttribute('aria-pressed',mode()=='time');$('start').textContent=loopOn()?'Začít smyčku':'Začít hrát';$('tempo').textContent=Math.round(st.speed*100)+' %';$('tempo').ariaLabel='Rychlost '+$('tempo').textContent;$('hand').innerHTML=(st.hand!='r'?'<i style="background:#4fc8f5"></i>':'')+(st.hand!='l'?'<i style="background:#ffd02e"></i>':'')+{r:'Pravá',l:'Levá',b:'Obě'}[st.hand];$('hand').ariaLabel='Ruka: '+{r:'pravá',l:'levá',b:'obě'}[st.hand];
- $('parts').innerHTML=(cs?'<button class="pill" data-p="next">Další krok</button>':'')+'<button class="pill" data-p="demo">Přehrát ukázku</button>'+[-1,...song.p.keys()].map(i=>`<button class="pill" data-p="${i}" aria-pressed="${i==part}">${i<0?'Celé':'<span>Část </span>'+(i+1)}</button>`).join('')}
+ $('parts').innerHTML=(cs?'<button class="pill" data-p="next">Další krok</button>':'')+`<button class="pill" data-p="demo"><span>Přehrát </span>${side.matches?'Ukázka':'ukázku'}</button>`+[-1,...song.p.keys()].map(i=>`<button class="pill" data-p="${i}" aria-pressed="${i==part}">${i<0?'Celé':'<span>Část </span>'+(i+1)}</button>`).join('')}
 $('parts').onclick=e=>{const p=e.target.closest('[data-p]')?.dataset.p;if(p==null)return;if(p=='next')return goStep(cs.i+1);if(p=='demo'){if(run=='demo')return load();load();begin('demo');return}part=+p;load();ui()};
 for(const m of['wait','time'])$('m-'+m).onclick=()=>{st.mode=m;if(cs)cs.mode=m;save();load();ui()};
 $('tempo').onclick=()=>{if(loopOn())say('Ve smyčce řídí tempo aplikace.');const v=[.5,.75,1];st.speed=v[(v.indexOf(st.speed)+1)%3];save();ui()};
@@ -478,13 +538,17 @@ $('hand').onclick=()=>{st.hand={r:'l',l:'b',b:'r'}[st.hand];save();load();ui();s
 $('halt').onclick=()=>load();
 const play=()=>{load();if(loopOn())lp={s:'wait',v:.6};begin(lp?'wait':mode())};
 $('start').onclick=play;
-const OPT=[['loop','Smyčka se zrychlováním','Opakuje vybranou část. Po čistém zahrání přidá tempo.'],['acc','Druhou ruku hraje aplikace','Ty hraješ jednu, aplikace druhou. S mikrofonem si vezmi sluchátka.'],['staff','Noty v osnově','Nad padajícími notami běží i notový zápis.']];
-function opts(){const o=k=>k=='loop'?loopOn():st[k];$('opts').firstElementChild.innerHTML='<h2>Možnosti</h2>'+OPT.map(x=>`<button data-o="${x[0]}" aria-pressed="${!!o(x[0])}"><span>${x[1]}<small>${x[2]}</small></span><u></u></button>`).join('')+'<button class="main" data-o="">Hotovo</button>';$('opts').hidden=false}
+const OPT0=[['loop','Smyčka se zrychlováním','Opakuje vybranou část. Po čistém zahrání přidá tempo.'],['acc','Druhou ruku hraje aplikace','Ty hraješ jednu, aplikace druhou. S mikrofonem si vezmi sluchátka, s kabelem je nepotřebuješ.'],['staff','Noty v osnově','Nad padajícími notami běží i notový zápis.']];
+function opts(){const o=k=>k=='loop'?loopOn():st[k],OPT=[...OPT0,...(md.o?[['mo','Zvuk z kláves','Ukázky, doprovod a metronom hrají z reproduktorů kláves.']]:[])];$('opts').firstElementChild.innerHTML='<h2>Možnosti</h2>'+OPT.map(x=>`<button data-o="${x[0]}" aria-pressed="${!!o(x[0])}"><span>${x[1]}<small>${x[2]}</small></span><u></u></button>`).join('')+(md.n?'':'<button class="pl" data-o="conn">Připojit klávesy</button>')+'<button class="main" data-o="">Hotovo</button>';$('opts').hidden=false}
 $('opt').onclick=()=>{if(!$('opts').hidden){$('opts').hidden=true;return}load();opts()};
 $('opts').onclick=e=>{const b=e.target.closest('[data-o]'),k=b?.dataset.o;if(!b){if(e.target==$('opts'))$('opts').hidden=true;return}if(!k){$('opts').hidden=true;return}
+ if(k=='conn')return conn();if(k=='bt'){window.midiweb.openBluetoothMIDI();return}if(k=='micro'){$('opts').hidden=true;micOn();return}if(k=='retry'){md.a=null;b.textContent='Hledám…';midiOn().then(conn);return}
  if(k=='loop'&&cs)cs.loop=!cs.loop;else st[k]=!st[k];save();load();ui();opts();if(k=='acc'&&st.acc&&st.hand=='b')say('Doprovod hraje, když máš vybranou jen jednu ruku.',4000)};
-function begin(m){audio();run=m;$('play').classList.add('run');errs=0;pos=m=='time'?-(song.m||4):-1;beat=null;lastHit=performance.now();$('start').hidden=true;say('');size()}
-function stop(){run=null;lp=null;fx=[];$('opts').hidden=true;bank();$('play').classList.remove('run');$('start').hidden=false;$('res').hidden=true;$('cnt').textContent='';keys={}}
+let wl=null;
+async function awake(){try{if(!wl||wl.released)wl=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!$('play').hidden||!$('free').hidden))awake()});
+function begin(m){audio();awake();run=m;$('play').classList.add('run');errs=0;pos=m=='time'?-(song.m||4):-1;beat=null;lastHit=performance.now();$('start').hidden=true;say('');size()}
+function stop(){if(md.o&&run)try{md.o.send([0xB1,123,0])}catch(e){}run=null;lp=null;fx=[];$('opts').hidden=true;bank();$('play').classList.remove('run');$('start').hidden=false;$('res').hidden=true;$('cnt').textContent='';keys={}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&run){load()}});
 const bps=()=>song.bpm/60*(lp?lp.v:st.speed);
 /* Čas cvičení se ukládá po dnech, bez dlouhých pauz */
@@ -507,7 +571,7 @@ const show=(m,src)=>{if(src!='touch'){while(m<R.a)m+=12;while(m>R.b)m-=12}return
 const flash=(m,k)=>keys[m]={k,t:performance.now()};
 window.klavesy={noteOn:(m)=>noteOn(m,'midi',true)};
 
-function finish(){const demo=run=='demo',md=run;if(demo){load();return}
+function finish(){const demo=run=='demo',md2=md,mr=run;if(demo){load();return}
  const ok=notes.filter(n=>n.hit&&!n.bad).length,q=ok/notes.length,s=q>=.9?3:q>=.7?2:1,w={},all={};
  notes.forEach(n=>{all[n.part]=(all[n.part]||0)+1;if(!n.hit||n.bad){w[n.part]=(w[n.part]||0)+1;if(!n.hit){const c=n.m%12;st.wrong[c]=(st.wrong[c]||0)+1}}});
  const E=st.err[song.id]??={};for(const p in all){const v=(w[p]||0)/all[p];E[p]=Math.round((E[p]==null?v:E[p]*.4+v*.6)*100)/100}
@@ -524,10 +588,10 @@ function finish(){const demo=run=='demo',md=run;if(demo){load();return}
  else{
   if(part<0&&worst!=null&&s<3)b.push(['Procvičit část '+(+worst+1)+' ve smyčce',()=>{part=+worst;st.loop=true;save();load();ui()}]);
   if(part>=0)b.push(['Zahrát celé',()=>{part=-1;st.loop=false;save();load();ui()}]);
-  if(md=='wait'&&s==3&&part<0)b.push(['Zkusit v tempu',()=>{st.mode='time';save();load();ui()}]);
+  if(mr=='wait'&&s==3&&part<0)b.push(['Zkusit v tempu',()=>{st.mode='time';save();load();ui()}]);
   if(part<0&&s>1&&next)b.push(['Další: '+esc(next.t),()=>location.hash=next.id])}
  b.push(['Hrát znovu',play]);
- $('res').firstElementChild.innerHTML=stars(s,40)+`<h2>${won?'Zvládáš to v plném tempu':cs&&cs.i+1>=lesson().s.length?'Dnešní lekce je hotová':s==3?'Výborně':s==2?'Jde to':'První pokus je za tebou'}</h2><p>${ok} z ${notes.length} tónů ${md=='wait'?'napoprvé':'ve správný čas'}.</p>`+b.map((x,i)=>`<button class="${i?'':'main'}">${x[0]}</button>`).join('');
+ $('res').firstElementChild.innerHTML=stars(s,40)+`<h2>${won?'Zvládáš to v plném tempu':cs&&cs.i+1>=lesson().s.length?'Dnešní lekce je hotová':s==3?'Výborně':s==2?'Jde to':'První pokus je za tebou'}</h2><p>${ok} z ${notes.length} tónů ${mr=='wait'?'napoprvé':'ve správný čas'}.${md2.n?' Nejvyšší C pokračuje, nejnižší C hraje znovu.':''}</p>`+b.map((x,i)=>`<button class="${i?'':'main'}">${x[0]}</button>`).join('');
  $('res').querySelectorAll('button').forEach((x,i)=>x.onclick=b[i][1]);$('res').hidden=false}
 
 /* ---------- Plátno ---------- */
@@ -535,29 +599,31 @@ const side=matchMedia('(orientation:landscape) and (max-height:500px)');
 const cv=$('cv'),g=cv.getContext('2d');let W=0,H=0,T=0,Q=null,R={a:60,b:72,k:[]};
 function range(){const v=line().map(n=>n.m);let a=Math.min(...v),b=Math.max(...v);const wh=()=>{let c=0;for(let m=a;m<=b;m++)c+=!black(m);return c};
  while(wh()<8)b++;if(black(a))a--;if(black(b))b++;R={a,b};size()}
-function size(){W=cv.clientWidth;H=cv.clientHeight;if(!W||!song)return;T=side.matches?0:$('hud').offsetHeight;Q=null;if(st.staff){const two=st.hand=='b',sp=side.matches?(two?4.6:6.4):two?6:8;Q={y:T+(side.matches?6:8),sp,two,h:sp*(two?16.5:10.5)};T=Q.y+Q.h}$('play').style.setProperty('--T',T+'px');const d=Math.min(3,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
- const wh=[];for(let m=R.a;m<=R.b;m++)if(!black(m))wh.push(m);const w=W/wh.length;R.h=Math.min(190,Math.max(92,H*(side.matches?.31:.34)));R.w=w;R.k={};
+function place(){const s=$('start'),b=side.matches?$('bar'):$('wrap');if(s.parentNode!=b)b.append(s)}
+side.addEventListener?.('change',()=>{place();if(song)ui()});
+function size(){place();W=cv.clientWidth;H=cv.clientHeight;if(!W||!song)return;T=side.matches?0:$('hud').offsetHeight;Q=null;if(st.staff){const two=st.hand=='b',sp=side.matches?(two?(H>340?5.4:4.6):H>340?7.4:6.4):two?6:8;Q={y:T+(side.matches?6:8),sp,two,h:sp*(two?16.5:10.5)};T=Q.y+Q.h}$('play').style.setProperty('--T',T+'px');const d=Math.min(3,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+ const wh=[];for(let m=R.a;m<=R.b;m++)if(!black(m))wh.push(m);const w=W/wh.length;R.h=real()?side.matches?Math.max(56,H*.19):Math.max(84,H*.17):Math.min(190,Math.max(92,H*(side.matches?.31:.34)));R.w=w;R.k={};
  wh.forEach((m,i)=>{R.k[m]={x:i*w,w}});for(let m=R.a;m<=R.b;m++)if(black(m))R.k[m]={x:R.k[m-1].x+w*.69,w:w*.62,b:1}}
 const ro=new ResizeObserver(size);ro.observe(cv);
 function rr(x,y,w,h,r){g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)}
-function draw(now){const y0=H-R.h,ppb=Math.min(110,Math.max(56,(y0-T)/3.6));g.clearRect(0,0,W,H);
+function draw(now){const y0=H-R.h,ppb=Math.min(110,Math.max(56,(y0-T)/3.6));g.clearRect(0,0,W,H);const hs=new Set([...held].map(m=>show(m,'midi')));
  for(const m in R.k){const k=R.k[m];if(k.b){g.fillStyle='#2b000a2e';g.fillRect(k.x,0,k.w,y0)}else{g.fillStyle='#ffffff1a';g.fillRect(k.x,0,1,y0)}}
  for(let b=Math.ceil(pos);b<pos+y0/ppb;b++){g.fillStyle='#ffffff1a';g.fillRect(0,y0-(b-pos)*ppb,W,1)}
  const nl=run=='demo'?[]:run=='time'?(f=>f?notes.filter(n=>!n.hit&&!n.miss&&Math.abs(n.t-f.t)<.02):[])(notes.find(n=>!n.hit&&!n.miss)):cur();g.textAlign='center';
  for(const n of notes){const k=R.k[n.m],h=n.d*ppb-4,y=y0-(n.t-pos)*ppb-h-2;if(y>y0||y+h<0)continue;
   const w=Math.min(k.w-6,54),x=k.x+(k.w-w)/2;g.save();g.beginPath();g.rect(0,0,W,y0);g.clip();
-  const ag=n.ht?Math.min(1,(now-n.ht)/450):1;g.globalAlpha=(n.miss?.25:n.hit?1-.82*ag:1)*(y+h/2<T?.4:1);const q=Math.min(w/2,h/2,14),gr=g.createLinearGradient(x,y,x+w,y+h),C=n.hit&&ag<1?['#ffffff','#fff6cf','#ffffff']:nl.includes(n)?n.l?['#c9f3ff','#4fc8f5','#8fe0ff']:['#fff0a8','#ffd02e','#ffdf6b']:n.l?['#d3e6fff2','#8fb6f0d9','#b9d4ffe6']:k.b?['#ffc9c2f2','#ff9a91cc','#ffb3abe6']:['#fffffff2','#ffffffbf','#ffffffe0'];C.forEach((c,i)=>gr.addColorStop(i/2,c));g.fillStyle=gr;rr(x,y,w,h,q);g.fill();g.strokeStyle='#ffffffd9';g.lineWidth=1.2;rr(x+.6,y+.6,w-1.2,h-1.2,q);g.stroke();
-  g.fillStyle='#260a0d';g.font='600 16px Outfit,sans-serif';if(n.f&&h>20&&w>13)g.fillText(n.f,x+w/2,Math.min(y+h-8,y0-6));g.restore()}
+  const ag=n.ht?Math.max(0,Math.min(1,(now-n.ht)/450)):1;g.globalAlpha=(n.miss?.25:n.hit?1-.82*ag:1)*(y+h/2<T?.4:1);const q=Math.min(w/2,h/2,14),gr=g.createLinearGradient(x,y,x+w,y+h),C=n.hit&&ag<1?['#ffffff','#fff6cf','#ffffff']:nl.includes(n)?n.l?['#c9f3ff','#4fc8f5','#8fe0ff']:['#fff0a8','#ffd02e','#ffdf6b']:n.l?['#d3e6fff2','#8fb6f0d9','#b9d4ffe6']:k.b?['#ffc9c2f2','#ff9a91cc','#ffb3abe6']:['#fffffff2','#ffffffbf','#ffffffe0'];C.forEach((c,i)=>gr.addColorStop(i/2,c));g.fillStyle=gr;rr(x,y,w,h,q);g.fill();g.strokeStyle='#ffffffd9';g.lineWidth=1.2;rr(x+.6,y+.6,w-1.2,h-1.2,q);g.stroke();
+  g.fillStyle='#260a0d';g.font='600 16px Outfit,sans-serif';if(n.f&&h>18&&w>13)g.fillText(n.f,x+w/2,Math.min(h<36?y+h/2+6:y+h-9,y0-6));g.restore()}
  g.fillStyle='#ffffffb3';g.fillRect(0,y0-1,W,2);
  for(const n of acc){const k=R.k[n.m],y=y0-(n.t-pos)*ppb-n.d*ppb+2;if(!k||y>y0||y+n.d*ppb<T)continue;const w=Math.min(k.w-10,46);g.save();g.beginPath();g.rect(0,T,W,y0-T);g.clip();g.strokeStyle='#ffffff80';g.lineWidth=1.5;g.setLineDash([5,5]);rr(k.x+(k.w-w)/2,y,w,n.d*ppb-6,Math.min(w/2,12));g.stroke();g.restore()}
  if(Q)staff(now,nl);
- for(const bl of[0,1])for(const s in R.k){const m=+s,k=R.k[m];if(!!k.b!=!!bl)continue;const f=keys[m],a=f&&now-f.t<(f.k=='no'?380:240)?f.k:null,nx=nl.find(n=>n.m==m),t=nx&&(run!='time'||nx.t-pos<1);
+ for(const bl of[0,1])for(const s in R.k){const m=+s,k=R.k[m];if(!!k.b!=!!bl)continue;const f=keys[m],a=f&&now-f.t<(f.k=='no'?380:240)?f.k:hs.has(m)?'ok':null,nx=nl.find(n=>n.m==m),t=nx&&(run!='time'||nx.t-pos<1);
   const h=k.b?R.h*.6:R.h;g.fillStyle=a=='no'?'#d92a2f':t&&nx.l?'#4fc8f5':a=='ok'||t?'#ffd02e':k.b?'#260a0d':'#fffaf5';
   if(k.b)rr(k.x,y0+2,k.w,h,[0,0,9,9]);else rr(k.x+1,y0+2,k.w-2,h-5,[0,0,12,12]);if(!a&&!t&&!k.b)g.globalAlpha=.9;g.fill();g.globalAlpha=1;if(k.b){g.fillStyle='#ffffff33';rr(k.x+3,y0+4,k.w-6,h-10,[2,2,7,7]);g.save();g.clip();g.fillRect(k.x+3,y0+4,Math.max(3,k.w*.22),h);g.restore()}
-  if(!k.b){g.fillStyle=a=='no'?'#fff':'#260a0d';g.font=(m%12==0?'700':'500')+(k.w<24?' 14px':' 17px')+' Outfit,sans-serif';g.fillText(nm(m),k.x+k.w/2,H-18)}
-  if(t&&!a){const cy=k.b?y0+h-18:H-54;g.fillStyle='#260a0d';g.beginPath();g.arc(k.x+k.w/2,cy,Math.min(14,k.w/2-1),0,7);g.fill();g.fillStyle='#fff';g.font='600 16px Outfit,sans-serif';if(nx.f)g.fillText(nx.f,k.x+k.w/2,cy+6)}}}
+  if(!k.b){g.fillStyle=a=='no'?'#fff':'#260a0d';g.font=(m%12==0?'700':'500')+(k.w<24?' 14px':' 17px')+' Outfit,sans-serif';g.fillText(nm(m),k.x+k.w/2,R.h<92?H-11:H-18)}
+  if(t&&!a&&R.h>=92){const cy=k.b?y0+h-18:H-54;g.fillStyle='#260a0d';g.beginPath();g.arc(k.x+k.w/2,cy,Math.min(14,k.w/2-1),0,7);g.fill();g.fillStyle='#fff';g.font='600 16px Outfit,sans-serif';if(nx.f)g.fillText(nx.f,k.x+k.w/2,cy+6)}}}
 /* Záře a jiskry po trefeném tónu */
-function glow(now){const y0=H-R.h;fx=fx.filter(f=>now-f.t<520);for(const f of fx){const k=R.k[f.m];if(!k)continue;const p=(now-f.t)/520,e=1-(1-p)**3,x=k.x+k.w/2,c=f.l?'143,224,255':'255,224,120';
+function glow(now){const y0=H-R.h;fx=fx.filter(f=>now-f.t<520);for(const f of fx){const k=R.k[f.m];if(!k)continue;const p=Math.max(0,(now-f.t)/520),e=1-(1-p)**3,x=k.x+k.w/2,c=f.l?'143,224,255':'255,224,120';
   const b=g.createLinearGradient(0,y0,0,y0-120);b.addColorStop(0,`rgba(${c},${.75*(1-p)})`);b.addColorStop(1,`rgba(${c},0)`);g.fillStyle=b;g.fillRect(k.x+2,y0-120,k.w-4,120);
   g.strokeStyle=`rgba(${c},${.9*(1-p)})`;g.lineWidth=3*(1-p)+.5;g.beginPath();g.ellipse(x,y0,8+k.w*.75*e,4+16*e,0,Math.PI,2*Math.PI);g.stroke();
   g.fillStyle=`rgba(255,255,255,${1-p})`;for(const[a,v]of f.s){const d=70*e*v;g.beginPath();g.arc(x+Math.sin(a)*d,y0-Math.cos(a)*d+26*p*p,2.4*(1-p)+.6,0,7);g.fill()}}}
@@ -579,24 +645,23 @@ function staff(now,nl){const{y,sp,two,h}=Q,x0=side.matches&&run?62:10,x1=W-(side
   if(n.d==1.5||n.d==3){g.beginPath();g.arc(x+sp*1.15,ny-(p%2?0:sp*.3),sp*.17,0,7);g.fill()}
   if(black(n.m)){g.font=`600 ${sp*2}px Outfit,sans-serif`;g.textAlign='center';g.fillText('♯',x-sp*1.35,ny+sp*.7)}}
  g.restore();g.globalAlpha=1;g.restore();g.textAlign='center'}
-function step(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+function step(now){requestAnimationFrame(step);const dt=Math.max(0,Math.min(.05,(now-lastT)/1000));lastT=now;
  if(!$('play').hidden&&W&&R.k){
   $('pg').style.transform=`scaleX(${run?Math.max(0,Math.min(1,pos/end)):0})`;
   if(run){const was=pos;pos+=dt*bps();if(run!='demo'&&now-lastHit<15000)played+=dt;
    if(run=='wait'){const w=cur()[0];if(w)pos=Math.min(pos,w.t)}
-   if(run=='demo')for(const n of notes)if(n.t>was&&n.t<=pos||n.t==0&&was<0&&pos>=0){if(!n.hit){n.hit=1;tone(n.m,n.d/bps()*.6);flash(n.m,'ok')}}
-   if(run!='demo'&&acc.length){const w=run=='wait'?cur()[0]:null;for(const n of acc)if(!n.hit&&n.t<=pos&&!(w&&w.t<=n.t+.01)){n.hit=1;tone(n.m,n.d/bps()*.6);flash(n.m,'ok')}}
-   if(run=='time'){const b=Math.floor(pos);if(b!=beat){beat=b;if(!mic)click(b%(song.m||4)==0);$('cnt').textContent=b<0?-b:''}
+   if(run=='demo')for(const n of notes)if(n.t>was&&n.t<=pos||n.t==0&&was<0&&pos>=0){if(!n.hit){n.hit=1;sound(n.m,n.d/bps()*.85);flash(n.m,'ok')}}
+   if(run!='demo'&&acc.length){const w=run=='wait'?cur()[0]:null;for(const n of acc)if(!n.hit&&n.t<=pos&&!(w&&w.t<=n.t+.01)){n.hit=1;sound(n.m,n.d/bps()*.85);flash(n.m,'ok')}}
+   if(run=='time'){const b=Math.floor(pos);if(b!=beat){beat=b;if(!mic)tick(b%(song.m||4)==0);$('cnt').textContent=b<0?-b:''}
     for(const n of notes)if(!n.hit&&!n.miss&&(pos-n.t)/bps()>.4)n.miss=1}
    if(pos>=end+(run=='time'?.8:.1))finish()}
-  draw(now);glow(now)}
- requestAnimationFrame(step)}
+  draw(now);glow(now)}}
 
 /* Dotyk a počítačová klávesnice */
 const at=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top-(H-R.h);if(y<0)return;let w;for(const s in R.k){const k=R.k[s];if(x>=k.x&&x<k.x+k.w){if(k.b){if(y<R.h*.6)return+s}else w=+s}}return w};
-cv.addEventListener('pointerdown',e=>{const m=at(e);if(m==null)return;e.preventDefault();tone(m,.5);noteOn(m,'touch')});
+cv.addEventListener('pointerdown',e=>{const m=at(e);if(m==null)return;e.preventDefault();sound(m,.5);noteOn(m,'touch')});
 const PCK={a:60,w:61,s:62,e:63,d:64,f:65,t:66,g:67,z:68,y:68,h:69,u:70,j:71,k:72,o:73,l:74,p:75};
-addEventListener('keydown',e=>{const m=PCK[e.key];if($('play').hidden||m==null||e.repeat||e.metaKey||e.ctrlKey)return;tone(m,.5);noteOn(m,'touch')});
+addEventListener('keydown',e=>{const m=PCK[e.key];if($('play').hidden||m==null||e.repeat||e.metaKey||e.ctrlKey)return;sound(m,.5);noteOn(m,'touch')});
 pic();route();requestAnimationFrame(step);
 }
 </script>
