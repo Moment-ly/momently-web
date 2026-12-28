@@ -624,7 +624,7 @@ $('c-save').onclick=()=>{const{out}=akordy($('c-txt').value);if(!out.length){$('
 const FL={48:5,50:4,52:4,53:2,55:1,57:1};
 function left(s){const o=[],add=(m,t,d,part,f)=>o.push({m,t,d,f,part,l:1});
  if(s.ch){for(const[t,,q,d]of s.ch){const m=q>=7?36+q:48+q;add(m,t,d-.1,s.len.findIndex(([a,z])=>t>=a&&t<z),m<45?5:m<48?4:m<50?3:m<53?2:1)}return o}
- if(s.lh){for(const[t,q]of s.lh){const p=s.len.findIndex(([a,z])=>t>=a&&t<z);if(p>=0){const m=q>8?q+36:q+48;add(m,t,s.m||4,p,m<47?5:m<50?4:m<52?3:m<53?2:1)}}return o}
+ if(s.lh){const lo=Math.min(...s.n.map(n=>n.m))<57;for(const[t,q]of s.lh){const p=s.len.findIndex(([a,z])=>t>=a&&t<z);if(p>=0){const m=q>8||lo&&q>4?q+36:q+48;add(m,t,s.m||4,p,m<47?5:m<50?4:m<52?3:m<53?2:1)}}return o}
  if(s.own){s.len.forEach(([a,z],part)=>{for(let t=a;t<z;t+=4){const w=Array(12).fill(0);let any=0;for(const n of s.n){const x=Math.min(n.t+n.d,t+4)-Math.max(n.t,t);if(x>0){w[n.m%12]+=x;any=1}}if(!any)continue;
    let b=-1,q=0;for(let c=0;c<12;c++)for(const k of[4,3]){const v=w[c]*1.2+w[(c+k)%12]+w[(c+7)%12]-([1,3,6,8,10].includes(c)?.6:0);if(v>b){b=v;q=c}}
    add(q>8?q+36:q+48,t,4,part,0)}});return o}
