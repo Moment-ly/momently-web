@@ -820,7 +820,7 @@ function soft(m,d,bass){if(md.o&&st.mo)try{const t=performance.now();md.o.send([
 function tick(hi){if(md.o&&st.mo)try{const n=hi?76:77;md.o.send([0x99,n,85]);md.o.send([0x89,n,0],performance.now()+90);return}catch(e){}click(hi)}
 /* Ovládání bez sahání na telefon: první tón spustí hru, krajní C potvrzují */
 function keyIn(m){if(!$('res').hidden){const b=$('res').querySelectorAll('button');if(m==96)b[0].click();else if(m==36)b[b.length-1].click();return}
- if(!$('opts').hidden)return;if(run&&run!='demo'&&m==36)return play();
+ if(!$('opts').hidden)return;if(run&&run!='demo'&&m==36&&!notes.some(n=>n.m==36))return play();
  if(!run){const f=cur();if(m==96)return play();if(f.some(n=>st.hand=='b'?n.m==m:(n.m-m)%12==0)){play();if(run!='wait')return}}
  noteOn(m,'midi')}
 const here='midiweb://open-url?url='+encodeURIComponent(location.origin+location.pathname)+'&fullscreen=1';
@@ -877,12 +877,12 @@ function miss(w){w.forEach(n=>{if(!n.bad){n.bad=1;const c=n.m%12;st.wrong[c]=(st
 function noteOn(m,src='midi',strong=true){
  const loose=src=='mic'||src=='midi'&&st.hand!='b',same=n=>loose?(n.m-m)%12==0:n.m==m;
  if(run=='wait'){const w=cur(),n=w.find(same);if(!w.length)return;
-  if(n){good(n);pos=Math.max(pos,n.t);say('')}
+  if(n){w.filter(x=>x.m==n.m).forEach(good);pos=Math.max(pos,n.t);say('')}
   else if(strong){miss(w);const k=show(m,src);flash(k,'no');say('To bylo '+nm(m)+', hledej '+names(w))}
   else return}
  else if(run=='time'){const lat=src=='mic'?.08:0,w=.28;let best=null,bd=9;
   for(const n of notes)if(!n.hit&&!n.miss&&same(n)){const d=(pos-n.t)/bps()-lat;if(Math.abs(d)<w&&Math.abs(d)<Math.abs(bd)){best=n;bd=d}}
-  if(best){good(best);say(bd<-.13?'Trochu brzy':bd>.13?'Trochu pozdě':'Přesně',700)}else if(strong)flash(show(m,src),'no')}
+  if(best){notes.filter(x=>!x.hit&&x.m==best.m&&Math.abs(x.t-best.t)<.02).forEach(good);say(bd<-.13?'Trochu brzy':bd>.13?'Trochu pozdě':'Přesně',700)}else if(strong)flash(show(m,src),'no')}
  else flash(show(m,src),'ok')}
 const show=(m,src)=>{if(src!='touch'){while(m<R.a)m+=12;while(m>R.b)m-=12}return m};
 const flash=(m,k)=>keys[m]={k,t:performance.now()};
