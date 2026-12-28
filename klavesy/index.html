@@ -434,8 +434,8 @@ function expect(){let H={},off={};const X=new Float32Array(2048),win=X.map((_,i)
   for(const n of want){const c=n.m%12;if(ms<(off[c]||0))continue;if([n.m,n.m+12,n.m-12].some(up)){off[c]=ms+200;want.filter(x=>x.m%12==c).forEach(hit)}}
   for(const k in A){if(ms<(off[k%12]||0))H[k]=[];else{(H[k]??=[]).push(A[k]);if(H[k].length>8)H[k].shift()}}}}
 /*END*/
-let mic=null;
-function micOff(){if(mic){mic.s.getTracks().forEach(t=>t.stop());clearInterval(mic.i);mic.src.disconnect();mic=null;sess('playback')}$('mic').setAttribute('aria-pressed',false);$('mic').textContent='Mikrofon'}
+let mic=null;const md={n:0,a:null};
+function micOff(){if(mic){mic.s.getTracks().forEach(t=>t.stop());clearInterval(mic.i);mic.src.disconnect();mic=null;sess('playback')}label()}
 async function micOn(){
  try{sess('play-and-record');const c=audio(),s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
   if($('play').hidden){s.getTracks().forEach(t=>t.stop());return}
@@ -446,7 +446,15 @@ async function micOn(){
   mic={s,src,i:setInterval(()=>{a.getFloatTimeDomainData(b);const now=performance.now(),m=d(b,c.sampleRate,now);if(two()){a2.getFloatTimeDomainData(b2);ex(b2,c.sampleRate,now,new Set(notes.map(n=>n.m)),run=='wait'?(pos>-.6?cur():[]):notes.filter(n=>!n.hit&&!n.miss&&Math.abs((pos-n.t)/bps()-.1)<.28),n=>{good(n);pos=run=='wait'?Math.max(pos,n.t):pos;okT=now;say('')})}if(m!=null){$('mic').textContent='Slyším '+nm(m);q=0}else if(++q>30)$('mic').textContent='Poslouchám'},22)};
   $('mic').setAttribute('aria-pressed',true);$('mic').textContent='Poslouchám';say(st.acc?'Nasaď si sluchátka, ať neslyším doprovod.':'Zahraj cokoli. Vpravo nahoře uvidíš, co slyším.',4000)
  }catch(e){micOff();say(e&&e.name=='NotFoundError'?'Nenašel jsem žádný mikrofon. Hraj zatím na displeji.':'Mikrofon není povolený. Povol ho pro tuhle stránku v nastavení Safari. Zatím hraj na displeji.',9000)}}
-$('mic').onclick=()=>mic?micOff():micOn();
+$('mic').onclick=async()=>{if(mic)return micOff();if(md.n)return say('Klávesy jsou připojené, mikrofon nepotřebuješ.');
+ if(navigator.requestMIDIAccess){await midiOn();if(md.n)return;say('Klávesy nevidím. Zkontroluj kabel a jestli jsou zapnuté. Zatím zkusím mikrofon.',6000)}micOn()};
+
+/* ---------- Klávesy přes MIDI (prohlížeč s Web MIDI, Safari ho nemá) ---------- */
+function label(){$('mic').setAttribute('aria-pressed',!!md.n);$('mic').textContent=md.n?'Klávesy ✓':navigator.requestMIDIAccess?'Připojit':'Mikrofon'}
+async function midiOn(){try{md.a??=await navigator.requestMIDIAccess();md.a.onstatechange=bind;bind()}catch(e){md.n=0}}
+function bind(){const was=md.n,I=[...md.a.inputs.values()].filter(i=>i.state!='disconnected');md.n=I.length;I.forEach(i=>i.onmidimessage=e=>{const[c,m,v]=e.data;if((c&240)==144&&v>0&&!$('play').hidden)noteOn(m,'midi')});
+ if(md.n&&mic)micOff();if(!mic)label();if(md.n&&!was){st.midi=1;save();if(!$('play').hidden)say('Klávesy jsou připojené. Hraj.')}else if(was&&!md.n&&!$('play').hidden)say('Klávesy se odpojily.',5000)}
+if(st.midi&&navigator.requestMIDIAccess)midiOn();label();
 
 /* ---------- Hra ---------- */
 let song,part=-1,notes=[],end=0,okT=0,pos=0,run=null,errs,keys={},lastT=0,beat,sayT=0;
@@ -486,7 +494,7 @@ function miss(w){w.forEach(n=>{if(!n.bad){n.bad=1;const c=n.m%12;st.wrong[c]=(st
 
 /* Společný vstup: displej, mikrofon i budoucí MIDI volají noteOn */
 function noteOn(m,src='midi',strong=true){
- const same=n=>src=='mic'?(n.m-m)%12==0:n.m==m;
+ const loose=src=='mic'||src=='midi'&&st.hand!='b',same=n=>loose?(n.m-m)%12==0:n.m==m;
  if(run=='wait'){const w=cur(),n=w.find(same);if(!w.length)return;
   if(n){good(n);pos=Math.max(pos,n.t);say('')}
   else if(strong){miss(w);const k=show(m,src);flash(k,'no');say('To bylo '+nm(m)+', hledej '+names(w))}
@@ -495,7 +503,7 @@ function noteOn(m,src='midi',strong=true){
   for(const n of notes)if(!n.hit&&!n.miss&&same(n)){const d=(pos-n.t)/bps()-lat;if(Math.abs(d)<w&&Math.abs(d)<Math.abs(bd)){best=n;bd=d}}
   if(best){good(best);say(bd<-.13?'Trochu brzy':bd>.13?'Trochu pozdě':'Přesně',700)}else if(strong)flash(show(m,src),'no')}
  else flash(show(m,src),'ok')}
-const show=(m,src)=>{if(src=='mic'){while(m<R.a)m+=12;while(m>R.b)m-=12}return m};
+const show=(m,src)=>{if(src!='touch'){while(m<R.a)m+=12;while(m>R.b)m-=12}return m};
 const flash=(m,k)=>keys[m]={k,t:performance.now()};
 window.klavesy={noteOn:(m)=>noteOn(m,'midi',true)};
 
