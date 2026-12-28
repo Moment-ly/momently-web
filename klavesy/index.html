@@ -85,16 +85,17 @@ h1,h2,p{margin:0}
 #add label{display:block;margin:0 0 14px;font-weight:500}
 #add input[type=text],#add select{display:block;width:100%;max-width:420px;height:48px;font:inherit;font-size:16px;margin-top:4px;padding:0 16px;border:1px solid #ffffff59;border-radius:99px;background:#2b000a59;color:#fff}
 #add input[type=checkbox]{width:22px;height:22px;accent-color:var(--hit);vertical-align:-5px;margin-right:8px}
-#err{color:#ffe588;font-weight:500}#err:empty{display:none}#imp{margin-top:20px}
+#err{color:#ffe588;font-weight:500}#err:empty{display:none}#imp{margin-top:20px}#i-play{display:block;margin:0 0 18px;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid #ffffff59;background:#ffffff1f;color:#fff;font:inherit;font-weight:500}
 </style>
 <section id="add" class="glass"><div>
 <h2>Přidej si vlastní písničku</h2>
-<p>Nahraj soubor MIDI (.mid) a vyber stopu s melodií. Noty zůstanou jen v tomhle telefonu.</p>
+<p>Nahraj soubor MIDI (.mid). Hvězdička označuje stopu, která vypadá jako melodie. Poslechni si ji, a když to není ona, vyber jinou. Noty zůstanou jen v tomhle telefonu.</p>
 <button class="main" id="pick">Vybrat MIDI soubor</button><input type="file" id="file" hidden>
 <p id="err" role="status"></p>
 <div id="imp" hidden>
 <label>Název<input type="text" id="i-name" maxlength="60"></label>
 <label>Stopa s melodií<select id="i-track"></select></label>
+<button id="i-play" type="button">Poslechnout stopu</button>
 <label><input type="checkbox" id="i-easy" checked>Převést do tóniny s méně černými klávesami</label>
 <button class="main" id="i-save">Uložit a hrát</button>
 </div></div></section>
@@ -366,28 +367,52 @@ for(const s of S){let t=0;s.n=[];s.len=s.p.map((q,part)=>{const a=t;for(const x 
 /* ---------- Vlastní písničky z MIDI ---------- */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /*MIDI*/
+const GM=['Klavír','Zvonkohra','Varhany','Kytara','Basa','Smyčce','Sbor a smyčce','Žestě','Saxofon a klarinet','Flétna','Syntezátor','Syntezátor','Efekty','Lidový nástroj','Bicí','Efekty'];
 function midi(buf){const u=new Uint8Array(buf),v=new DataView(buf);let p=0;const id=()=>{const x=String.fromCharCode(...u.slice(p,p+4));p+=4;return x};
  if(id()!='MThd')throw 0;const hl=v.getUint32(p);p+=4;const div=v.getUint16(p+4);p+=hl;if(div&0x8000||!div)throw 0;
- let bpm=0;const out=[];
+ let bpm=0,bar=0;const out=[];
  while(p+8<=u.length){const k=id(),L=v.getUint32(p);p+=4;const e=Math.min(u.length,p+L);if(k!='MTrk'){p=e;continue}
-  let t=0,run=0,name='';const ch={},on={};const vl=()=>{let x=0,b;do{b=u[p++];x=x*128+(b&127)}while(b&128&&p<e);return x};
+  let t=0,run=0,name='';const ch={},on={},pg={};const vl=()=>{let x=0,b;do{b=u[p++];x=x*128+(b&127)}while(b&128&&p<e);return x};
   while(p<e){t+=vl();let s=u[p];if(s&128)p++;else s=run;
-   if(s==255){const y=u[p++],l=vl();if(y==3)name=new TextDecoder().decode(u.slice(p,p+l)).trim();if(y==81&&!bpm)bpm=6e7/(u[p]*65536+u[p+1]*256+u[p+2]);p+=l}
+   if(s==255){const y=u[p++],l=vl();if(y==3)name=new TextDecoder().decode(u.slice(p,p+l)).trim();if(y==88&&!bar)bar=u[p]*4/2**u[p+1];if(y==81&&!bpm)bpm=6e7/(u[p]*65536+u[p+1]*256+u[p+2]);p+=l}
    else if(s==240||s==247){const l=vl();p+=l}
    else{run=s;const h=s>>4,c=s&15,a=u[p++],b=h==12||h==13?0:u[p++];
-    if(h==8||h==9){const q=c*128+a;if(on[q]){on[q].d=Math.max(.1,t/div-on[q].t);on[q]=null}
+    if(h==12)pg[c]??=a;if(h==8||h==9){const q=c*128+a;if(on[q]){on[q].d=Math.max(.1,t/div-on[q].t);on[q]=null}
      if(h==9&&b&&c!=9){const n={m:a,t:t/div,d:.5};on[q]=n;(ch[c]??=[]).push(n)}}}}
-  p=e;for(const c in ch)out.push({name:name||'Kanál '+(+c+1),n:ch[c]})}
- return{bpm:Math.min(220,Math.max(40,bpm||120)),tr:out.filter(x=>x.n.length>7)}}
-function melody(src,easy){let a=[...src].sort((x,y)=>x.t-y.t||y.m-x.m),n=[];
+  p=e;for(const c in ch)out.push({name,pg:pg[c]??0,n:ch[c]})}
+ const cnt={};out.forEach(x=>cnt[x.name]=(cnt[x.name]||0)+1);
+ out.forEach(x=>{x.lab=x.name&&cnt[x.name]<2?x.name:GM[x.pg>>3]});
+ return{bpm:Math.min(220,Math.max(40,bpm||120)),bar:[2,3,4,6].includes(bar)?bar:4,tr:out.filter(x=>x.n.length>7)}}
+/* Jak moc stopa vypadá jako zpívaná melodie: jeden tón naráz, střední poloha, hraje většinu písničky, není moc hustá */
+const med=n=>n.map(x=>x.m).sort((a,b)=>a-b)[n.length>>1],chords=t=>1-melody(t.n).n.length/t.n.length;
+const cover=(t,B,Z)=>new Set(t.n.map(x=>Math.floor(x.t/B))).size/Math.max(1,Z/B);
+function rank(im){const Z=Math.max(...im.tr.flatMap(t=>t.n.map(x=>x.t+x.d))),B=im.bar;
+ im.tr.forEach(t=>{const c=cover(t,B,Z),m=med(t.n),den=t.n.length/Math.max(1,c*Z/B);t.c=c;t.ch=chords(t);
+  t.s=(/melod|vocal|vox|voice|lead|zp[eě]v|sing/i.test(t.name)&&t.lab==t.name?80:0)+Math.min(c,.7)*90-Math.min(...t.n.map(x=>x.t))/Z*60-t.ch*60-Math.max(0,Math.abs(m-68)-8)*3-Math.max(0,den-6*B/4)*6-(t.pg>>3==4?60:0)});
+ return im.tr.indexOf([...im.tr].sort((a,b)=>b.s-a.s)[0])}
+/* Doprovod: basa a stopa s akordy, podle nich i základní tóny pro levou ruku */
+function backing(im,mel,q){const o=im.tr.filter(t=>t!=mel&&t.c>.3),bs=o.filter(t=>med(t.n)<53&&t.ch<.3).sort((a,b)=>b.c-a.c)[0],hs=o.filter(t=>t!=bs&&t.ch>.3).sort((a,b)=>b.c*b.ch-a.c*a.ch)[0],B=im.bar,bk=[],lh=[];
+ const z=x=>Math.round(x*100)/100;
+ for(const[t,v]of[[bs,1],[hs,0]])if(t)for(const x of t.n){const k=q.map(x.t+.05);if(k==null)continue;bk.push([Math.max(0,z(k-.05)),x.m+q.sh,z(Math.min(4,x.d)),v])}
+ bk.sort((a,b)=>a[0]-b[0]);
+ const all=[...im.tr].flatMap(t=>t.n);
+ for(let b=0;b<q.end;b+=B){const o=q.back(b);let pc=null;
+  if(bs){const x=bs.n.filter(x=>Math.abs(x.t-o)<.3).sort((x,y)=>x.m-y.m)[0];if(x)pc=x.m%12}
+  if(pc==null){const w=Array(12).fill(0);let any=0;for(const n of all){const x=Math.min(n.t+n.d,o+B)-Math.max(n.t,o);if(x>0){w[n.m%12]+=x;any=1}}if(!any)continue;
+   let g=-1;for(let c=0;c<12;c++)for(const k of[4,3]){const v=w[c]*1.2+w[(c+k)%12]+w[(c+7)%12];if(v>g){g=v;pc=c}}}
+  lh.push([b,(pc+q.sh+120)%12])}
+ return{bk,lh,m:B==3?3:undefined}}
+function melody(src,easy,B=4){let a=[...src].sort((x,y)=>x.t-y.t||y.m-x.m),n=[];
  for(const x of a){const l=n.at(-1);if(l&&x.t-l.t<.1){if(x.m>l.m){l.m=x.m;l.d=x.d}}else n.push({...x})}
- let cut=0,prev=null;n.forEach((x,i)=>{const o=x.t;if(!i)cut=Math.floor(o/4)*4;else{const g=o-(prev.o+prev.d);if(g>8)cut+=Math.floor((g-4)/4)*4}prev={o,d:x.d};x.t=o-cut});
+ let cut=0,prev=null;const seg=[];n.forEach((x,i)=>{const o=x.t,b=Math.floor(o/B+.02)*B;if(!i){cut=b;seg.push([b,cut])}else{const g=o-(prev.o+prev.d);if(g>2*B){const c=Math.floor((g-B)/B)*B;cut+=c;seg.push([b,cut])}}prev={o,d:x.d};x.t=Math.max(0,o-cut)});
  n.forEach((x,i)=>{if(n[i+1])x.d=Math.min(x.d,n[i+1].t-x.t)});
  let sh=0;if(easy){let best=1e9;for(const k of[0,-1,1,-2,2,-3,3,-4,4,-5,5,6]){const c=n.filter(x=>[1,3,6,8,10].includes((x.m+k+120)%12)).length;if(c<best){best=c;sh=k}}}
  n.forEach(x=>x.m+=sh);const w=[...n].map(x=>x.m).sort((x,y)=>x-y),mid=w[w.length>>1],oct=Math.round((69-mid)/12)*12;
  n.forEach(x=>{x.m+=oct;while(x.m<57)x.m+=12;while(x.m>81)x.m-=12});
- const len=[],by=new Map();for(const x of n){const k=Math.floor(x.t/16);if(!by.has(k)){by.set(k,len.length);len.push([k*16,k*16+16])}x.part=by.get(k);x.f=0;x.t=Math.round(x.t*1000)/1000;x.d=Math.round(x.d*1000)/1000}
- return{n,len}}
+ const len=[],by=new Map();for(const x of n){const P=B*4,k=Math.floor(x.t/P+.005);if(!by.has(k)){by.set(k,len.length);len.push([k*P,k*P+P])}x.part=by.get(k);x.f=0;x.t=Math.round(x.t*1000)/1000;x.d=Math.round(x.d*1000)/1000}
+ const end=len.at(-1)?.[1]||0;
+ const map=t=>{let r=null;for(let i=0;i<seg.length;i++)if(t>=seg[i][0])r=t-seg[i][1]>=(seg[i+1]?seg[i+1][0]-seg[i+1][1]:end)?null:t-seg[i][1];return r},back=t=>{let c=seg[0][1];for(const[b,k]of seg)if(t>=b-k)c=k;return t+c};
+ return{n,len,q:{sh,end,map,back}}}
 /*END2*/
 let own=[];try{own=JSON.parse(localStorage.getItem('klavesy-moje')||'[]')}catch(e){}
 const mine=o=>({...o,own:1,g:'Moje',p:o.len,s:'Vlastní, '+o.n.length+' tónů'});S.push(...own.map(mine));
@@ -397,17 +422,22 @@ $('pick').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('err').textContent='';$('imp').hidden=true;
  try{im=midi(await f.arrayBuffer())}catch(x){im=null}
  if(!im||!im.tr.length){$('err').textContent='Tohle není čitelný MIDI soubor s melodií. Zkus jiný s koncovkou .mid.';return}
- const avg=t=>t.n.reduce((a,x)=>a+x.m,0)/t.n.length,sc=t=>(/melod|vocal|vox|voice|lead|zp[eě]v|sing/i.test(t.name)?100:0)+avg(t)/2-(t.n.length-melody(t.n).n.length)/t.n.length*40;
- let b=0;im.tr.forEach((t,i)=>{if(sc(t)>sc(im.tr[b]))b=i});
- $('i-track').innerHTML=im.tr.map((t,i)=>`<option value="${i}">${esc(t.name)} (${t.n.length} tónů)</option>`).join('');$('i-track').value=b;
+ const b=rank(im);
+ $('i-track').innerHTML=im.tr.map((t,i)=>[t.s,`<option value="${i}">${i==b?'★ ':''}${esc(t.lab)} (${t.n.length} tónů${t.ch>.4?', akordy':''})</option>`]).sort((x,y)=>y[0]-x[0]).map(x=>x[1]).join('');$('i-track').value=b;
  $('i-name').value=f.name.replace(/\.midi?$/i,'').replace(/[_-]+/g,' ').slice(0,60);$('imp').hidden=false;$('i-name').scrollIntoView({block:'center'})};
-$('i-save').onclick=()=>{const o={id:'moje-'+Date.now().toString(36),t:$('i-name').value.trim()||'Moje písnička',bpm:im.bpm,...melody(im.tr[$('i-track').value].n,$('i-easy').checked)};
+/* Poslech vybrané stopy, ať je jasné, která je melodie */
+let pv=[];const hush=()=>{pv.forEach(clearTimeout);pv=[];$('i-play').textContent='Poslechnout stopu'};
+$('i-play').onclick=()=>{if(pv.length)return hush();audio();const n=melody(im.tr[$('i-track').value].n).n.filter(x=>x.t<im.bar*8),k=60000/im.bpm;$('i-play').textContent='Zastavit';
+ pv=n.map(x=>setTimeout(()=>sound(x.m,x.d*k/1000),x.t*k));pv.push(setTimeout(hush,im.bar*8*k))};$('i-track').onchange=hush;
+$('i-save').onclick=()=>{const o={id:'moje-'+Date.now().toString(36),t:$('i-name').value.trim()||'Moje písnička',bpm:im.bpm,m:undefined};
+ const T=im.tr[$('i-track').value],{q,...M}=melody(T.n,$('i-easy').checked,im.bar);Object.assign(o,M,backing(im,T,q));hush();
  own.push(o);S.push(mine(o));if(!keep())alertSave=1;$('imp').hidden=true;location.hash=o.id};
 let alertSave=0;
 
 /* ---------- Levá ruka ---------- */
 const FL={48:5,50:4,52:4,53:2,55:1,57:1};
 function left(s){const o=[],add=(m,t,d,part,f)=>o.push({m,t,d,f,part,l:1});
+ if(s.lh){for(const[t,q]of s.lh){const p=s.len.findIndex(([a,z])=>t>=a&&t<z);if(p>=0)add(q>8?q+36:q+48,t,s.m||4,p,0)}return o}
  if(s.own){s.len.forEach(([a,z],part)=>{for(let t=a;t<z;t+=4){const w=Array(12).fill(0);let any=0;for(const n of s.n){const x=Math.min(n.t+n.d,t+4)-Math.max(n.t,t);if(x>0){w[n.m%12]+=x;any=1}}if(!any)continue;
    let b=-1,q=0;for(let c=0;c<12;c++)for(const k of[4,3]){const v=w[c]*1.2+w[(c+k)%12]+w[(c+7)%12]-([1,3,6,8,10].includes(c)?.6:0);if(v>b){b=v;q=c}}
    add(q>8?q+36:q+48,t,4,part,0)}});return o}
@@ -418,7 +448,7 @@ function left(s){const o=[],add=(m,t,d,part,f)=>o.push({m,t,d,f,part,l:1});
   const h=x.split('+');for(const c of h){add(N[c],t,L[0]/h.length,part,FG[N[c]]);t+=L[0]/h.length}}});return o}
 
 /* ---------- Uložené nastavení ---------- */
-let st={hand:'r',mode:'wait',speed:.75,stars:{},last:S[0].id,loop:false,acc:false,osn:false,mo:true,days:{},err:{},wrong:{},les:null,fav:{},hid:{}};
+let st={hand:'r',mode:'wait',speed:.75,stars:{},last:S[0].id,loop:false,acc:false,osn:false,mo:true,bk:true,days:{},err:{},wrong:{},les:null,fav:{},hid:{}};
 try{st={...st,...JSON.parse(localStorage.getItem('klavesy')||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem('klavesy',JSON.stringify(st))}catch(e){}};
 
@@ -586,12 +616,15 @@ async function midiOn(){for(let i=0;i<8&&!navigator.requestMIDIAccess;i++)await 
  try{md.a??=await navigator.requestMIDIAccess();md.a.onstatechange=bind;bind();md.e=''}catch(e){md.n=0;md.e=e?.name=='NotAllowedError'?'deny':'none';label()}}
 function linked(p){const was=md.n;md.n=1;md.nm=/casio/i.test(p?.name||'')?'Casio':'Klávesy';if(mic)micOff();label();if(!was){st.midi=1;save();size();if(!$('play').hidden)say('Klávesy jsou připojené. Hraj.')}}
 function bind(){const live=p=>p.state!='disconnected',I=[...md.a.inputs.values()].filter(live),O=[...md.a.outputs?.values()||[]].filter(p=>live(p)&&!virt(p));
- I.forEach(p=>p.onmidimessage=e=>midiIn(e,p));if(O[0]&&md.o!=O[0]){md.o=O[0];try{md.o.send([0xC1,0])}catch(e){}}if(!O[0])md.o=null;
+ I.forEach(p=>p.onmidimessage=e=>midiIn(e,p));if(O[0]&&md.o!=O[0]){md.o=O[0];try{md.o.send([0xC1,0]);md.o.send([0xC2,0])}catch(e){}}if(!O[0])md.o=null;
  const k=I.find(p=>!virt(p));if(k)linked(k);else if(md.n){md.n=0;held.clear();label();size();if(!$('play').hidden)say('Klávesy se odpojily.',5000)}else label()}
 const held=new Set();
 function midiIn(e,p){const[c,m,v]=e.data,k=c&240;if(k!=144&&k!=128)return;if(k==144&&v>0){if(!md.n)linked(p);held.add(m);if(!$('free').hidden)freeOn();else if(!$('play').hidden)keyIn(m)}else held.delete(m)}
 /* Zvuk hraje přímo z kláves na druhém kanálu, jinak z telefonu */
 function sound(m,d=1){if(md.o&&st.mo)try{const t=performance.now();md.o.send([0x91,m,72]);md.o.send([0x81,m,0],t+Math.max(.15,d)*1000);return}catch(e){}tone(m,d)}
+function soft(m,d,bass){if(md.o&&st.mo)try{const t=performance.now();md.o.send([0x92,m,bass?58:36]);md.o.send([0x82,m,0],t+Math.max(.1,d)*1000);return}catch(e){}
+ const c=audio(),t=c.currentTime,g=c.createGain(),o=c.createOscillator();o.type='triangle';o.frequency.value=440*2**((m-69)/12);o.connect(g).connect(c.destination);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(bass?.2:.05,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.12+d);o.start(t);o.stop(t+.15+d)}
 function tick(hi){if(md.o&&st.mo)try{const n=hi?76:77;md.o.send([0x99,n,85]);md.o.send([0x89,n,0],performance.now()+90);return}catch(e){}click(hi)}
 /* Ovládání bez sahání na telefon: první tón spustí hru, krajní C potvrzují */
 function keyIn(m){if(!$('res').hidden){const b=$('res').querySelectorAll('button');if(m==96)b[0].click();else if(m==36)b[b.length-1].click();return}
@@ -610,14 +643,15 @@ if(st.midi||window.midiweb)midiOn();label();[400,1200,3000].forEach(t=>setTimeou
 /* ---------- Hra ---------- */
 let song,part=-1,notes=[],end=0,okT=0,pos=0,run=null,errs,keys={},lastT=0,beat,sayT=0;
 function say(t,ms=2600){$('say').textContent=t;clearTimeout(sayT);if(t)sayT=setTimeout(()=>$('say').textContent='',ms)}
-let lp=null,acc=[],fx=[],still=matchMedia('(prefers-reduced-motion:reduce)').matches,played=0,lastHit=0;
+let lp=null,bk=[],bi=0,acc=[],fx=[],still=matchMedia('(prefers-reduced-motion:reduce)').matches,played=0,lastHit=0;
 function open(s,p=-1){song=s;part=p<s.len.length?p:-1;theme(s.g);$('prog').hidden=$('free').hidden=true;st.last=s.id;tab=s.g;save();$('home').hidden=true;$('play').hidden=false;$('name').textContent=s.t;load();ui();scrollTo(0,0);if(alertSave){alertSave=0;say('Písnička se nevešla do paměti, po zavření zmizí.',6000)}}
 const cur=()=>{const f=notes.find(n=>!n.hit);return f?notes.filter(n=>!n.hit&&Math.abs(n.t-f.t)<.02):[]};
 const names=w=>w.map(n=>nm(n.m)).join(' + ');
 const line=()=>{song.l??=left(song);return st.hand=='r'?song.n:st.hand=='l'?song.l:[...song.n,...song.l].sort((a,b)=>a.t-b.t||a.m-b.m)};
 function load(){stop();const[a,z]=part<0?[0,song.len.at(-1)[1]]:song.len[part];
  notes=line().filter(n=>part<0||n.part==part).map(n=>({...n,t:n.t-a,hit:0,miss:0,bad:0}));end=z-a;pos=-1;
- acc=wantAcc()?(st.hand=='r'?song.l:song.n).filter(n=>part<0||n.part==part).map(n=>({...n,t:n.t-a})):[];range()}
+ acc=wantAcc()?(st.hand=='r'?song.l:song.n).filter(n=>part<0||n.part==part).map(n=>({...n,t:n.t-a})):[];
+ const L=st.hand!='r'||wantAcc();bk=st.bk&&song.bk?song.bk.filter(n=>n[0]>=a-.01&&n[0]<z&&!(n[3]&&L)).map(n=>[n[0]-a,n[1],n[2],n[3]]):[];bi=0;range()}
 const wantAcc=()=>st.acc&&st.hand!='b';
 const mode=()=>cs?.mode||st.mode,loopOn=()=>cs?!!cs.loop:st.loop;
 function ui(){$('m-wait').setAttribute('aria-pressed',mode()=='wait');$('m-time').setAttribute('aria-pressed',mode()=='time');$('start').textContent=loopOn()?'Začít smyčku':'Začít hrát';$('tempo').textContent=Math.round(st.speed*100)+' %';$('tempo').ariaLabel='Rychlost '+$('tempo').textContent;$('hand').innerHTML=(st.hand!='r'?'<i style="background:#4fc8f5"></i>':'')+(st.hand!='l'?'<i style="background:#ffd02e"></i>':'')+{r:'Pravá',l:'Levá',b:'Obě'}[st.hand];$('hand').ariaLabel='Ruka: '+{r:'pravá',l:'levá',b:'obě'}[st.hand];
@@ -630,7 +664,7 @@ $('halt').onclick=()=>load();
 const play=()=>{load();if(loopOn())lp={s:'wait',v:.6};begin(lp?'wait':mode())};
 $('start').onclick=play;
 const OPT0=[['loop','Smyčka se zrychlováním','Opakuje vybranou část. Po čistém zahrání přidá tempo.'],['acc','Druhou ruku hraje aplikace','Ty hraješ jednu, aplikace druhou. S mikrofonem si vezmi sluchátka, s kabelem je nepotřebuješ.'],['osn','Noty v osnově','Nad padajícími notami běží i notový zápis.']];
-function opts(){const o=k=>k=='loop'?loopOn():st[k],OPT=[...OPT0,...(md.o?[['mo','Zvuk z kláves','Ukázky, doprovod a metronom hrají z reproduktorů kláves.']]:[])];$('opts').firstElementChild.innerHTML='<h2>Možnosti</h2>'+OPT.map(x=>`<button data-o="${x[0]}" aria-pressed="${!!o(x[0])}"><span>${x[1]}<small>${x[2]}</small></span><u></u></button>`).join('')+(md.n?'':'<button class="pl" data-o="conn">Připojit klávesy</button>')+'<button class="main" data-o="">Hotovo</button>';$('opts').hidden=false}
+function opts(){const o=k=>k=='loop'?loopOn():st[k],OPT=[...OPT0,...(song.bk?.length?[['bk','Doprovod z MIDI','V ukázce a v tempu hraje basa a akordy z původního souboru.']]:[]),...(md.o?[['mo','Zvuk z kláves','Ukázky, doprovod a metronom hrají z reproduktorů kláves.']]:[])];$('opts').firstElementChild.innerHTML='<h2>Možnosti</h2>'+OPT.map(x=>`<button data-o="${x[0]}" aria-pressed="${!!o(x[0])}"><span>${x[1]}<small>${x[2]}</small></span><u></u></button>`).join('')+(md.n?'':'<button class="pl" data-o="conn">Připojit klávesy</button>')+'<button class="main" data-o="">Hotovo</button>';$('opts').hidden=false}
 $('opt').onclick=()=>{if(!$('opts').hidden){$('opts').hidden=true;return}load();opts()};
 $('opts').onclick=e=>{const b=e.target.closest('[data-o]'),k=b?.dataset.o;if(!b){if(e.target==$('opts'))$('opts').hidden=true;return}if(!k){$('opts').hidden=true;return}
  if(k=='conn')return conn();if(k=='bt'){window.midiweb.openBluetoothMIDI();return}if(k=='micro'){$('opts').hidden=true;micOn();return}if(k=='retry'){md.a=null;b.textContent='Hledám…';midiOn().then(conn);return}
@@ -639,7 +673,7 @@ let wl=null;
 async function awake(){try{if(!wl||wl.released)wl=await navigator.wakeLock.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!$('play').hidden||!$('free').hidden))awake()});
 function begin(m){audio();awake();run=m;$('play').classList.add('run');errs=0;pos=m=='time'?-(song.m||4):-1;beat=null;lastHit=performance.now();$('start').hidden=true;say('');size()}
-function stop(){if(md.o&&run)try{md.o.send([0xB1,123,0])}catch(e){}run=null;lp=null;fx=[];$('opts').hidden=true;bank();$('play').classList.remove('run');$('start').hidden=false;$('res').hidden=true;$('cnt').textContent='';keys={}}
+function stop(){if(md.o&&run)try{md.o.send([0xB1,123,0]);md.o.send([0xB2,123,0])}catch(e){}run=null;lp=null;fx=[];$('opts').hidden=true;bank();$('play').classList.remove('run');$('start').hidden=false;$('res').hidden=true;$('cnt').textContent='';keys={}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&run){load()}});
 const bps=()=>song.bpm/60*(lp?lp.v:st.speed);
 /* Čas cvičení se ukládá po dnech, bez dlouhých pauz */
@@ -742,6 +776,7 @@ function step(now){requestAnimationFrame(step);const dt=Math.max(0,Math.min(.05,
   if(run){const was=pos;pos+=dt*bps();if(run!='demo'&&now-lastHit<15000)played+=dt;
    if(run=='wait'){const w=cur()[0];if(w)pos=Math.min(pos,w.t)}
    if(run=='demo')for(const n of notes)if(n.t>was&&n.t<=pos||n.t==0&&was<0&&pos>=0){if(!n.hit){n.hit=1;sound(n.m,n.d/bps()*.85);flash(n.m,'ok')}}
+   if((run=='demo'||run=='time'&&!mic)&&bk.length)while(bi<bk.length&&bk[bi][0]<=pos){const n=bk[bi++];soft(n[1],n[2]/bps()*.9,n[3])}
    if(run!='demo'&&acc.length){const w=run=='wait'?cur()[0]:null;for(const n of acc)if(!n.hit&&n.t<=pos&&!(w&&w.t<=n.t+.01)){n.hit=1;sound(n.m,n.d/bps()*.85);flash(n.m,'ok')}}
    if(run=='time'){const b=Math.floor(pos);if(b!=beat){beat=b;if(!mic)tick(b%(song.m||4)==0);$('cnt').textContent=b<0?-b:''}
     for(const n of notes)if(!n.hit&&!n.miss&&(pos-n.t)/bps()>.4)n.miss=1}
