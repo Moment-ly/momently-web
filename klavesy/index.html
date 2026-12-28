@@ -20,6 +20,7 @@
 :root[data-th="Rozcvičky"]{--base:#26242c;--mid:#4b4652;--c1:#77707fcc;--c2:#57505fcc;--c3:#6b4a4fcc;--c4:#4c4954cc}
 :root[data-th="Dětské"]{--base:#6e1036;--mid:#b03a55;--c1:#ff8a3dcc;--c2:#e0366fcc;--c3:#c2308fcc;--c4:#ff6a4dcc}
 :root[data-th="Koledy"]{--base:#06291d;--mid:#1d5a40;--c1:#a87a1ccc;--c2:#0f6242cc;--c3:#7d1b26cc;--c4:#1a6b45cc}
+:root[data-th="Lidové"]{--base:#0d1d49;--mid:#2f4c94;--c1:#3f74c9cc;--c2:#23479ecc;--c3:#a3303acc;--c4:#2b59b5cc}
 :root[data-th="Moje"]{--base:#062c36;--mid:#1d5c6b;--c1:#2b8a93cc;--c2:#0f5a70cc;--c3:#24496fcc;--c4:#1d7a78cc}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -48,11 +49,11 @@ h1,h2,p{margin:0}
 #go{padding:10px 24px;font-weight:600;text-align:left;min-height:50px}
 #pic{display:block;width:100%;height:auto;margin-top:24px;border-radius:26px;filter:drop-shadow(0 14px 22px #2b000a66)}
 #list{list-style:none;margin:10px auto 0;padding:6px 18px;border-radius:30px;width:calc(100% - var(--l) - var(--r));max-width:760px}
-#list button{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:14px;align-items:center;width:100%;text-align:left;padding:14px 0}
-#list li+li{border-top:1px solid #ffffff2e}#tabs{display:flex;flex-wrap:wrap;gap:2px;margin:20px auto 0;padding:5px;border-radius:30px;width:fit-content;max-width:min(760px,calc(100% - var(--l) - var(--r)))}#tabs button{border-radius:99px;padding:0 11px;font-size:15px;font-weight:500}#tabs [aria-pressed=true]{background:linear-gradient(170deg,#fff,#ffffffd9);color:var(--ink)}
+#list button{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:12px;align-items:center;width:100%;text-align:left;padding:14px 0}
+#list li+li{border-top:1px solid #ffffff2e}#tabs{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;margin:10px auto 0;padding:5px;border-radius:30px;width:fit-content;max-width:min(760px,calc(100% - var(--l) - var(--r)))}#tabs button{border-radius:99px;padding:0 11px;font-size:15px;font-weight:500}#tabs [aria-pressed=true]{background:linear-gradient(170deg,#fff,#ffffffd9);color:var(--ink)}
 #list b{display:block;font-size:19px;font-weight:600;line-height:1.25}
 #list span{font-size:15px;color:var(--soft)}
-#list svg.c{width:92px;height:38px;display:block}
+#list svg.c{width:72px;height:34px;display:block}
 .stars{display:inline-flex;gap:2px;vertical-align:-2px;margin-right:6px}
 </style>
 <div class="top"><div class="in">
@@ -71,11 +72,13 @@ h1,h2,p{margin:0}
 #les button{padding:10px 26px;font-weight:600;min-height:50px}
 </style>
 <h2>Dnešní lekce</h2><p id="l-sub"></p><ol id="l-list"></ol><button class="main" id="l-go"></button></section>
+<div id="bar2"><label class="glass"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.500"/><path d="M13 13l4.500 4.500"/></svg><input id="find" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="Najít písničku" aria-label="Najít písničku"><button id="clr" aria-label="Smazat hledání" hidden>✕</button></label><button id="edit" class="glass">Upravit</button></div>
 <div id="tabs" class="glass" role="group" aria-label="Druh písniček"></div>
 <ol id="list" class="glass"></ol>
 <style>
-#list li{position:relative}#list button.del{position:absolute;right:0;bottom:0;width:auto;display:block;padding:0 0 0 12px;font-size:14px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
-#list .own{padding-bottom:42px}
+#list li{display:flex;align-items:center}#list button.go{flex:1}#list button.ico{flex:none;width:48px;height:48px;padding:0;display:grid;grid-template-columns:none;place-items:center;margin-right:-12px;color:#ffffffb3}#list .ico.on{color:var(--hit)}#list .ico.sure{width:auto;padding:0 14px;margin:0;border-radius:99px;background:#fff;color:#a8191f;font-weight:600;font-size:15px}
+#list li.no{padding:18px 0;color:var(--soft)}#list #back2{width:auto;display:block;color:#fff;border-radius:99px;padding:8px 20px;font-weight:600}
+#bar2{display:flex;gap:8px;margin:20px auto 0;width:calc(100% - var(--l) - var(--r));max-width:760px}#bar2 label{flex:1;display:flex;align-items:center;gap:10px;border-radius:99px;padding:0 6px 0 16px;height:50px}#bar2 input{flex:1;height:48px;border:0;background:none;color:#fff;font:inherit;font-size:17px;outline:0}#bar2 input::placeholder{color:#ffffffc4}#bar2 label:focus-within{outline:3px solid var(--hit)}#clr{width:40px}#edit{border-radius:99px;padding:0 18px;font-weight:600}#edit[aria-pressed=true]{background:#fff;color:var(--ink)}
 #add{margin:18px auto calc(28px + var(--b));padding:24px 20px;border-radius:30px;width:calc(100% - var(--l) - var(--r));max-width:760px}
 #add h2{font-size:26px;line-height:1.1}#add p{margin:8px 0 16px;max-width:52ch}
 #add button{padding:10px 24px;font-weight:600;min-height:50px}
@@ -101,7 +104,7 @@ h1,h2,p{margin:0}
 @media (orientation:landscape) and (max-height:500px){
 #home:not([hidden]){display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0 18px;align-items:start;max-width:1000px;margin:auto;padding:0 var(--r) 0 var(--l)}
 .top{grid-row:1/9;position:sticky;top:0;padding:calc(14px + var(--t)) 0 0}.top h1{font-size:36px}.top p{font-size:16px;margin:4px 0 12px}#pic{margin-top:16px;border-radius:18px}
-#les,#tabs,#list,#add{grid-column:2}#les{width:100%;margin:calc(12px + var(--t)) 0 0;padding:16px 20px}#tabs{margin:12px 0 0;max-width:100%}#list,#add{width:100%}#pic{margin-top:14px}.row2 button{min-height:44px;padding:6px 16px}
+#les,#bar2,#tabs,#list,#add{grid-column:2}#bar2{width:100%;margin:12px 0 0}#les{width:100%;margin:calc(12px + var(--t)) 0 0;padding:16px 20px}#tabs{margin:12px 0 0;max-width:100%}#list,#add{width:100%}#pic{margin-top:14px}.row2 button{min-height:44px;padding:6px 16px}
 }
 </style>
 <main id="prog" hidden>
@@ -238,6 +241,28 @@ const S=[
 {g:'Dětské',id:"kalamajka",t:"Kalamajka",s:"Ruka se postupně posouvá dolů",bpm:76,p:["G4,.5,4 E4,.5,2 G4,.5,4 E4,.5,2 F4,.5,3 G4,.5,4 A4,1,5","F4,.5,3 D4,.5,1 F4,.5,3 D4,.5,1 E4,.5,2 F4,.5,3 G4,1,4","E4,.5,4 C4,.5,2 E4,.5,4 C4,.5,2 D4,.5,3 E4,.5,4 F4,1,5","D4,.5,3 B3,.5,1 D4,.5,3 B3,.5,1 C4,.5,2 E4,.5,4 C4,1,2"]},
 {g:'Dětské',id:"most",t:"Na tom pražským mostě",s:"Velký krok z G na horní C",bpm:80,p:["G4,.5,2 G4,.5,2 G4,.5,2 G4,.5,2 C5,1,5 G4,1,2 E4,.5,1 E4,.5,1 E4,.5,1 E4,.5,1 G4,1,3 E4,1,1","F4,.5,2 A4,.5,4 A4,.5,4 F4,.5,2 E4,.5,1 G4,.5,3 G4,.5,3 E4,.5,1 D4,.5,1 E4,.5,2 F4,.5,3 G4,.5,4 A4,1,5 G4,1,4","F4,.5,3 A4,.5,5 A4,.5,5 F4,.5,3 E4,.5,2 G4,.5,4 G4,.5,4 E4,.5,2 D4,.5,1 E4,.5,2 F4,.5,3 E4,.5,2 D4,1,2 C4,1,1"]},
 {g:'Dětské',id:"holka",t:"Holka modrooká",s:"Klidná, palec začíná na D",bpm:130,p:["G4,2,4 A4,2,5 G4,1,4 G4,1,4 E4,1,2 G4,1,4 F4,1,3 F4,1,3 D4,1,1 F4,1,3 G4,1,4 G4,1,4 E4,1,2 F4,1,3","G4,2,4 A4,2,5 G4,1,4 G4,1,4 E4,1,2 G4,1,4 F4,1,3 F4,1,3 D4,1,1 F4,1,3 E4,4,2","F4,1,3 F4,1,3 D4,1,1 F4,1,3 G4,1,4 G4,1,4 E4,1,2 G4,1,4 F4,1,3 F4,1,3 D4,1,1 F4,1,3 G4,1,4 G4,1,4 E4,1,2 F4,1,3","G4,2,4 A4,2,5 G4,1,4 G4,1,4 E4,1,2 G4,1,4 F4,1,3 F4,1,3 D4,1,1 F4,1,3 E4,4,2"]},
+{g:'Dětské',id:"kone",t:"Já mám koně",s:"Vraní koně, s nízkými tóny",bpm:120,p:["C4,1,4 C4,1,4 B3,1,3 G3,1,1 C4,1,4 C4,1,4 B3,1,3 G3,1,1 A3,1,2 A3,1,2 B3,1,3 B3,1,3 C4,4,4","C4,1,1 E4,1,3 E4,1,3 G4,1,5 G4,1,5 F4,1,4 D4,2,2 C4,1,1 E4,1,2 E4,1,2 G4,1,4 G4,1,4 F4,1,3 D4,2,1","C4,1,4 C4,1,4 B3,1,3 G3,1,1 C4,1,4 C4,1,4 B3,1,3 G3,1,1 A3,1,2 A3,1,2 B3,1,3 B3,1,3 C4,4,4"]},
+{g:'Dětské',id:"kaco",t:"Utíkej, Káčo",s:"Na tři doby, s horním C",bpm:120,m:3,p:["C4,1,1 E4,1,2 G4,1,3 C5,2,5 A4,1,3 A4,1,3 G4,1,2 G4,1,2 A4,1,3 G4,1,2 G4,1,2","E4,1,1 E4,1,1 E4,1,1 G4,2,3 D4,1,1 F4,1,3 E4,1,2 E4,1,2 F4,1,3 E4,1,2 E4,1,2","C4,1,1 E4,1,3 G4,1,1 C5,2,4 E5,1,5 D5,2,4 D5,1,4 C5,3,3"]},
+{g:'Dětské',id:"nanynka",t:"Šla Nanynka do zelí",s:"Známá a svižná",bpm:120,p:["E4,1,2 E4,1,2 E4,1,2 E4,1,2 E4,1,2 F4,1,3 G4,2,4 A4,1,5 G4,1,4 F4,2,3 G4,1,4 F4,1,3 E4,2,2","E4,1,2 E4,1,2 E4,1,2 E4,1,2 E4,1,2 F4,1,3 G4,2,4 A4,1,5 G4,1,4 F4,2,3 E4,4,2","G4,1,4 G4,1,4 A4,1,5 G4,1,4 D4,1,1 D4,1,1 D4,2,1 G4,1,3 G4,1,3 A4,1,4 G4,1,3 E4,1,1 E4,1,1 E4,2,1","C5,1,5 C5,1,5 C5,2,5 A4,1,4 A4,1,4 A4,2,4 G4,1,3 E4,1,2 F4,1,3 D4,1,2 C4,1,1 C4,1,1 C4,2,1"]},
+{g:'Dětské',id:"dudy",t:"Šel tudy, měl dudy",s:"Pět prstů, ruka stojí na C",bpm:116,p:["G4,2,5 E4,1,3 F4,1,4 G4,2,5 E4,1,3 F4,1,4 G4,1,5 F4,1,4 E4,1,3 D4,1,2 C4,2,1 C4,2,1","D4,2,2 D4,1,2 E4,1,3 D4,2,2 D4,1,2 E4,1,3 G4,1,5 F4,1,4 E4,1,3 D4,1,2 C4,2,1 C4,2,1"]},
+{g:'Dětské',id:"udelano",t:"Už je to uděláno",s:"Pět prstů, ruka stojí na C",bpm:120,p:["G4,2,5 E4,1,3 E4,1,3 D4,1,2 D4,1,2 E4,1,3 E4,1,3 G4,2,5 E4,1,3 E4,1,3 D4,1,2 D4,1,2 C4,2,1","D4,1,2 D4,1,2 E4,1,3 E4,1,3 D4,1,2 D4,1,2 E4,1,3 E4,1,3 G4,1,5 G4,1,5 E4,1,3 E4,1,3 D4,1,2 D4,1,2 C4,2,1"]},
+{g:'Dětské',id:"cibulenka",t:"Cib, cib, cibulenka",s:"Pět prstů s pauzami",bpm:116,p:["G4,1,5 R,1 G4,1,5 R,1 G4,1,5 E4,1,3 C4,1,1 E4,1,3 G4,1,5 R,1 G4,1,5 R,1 G4,1,5 E4,1,3 C4,1,1 E4,1,3","D4,1,2 D4,1,2 D4,1,2 D4,1,2 C4,1,1 E4,1,3 G4,2,5 D4,1,2 D4,1,2 D4,1,2 D4,1,2 E4,1,3 D4,1,2 C4,2,1","D4,1,2 D4,1,2 D4,1,2 D4,1,2 C4,1,1 E4,1,3 G4,2,5 D4,1,2 D4,1,2 D4,1,2 D4,1,2 E4,1,3 D4,1,2 C4,2,1"]},
+{g:'Dětské',id:"okynko",t:"Pod naším okýnkem",s:"Pomalá a zpěvná",bpm:104,p:["E4,1,1 E4,1,1 E4,2,1 G4,1,3 A4,1,4 G4,2,3 G4,1,3 F4,1,2 F4,2,2 F4,1,2 E4,1,1 E4,2,1","E4,1,1 E4,1,1 E4,2,1 G4,1,3 A4,1,4 G4,2,3 G4,1,3 F4,1,2 F4,2,2 E4,4,1","A4,1,4 A4,1,4 A4,2,4 A4,1,4 G4,1,3 G4,2,3 G4,1,3 F4,1,2 F4,2,2 F4,1,2 E4,1,1 E4,2,1","E4,1,1 E4,1,1 E4,2,1 G4,1,3 A4,1,4 G4,2,3 G4,1,3 F4,1,2 F4,2,2 E4,4,1"]},
+{g:'Dětské',id:"ovecka",t:"Běžela ovečka",s:"Pět prstů, krokem",bpm:108,p:["C4,1,1 D4,1,2 E4,2,3 F4,2,4 F4,1,4 F4,1,4 F4,1,4 E4,1,3 D4,2,2 E4,2,3 E4,1,3 E4,1,3","E4,1,3 D4,1,2 C4,2,1 D4,2,2 D4,1,2 D4,1,2 D4,1,2 E4,1,3 D4,2,2 C4,4,1"]},
+{g:'Dětské',id:"janicku",t:"Spi, Janíčku, spi",s:"Ukolébavka, pět prstů",bpm:88,p:["C4,1,1 E4,1,3 E4,1,3 D4,1,2 C4,2,1 R,2 C4,1,1 E4,1,3 E4,1,3 D4,1,2 C4,2,1 R,2","C4,1,1 D4,1,2 E4,1,3 D4,1,2 G4,1,5 E4,1,3 D4,2,2 C4,1,1 D4,1,2 E4,1,3 D4,1,2 G4,1,5 E4,1,3 D4,2,2","E4,1,3 G4,1,5 F4,1,4 E4,1,3 D4,2,2 R,2 D4,1,2 F4,1,4 E4,1,3 D4,1,2 C4,2,1 R,2"]},
+{g:'Lidové',id:"kutna",t:"Já jsem z Kutný Hory",s:"Pochodová",bpm:120,p:["C4,2,1 D4,2,2 E4,1,3 G4,1,5 G4,1,5 F4,1,4 E4,1,3 G4,1,5 G4,1,5 F4,1,4 E4,1,3 E4,1,3 D4,1,2 D4,1,2 C4,4,1","G4,1,4 G4,1,4 G4,1,4 G4,1,4 A4,1,5 A4,1,5 A4,2,5 F4,1,3 F4,1,3 F4,1,3 F4,1,3 G4,1,4 G4,1,4 G4,2,4","C4,2,1 D4,2,2 E4,1,3 G4,1,5 G4,1,5 F4,1,4 E4,1,3 G4,1,5 G4,1,5 F4,1,4 E4,1,3 E4,1,3 D4,1,2 D4,1,2 C4,4,1"]},
+{g:'Lidové',id:"frydek",t:"Okolo Frýdku",s:"Dlouhé zpěvné tóny",bpm:120,p:["C4,2,1 C4,1,1 E4,1,3 G4,3,5 E4,1,3 E4,2,3 D4,2,2 F4,4,3","F4,2,3 F4,1,3 G4,1,4 A4,3,5 F4,1,3 F4,2,3 E4,2,2 G4,4,4","G4,1,4 G4,1,4 F4,1,3 D4,1,1 E4,2,2 E4,1,2 E4,1,2 D4,1,1 E4,1,2 F4,1,3 A4,1,5 G4,2,4 G4,1,4 F4,1,3 E4,2,2 D4,2,1 C4,4,2"]},
+{g:'Lidové',id:"bavorov",t:"Kdyby byl Bavorov",s:"Jihočeská, šest tónů",bpm:112,p:["E4,1,2 E4,1,2 E4,2,2 G4,1,4 A4,1,5 G4,2,4 G4,1,4 F4,1,3 D4,1,1 F4,1,3 E4,4,2","E4,1,2 E4,1,2 E4,2,2 G4,1,4 A4,1,5 G4,2,4 G4,1,4 F4,1,3 D4,1,1 F4,1,3 E4,4,2","A4,1,5 A4,1,5 A4,1,5 A4,1,5 A4,1,5 G4,1,4 G4,2,4 G4,1.5,4 A4,.5,5 G4,1,4 F4,1,3 F4,1,3 E4,1,2 E4,2,2","E4,1,2 E4,1,2 E4,2,2 G4,1,4 A4,1,5 G4,2,4 G4,1,4 F4,1,3 D4,1,1 F4,1,3 E4,4,2"]},
+{g:'Lidové',id:"slouzil",t:"Když jsem já sloužil",s:"To první léto, s nízkým G",bpm:120,p:["C4,2,2 C4,1,2 C4,1,2 C4,2,2 E4,2,4 D4,1,3 C4,1,2 B3,1,1 C4,1,2 D4,4,3","D4,2,3 D4,1,3 D4,1,3 D4,2,3 F4,2,5 E4,1,4 E4,1,4 D4,1,3 D4,1,3 C4,4,2","G3,1,1 C4,1,3 C4,1,3 C4,1,3 E4,2,5 C4,1,3 C4,1,3 D4,1,4 C4,1,3 B3,1,2 C4,1,3 D4,4,4","D4,1,4 D4,1,4 D4,1,4 D4,1,4 D4,2,4 F4,2,5 E4,1,4 E4,1,4 D4,1,3 D4,1,3 C4,4,2"]},
+{g:'Lidové',id:"holubicka",t:"Vyletěla holubička",s:"Celá stupnice nahoru",bpm:116,p:["C4,1,1 D4,1,2 E4,1,3 F4,1,4 G4,1,1 A4,1,2 B4,1,3 G4,1,1 C5,2,4 C5,2,4 B4,4,3 A4,2,2 A4,2,2 G4,4,1","F4,1,3 A4,1,5 F4,1,3 D4,1,1 E4,1,2 G4,1,4 E4,1,2 C4,1,1 D4,2,2 D4,2,2 G4,4,4","F4,1,3 A4,1,5 F4,1,3 D4,1,1 E4,1,2 G4,1,4 E4,1,2 C4,1,1 D4,2,2 D4,2,2 C4,4,1"]},
+{g:'Lidové',id:"voda",t:"Teče voda, teče",s:"Na tři doby, začíná předtaktím",bpm:96,m:3,p:["R,2 G3,1,1 E4,2,5 E4,1,5 D4,1,4 C4,1,3 D4,1,4 C4,2,3","G3,1,1 F4,2,5 F4,1,5 E4,1,3 C4,1,1 E4,1,2 D4,3,1","E4,1,2 F4,1,3 G4,1,4 G4,1,4 A4,1,5 G4,1,4 G4,1,4 F4,1,3 E4,1,2 D4,2,1 G4,.5,5 F4,.5,4","E4,2,3 E4,1,3 D4,1,2 C4,1,1 D4,1,2 C4,3,1"]},
+{g:'Lidové',id:"louka",t:"Na tý louce zelený",s:"Valčík s větším rozsahem",bpm:126,m:3,p:["E4,2,2 D4,1,1 E4,2,2 G4,1,4 G4,2,4 F4,1,3 D4,3,1 F4,2,2 E4,1,1 F4,2,2 A4,1,4 A4,2,4 G4,1,3 E4,3,1","C5,2,5 B4,1,4 C5,1,5 B4,1,4 A4,1,3 G4,2,2 C5,1,5 E4,2,1 G4,1,3 F4,2,2 E4,1,1 F4,2,2 D4,1,1 E4,1,2 F4,1,3 G4,1,4 G4,1,2 A4,1,3 B4,1,4","C5,2,5 B4,1,4 C5,1,5 B4,1,4 A4,1,3 G4,2,2 C5,1,5 E4,2,1 G4,1,3 F4,2,2 E4,1,1 F4,2,2 D4,1,1 E4,1,2 F4,1,3 G4,1,4 E4,3,2"]},
+{g:'Lidové',id:"mesicek",t:"Měsíček svítí",s:"Pět prstů, na tři doby",bpm:104,m:3,p:["C4,1,1 C4,1,1 C4,1,1 C4,2,1 D4,1,2 E4,1,3 E4,1,3 E4,1,3 E4,2,3 F4,1,4 G4,1.5,5 F4,.5,4 E4,1,3 F4,1.5,4 E4,.5,3 D4,1,2 E4,1,3 E4,.5,3 D4,.5,2 E4,.5,3 F4,.5,4 E4,3,3","G4,1,5 F4,1,4 E4,1,3 G4,1,5 F4,2,4 F4,1,4 E4,1,3 D4,1,2 F4,1,4 E4,2,3","C4,1,1 C4,1,1 C4,1,1 C4,2,1 D4,1,2 E4,1,3 E4,1,3 E4,1,3 E4,2,3 F4,1,4 G4,1.5,5 F4,.5,4 E4,1,3 F4,1.5,4 E4,.5,3 D4,1,2 E4,1,3 E4,.5,3 D4,.5,2 E4,.5,3 F4,.5,4 E4,3,3"]},
+{g:'Lidové',id:"dolesa",t:"Já do lesa nepojedu",s:"Živá, na tři doby",bpm:100,m:3,p:["C4,.5,1 E4,.5,3 G4,1,5 G4,1,2 C5,.5,5 C5,.5,5 G4,1,4 G4,1,4 F4,.5,3 F4,.5,3 D4,1,2 D4,1,2 C4,.5,1 E4,.5,3 G4,2,5","C4,.5,1 E4,.5,3 G4,1,5 G4,1,2 C5,.5,5 C5,.5,5 G4,1,4 G4,1,4 F4,.5,3 F4,.5,3 D4,1,2 D4,1,2 C4,.5,1 E4,.5,3 C4,2,1","F4,.5,4 F4,.5,4 D4,1,2 D4,1,2 C4,.5,1 E4,.5,3 G4,1,5 G4,1,5 F4,.5,4 F4,.5,4 D4,1,2 D4,1,2 C4,.5,1 E4,.5,3 G4,2,5","C4,.5,1 E4,.5,3 G4,1,5 G4,1,2 C5,.5,5 C5,.5,5 G4,1,4 G4,1,4 F4,.5,3 F4,.5,3 D4,1,2 D4,1,2 C4,.5,1 E4,.5,3 C4,2,1"]},
+{g:'Lidové',id:"komari",t:"Komáři se ženili",s:"Se skokem o celou oktávu",bpm:126,p:["G4,1,5 G4,1,5 F4,1,4 F4,1,4 E4,1,3 E4,1,3 G4,2,5 D4,2,2 F4,2,4 E4,1,3 E4,1,3 G4,2,5","G4,1,5 G4,1,5 F4,1,4 F4,1,4 E4,1,3 E4,1,3 G4,2,5 D4,2,2 F4,2,4 E4,1,3 D4,1,2 C4,2,1","C4,2,1 C5,2,5 A4,3,3 B4,1,4 C5,1,5 B4,1,4 A4,2,3 C5,1,5 B4,1,4 A4,2,3 G4,1,2 A4,1,4 G4,1,3 F4,1,2 E4,2,1 F4,2,2 G4,4,3","C4,2,1 C5,2,5 A4,3,3 B4,1,4 C5,1,5 B4,1,4 A4,2,3 C5,1,5 B4,1,4 A4,2,3 G4,1,2 A4,1,3 G4,1,2 F4,1,1 E4,2,3 D4,2,2 C4,4,1"]},
+{g:'Lidové',id:"muzikant",t:"Já jsem muzikant",s:"Delší, s nízkým G",bpm:132,p:["C4,2,2 D4,2,3 E4,1,4 E4,1,4 E4,1,4 F4,1,5 D4,1,4 D4,1,4 D4,1,4 E4,1,5 C4,1,4 B3,1,3 A3,1,2 G3,1,1","C4,2,2 D4,2,3 E4,1,4 E4,1,4 E4,1,4 F4,1,5 D4,1,3 D4,1,3 D4,1,3 E4,1,4 C4,4,2","G4,2,5 E4,1,4 C4,1,2 D4,2,3 G3,2,1 G4,1,5 G4,1,5 E4,1,3 C4,1,2 D4,2,3 G3,2,1","G4,2,5 E4,1,4 C4,1,2 D4,2,3 G3,2,1 G4,1,5 G4,1,5 E4,1,3 C4,1,2 D4,2,3 G3,2,1","C4,1,2 C4,1,2 C4,1,2 D4,1,3 E4,1,4 E4,1,4 E4,1,4 F4,1,5 D4,1,3 D4,1,3 D4,1,3 E4,1,4 C4,1,2 E4,1,3 G4,2,5","C4,1,1 C4,1,1 C4,1,1 D4,1,2 E4,1,3 E4,1,3 E4,1,3 F4,1,4 D4,1,2 D4,1,2 D4,1,2 E4,1,3 C4,1,1 E4,1,3 C4,2,1"]},
+{g:'Lidové',id:"husarek",t:"Já husárek malý",s:"Mollová, s Gis",bpm:112,p:["E4,1,4 D4,1,3 C4,1,2 B3,1,1 C4,2,2 C4,2,2 D4,1,3 E4,1,4 F4,1,5 D4,1,3 E4,2,4 E4,2,4","E4,1,4 D4,1,3 C4,1,2 B3,1,1 A3,1,3 G#3,1,2 A3,1,3 B3,1,4 C4,1,5 A3,1,3 B3,1,4 G#3,1,2 A3,2,3 A3,2,3"]},
+{g:'Lidové',id:"dobrunoc",t:"Dobrú noc",s:"Pomalá mollová ukolébavka",bpm:84,p:["E4,2,4 F4,1,5 E4,1,4 D4,2,3 E4,1,5 D4,1,4 C4,2,3 B3,2,2 A3,4,1","E4,2,4 F4,1,5 E4,1,4 D4,2,3 E4,1,5 D4,1,4 C4,2,3 B3,2,2 A3,4,1","C4,2,2 D4,2,3 E4,4,4 G4,2,5 F4,2,4 E4,4,3","E4,2,3 F4,1,4 E4,1,3 D4,2,2 E4,1,3 D4,1,2 C4,2,1 B3,2,2 A3,4,1"]},
 {g:"Koledy",id:"stedrej",t:"Štědrej večer nastal",s:"Nejlehčí koleda na začátek",bpm:88,p:["C4,1,1 E4,1,3 F4,.5,4 E4,.5,3 D4,1,2 C4,2,1","E4,1,2 G4,1,4 G4,.5,4 F4,.5,3 F4,.5,3 A4,.5,5 D4,1,1 F4,1,3 F4,.5,3 E4,.5,2 E4,.5,2 G4,.5,4","C4,1,1 E4,1,3 F4,.5,4 E4,.5,3 D4,1,2 C4,2,1"]},
 {g:"Koledy",id:"dejbuh",t:"Dej Bůh štěstí",s:"Šest tónů, klidné tempo",bpm:100,p:["G4,1,4 A4,1,5 G4,1,4 E4,1,2 G4,1,5 E4,1,3 D4,1,2 C4,1,1","G4,1,4 A4,1,5 G4,1,4 E4,1,2 G4,1,5 E4,1,3 D4,1,2 C4,1,1","E4,.5,3 D4,.5,2 E4,.5,3 F4,.5,4 G4,1,5 C4,1,1 E4,.5,3 D4,.5,2 E4,.5,3 F4,.5,4 G4,1,5 C4,1,1","G4,1,4 A4,1,5 G4,1,4 E4,1,2 G4,1,5 F4,.5,4 E4,.5,3 D4,1,2 C4,1,1"]},
 {g:"Koledy",id:"stesti",t:"Štěstí, zdraví, pokoj svatý",s:"Hodně opakovaných tónů",bpm:126,p:["G4,1,4 G4,1,4 G4,1,4 A4,1,5 F4,1,3 F4,1,3 F4,1,3 G4,1,4 E4,1,2 E4,1,2 D4,1,1 D4,1,1 C4,4,1","G4,1,4 G4,1,4 G4,1,4 A4,1,5 F4,1,3 F4,1,3 F4,1,3 G4,1,4 E4,1,2 E4,1,2 D4,1,1 D4,1,1 C4,4,1","E4,1,3 E4,1,3 E4,1,3 D4,1,2 E4,1,3 G4,1,5 F4,2,4","E4,1,2 E4,1,2 E4,1,2 D4,1,1 E4,1,2 A4,1,5 G4,2,4","G4,1,4 G4,1,4 G4,1,4 A4,1,5 F4,1,3 F4,1,3 F4,1,3 G4,1,4 E4,1,2 E4,1,2 D4,1,1 D4,1,1 C4,4,1"]},
@@ -249,13 +274,53 @@ const S=[
 {g:"Koledy",id:"betlem",t:"Půjdem spolu do Betléma",s:"Rychlejší střed s černou klávesou",bpm:96,p:["C4,1,4 C4,1,4 G3,1,1 G3,1,1 E4,1,5 E4,1,5 C4,1,3 C4,1,3","F#4,.5,2 G4,.5,3 A4,.5,4 G4,.5,3 F#4,.5,2 G4,.5,3 A4,.5,4 G4,.5,3 F#4,.5,2 G4,.5,3 A4,.5,4 F#4,.5,2 G4,2,3","F4,1,3 F4,.5,3 A4,.5,5 D4,2,1 E4,1,2 E4,.5,2 G4,.5,4 C4,2,1 D4,1,5 D4,1,5 B3,1,3 G3,1,1 C4,1,1 E4,1,3 C4,1,1 E4,1,3","F4,1,3 F4,.5,3 A4,.5,5 D4,2,1 E4,1,2 E4,.5,2 G4,.5,4 C4,2,1 D4,1,5 D4,1,5 B3,1,3 G3,1,1 C4,1,1 E4,1,3 C4,2,1"]},
 {g:"Koledy",id:"rolnicky",t:"Rolničky, refrén",s:"James Pierpont",bpm:120,p:["E4,1,3 E4,1,3 E4,2,3 E4,1,3 E4,1,3 E4,2,3 E4,1,3 G4,1,5 C4,1.5,1 D4,.5,2 E4,4,3","F4,1,4 F4,1,4 F4,1.5,4 F4,.5,4 F4,1,4 E4,1,3 E4,1,3 E4,.5,3 E4,.5,3 E4,1,3 D4,1,2 D4,1,2 E4,1,3 D4,2,2 G4,2,5","E4,1,3 E4,1,3 E4,2,3 E4,1,3 E4,1,3 E4,2,3 E4,1,3 G4,1,5 C4,1.5,1 D4,.5,2 E4,4,3","F4,1,4 F4,1,4 F4,1.5,4 F4,.5,4 F4,1,4 E4,1,3 E4,1,3 E4,.5,3 E4,.5,3 G4,1,5 G4,1,5 F4,1,4 D4,1,2 C4,4,1"]},
 {g:"Koledy",id:"ticha",t:"Tichá noc",s:"Franz Xaver Gruber, velký rozsah",bpm:84,m:3,p:["G4,1.5,3 A4,.5,4 G4,1,3 E4,3,1 G4,1.5,3 A4,.5,4 G4,1,3 E4,3,1","D5,2,5 D5,1,5 B4,3,3 C5,2,4 C5,1,4 G4,3,1","A4,2,2 A4,1,2 C5,1.5,4 B4,.5,3 A4,1,2 G4,1.5,3 A4,.5,4 G4,1,3 E4,3,1 A4,2,2 A4,1,2 C5,1.5,4 B4,.5,3 A4,1,2 G4,1.5,3 A4,.5,4 G4,1,3 E4,3,1","D5,2,4 D5,1,4 F5,1.5,5 D5,.5,3 B4,1,1 C5,3,2 E5,3,4","C5,1,5 G4,1,3 E4,1,1 G4,1,5 F4,1,4 D4,1,2 C4,3,1"]},
+{g:'Koledy',id:"vrba",t:"Stojí vrba košatá",s:"Krátká a snadná",bpm:116,p:["C4,1,2 D4,1,1 E4,1,2 F4,1,3 G4,1,4 A4,1,5 G4,2,4 G4,2,4 G4,2,4 G4,1,4 E4,1,2 D4,2,1","G4,1,4 G4,1,4 F4,1,3 F4,1,3 E4,1,2 E4,1,2 D4,2,1 E4,2,2 F4,2,4 E4,1,3 D4,1,2 C4,2,1"]},
+{g:'Koledy',id:"hore",t:"Hore, bratři",s:"Pět prstů, ruka stojí na C",bpm:116,p:["C4,2,1 E4,2,3 D4,2,2 F4,2,4 E4,1,3 E4,1,3 D4,1,2 D4,1,2 C4,4,1","C4,2,1 E4,2,3 D4,2,2 F4,2,4 E4,1,3 E4,1,3 D4,1,2 D4,1,2 C4,4,1","E4,1,3 E4,1,3 D4,1,2 E4,1,3 F4,1,4 E4,1,3 D4,2,2 E4,1,3 E4,1,3 D4,1,2 E4,1,3 F4,1,4 E4,1,3 D4,2,2","C4,2,1 E4,2,3 D4,2,2 F4,2,4 E4,1,3 E4,1,3 D4,1,2 D4,1,2 C4,4,1"]},
+{g:'Koledy',id:"stepan",t:"Koleda, koleda, Štěpáne",s:"Jen tři tóny, zato rychlá",bpm:72,p:["G4,.25,3 G4,.25,3 G4,.5,3 F4,.25,2 F4,.25,2 F4,.5,2 E4,.5,1 E4,.5,1 F4,1,2 G4,.5,3 G4,.5,3 F4,.5,2 F4,.5,2 E4,.5,1 E4,.5,1 F4,1,2","G4,.5,3 G4,.5,3 G4,.5,3 E4,.5,1 G4,.5,3 G4,.5,3 G4,1,3 G4,.5,3 E4,.5,1 G4,.5,3 G4,.5,3 E4,.5,1 E4,.5,1 E4,1,1","G4,.5,3 G4,.5,3 G4,.5,3 E4,.5,1 G4,1,3 G4,1,3 G4,.5,3 E4,.5,1 G4,.5,3 G4,.5,3 E4,1,1 E4,1,1"]},
+{g:'Koledy',id:"maly",t:"Já malý přicházím koledovat",s:"Na tři doby, s nízkým G",bpm:104,m:3,p:["G3,1,1 C4,1,2 C4,1,2 C4,1,2 E4,1,4 E4,1,4 D4,1,3 D4,1,3 F4,.5,5 D4,.5,3 E4,2,4 R,1","G3,1,1 C4,1,4 C4,1,1 C4,1,1 E4,1,3 E4,1,3 D4,1,2 D4,.5,2 E4,.5,3 F4,.5,4 D4,.5,2 C4,2,1 R,1","E4,1,2 G4,1,4 G4,.5,4 A4,.5,5 D4,2,1 F4,1,3 E4,1,2 G4,1,4 G4,.5,4 A4,.5,5 D4,2,1 F4,1,4 E4,1,3 E4,1,3 D4,1,2 C4,3,1"]},
+{g:'Koledy',id:"kralove",t:"My tři králové",s:"Krátká, dvě sloky",bpm:76,m:3,p:["R,2 R,.5 G3,.5,1 C4,1,3 C4,.5,3 C4,1,3 E4,.5,5 D4,1,4 D4,.5,4 E4,1.5,5 C4,.5,3 B3,.5,2 A3,.5,1 D4,1,4 D4,.5,4 G3,.5,1 A3,.5,2 B3,.5,3 C4,1,4 G3,.5,1","C4,1,3 C4,.5,3 C4,1,3 E4,.5,5 D4,1,4 D4,.5,4 E4,1.5,5 C4,.5,3 B3,.5,2 A3,.5,1 D4,1,4 D4,.5,4 G3,.5,1 A3,.5,2 B3,.5,3 C4,1.5,4"]},
+{g:'Koledy',id:"chvojka",t:"Z jedné strany chvojka",s:"Střídá vysoké a nízké tóny",bpm:120,p:["C4,1,1 D4,1,2 E4,1,3 F4,1,4 G4,2,5 G4,2,2 A4,1,3 B4,1,4 C5,1,5 A4,1,3 G4,2,2 G4,2,2","A4,1,5 F4,1,3 F4,1,3 A4,1,5 G4,1,4 E4,1,2 E4,1,2 G4,1,4 F4,1,3 D4,1,1 B3,1,3 G3,1,1 C4,1,2 E4,1,3 G4,2,4","A4,1,5 F4,1,3 F4,1,3 A4,1,5 G4,1,4 E4,1,2 E4,1,2 G4,1,4 F4,1,3 D4,1,1 B3,1,3 G3,1,1 C4,2,4 C4,2,4"]},
+{g:'Koledy',id:"spal",t:"Chtíc, aby spal",s:"Adam Michna z Otradovic, 1647",bpm:66,m:3,p:["G3,.5,1 A3,.5,2 B3,.5,3 C4,1,4 C4,.5,2 D4,1,3 D4,.5,3 E4,1.5,4 F4,.5,5 E4,.5,4 D4,.5,3 C4,1.5,2","G3,.5,1 A3,.5,2 B3,.5,3 C4,1,4 C4,.5,2 D4,1,3 D4,.5,3 E4,1.5,4 F4,.5,5 E4,.5,4 D4,.5,3 C4,1.5,2","E4,.5,5 E4,.5,5 D4,.5,4 E4,1,5 D4,.5,4 E4,.5,5 C4,1,4 D4,1.5,5 C4,.5,4 B3,.5,3 A3,.5,2 G3,1.5,1","E4,.5,4 E4,.5,4 D4,.5,3 E4,1,4 D4,.5,3 E4,.5,4 C4,1,2 D4,1.5,3 F4,.5,5 E4,.5,4 D4,.5,3 C4,1.5,2"]},
+{g:'Koledy',id:"kbetlemu",t:"Já bych rád k Betlému",s:"Delší, s kukačkou",bpm:84,m:3,p:["G4,1,2 C5,1,5 E4,1,1 F4,.5,2 A4,.5,4 D4,1,1 R,1 E4,1,3 G4,1,5 C4,1,2 B3,.5,1 D4,.5,3 G3,1,1 R,1","C4,1,2 E4,.5,3 C4,.5,1 E4,.5,2 G4,.5,4 G4,.5,4 F4,.5,3 A4,.5,5 F4,.5,3 D4,1,2 C4,1,1 E4,.5,3 C4,.5,1 E4,.5,2 G4,.5,4 G4,.5,4 F4,.5,3 A4,.5,5 F4,.5,3 D4,1,1","G4,2,4 E4,.5,3 C4,.5,1 D4,.5,2 E4,.5,3 C4,1,1 R,1","G4,1,3 C5,1,5 E4,1,1 F4,.5,2 A4,.5,4 D4,1,1 R,1 E4,1,3 G4,1,5 C4,1,2 B3,.5,1 D4,.5,3 G3,1,1 R,1","C4,.5,2 C4,.5,2 E4,.5,3 C4,.5,1 E4,.5,2 G4,.5,4 G4,.5,4 F4,.5,3 A4,.5,5 F4,.5,3 D4,1,2 C4,.5,1 C4,.5,1 E4,.5,3 C4,.5,1 E4,.5,2 G4,.5,4 G4,.5,4 F4,.5,3 A4,.5,5 F4,.5,3 D4,1,1","G4,.75,3 G4,.25,3 E4,1,1 R,1 G4,.75,3 G4,.25,3 E4,1,1 R,1 C5,1,4 G4,.5,1 E4,.5,4 F4,.5,5 D4,.5,3 C4,.5,2 B3,.5,1 C4,1,2 R,1","G4,.75,4 G4,.25,4 E4,1,2 R,1 G4,.75,3 G4,.25,3 E4,1,1 R,1 C5,1,4 G4,.5,1 E4,.5,4 F4,.5,5 D4,.5,3 C4,.5,2 B3,.5,1 C4,1,2 R,1"]},
+{g:'Koledy',id:"cesta",t:"Byla cesta ušlapaná",s:"Se dvěma černými klávesami",bpm:88,m:3,p:["C4,.5,1 E4,.5,2 G4,1,4 A#4,1,5 G#4,.5,4 G4,.5,5 F4,1,4 G4,1,5 E4,1,3 C4,2,1","C4,.5,1 E4,.5,2 G4,1,4 A#4,1,5 G#4,.5,4 G4,.5,5 F4,1,4 G4,1,5 E4,1,3 C4,2,1","E4,.5,3 E4,.5,3 C4,1,1 F4,1,4 E4,.5,3 E4,.5,3 C4,1,1 F4,1,4 F4,.5,4 F4,.5,4 G4,1,5 F4,1,4 E4,1,3 C4,2,1","E4,.5,3 E4,.5,3 C4,1,1 F4,1,4 E4,.5,3 E4,.5,3 C4,1,1 F4,1,4 F4,.5,4 F4,.5,4 G4,1,5 F4,1,4 E4,1,3 C4,2,1"]},
 {g:'Známé',id:'oda',t:'Óda na radost',s:'Ludwig van Beethoven',bpm:100,p:['E4,1,3 E4,1,3 F4,1,4 G4,1,5 G4,1,5 F4,1,4 E4,1,3 D4,1,2 C4,1,1 C4,1,1 D4,1,2 E4,1,3 E4,1.5,3 D4,.5,2 D4,2,2','E4,1,3 E4,1,3 F4,1,4 G4,1,5 G4,1,5 F4,1,4 E4,1,3 D4,1,2 C4,1,1 C4,1,1 D4,1,2 E4,1,3 D4,1.5,2 C4,.5,1 C4,2,1','D4,1,2 D4,1,2 E4,1,3 C4,1,1 D4,1,2 E4,.5,3 F4,.5,4 E4,1,3 C4,1,1 D4,1,2 E4,.5,3 F4,.5,4 E4,1,3 D4,1,2 C4,1,1 D4,1,2 G3,2,1','E4,1,3 E4,1,3 F4,1,4 G4,1,5 G4,1,5 F4,1,4 E4,1,3 D4,1,2 C4,1,1 C4,1,1 D4,1,2 E4,1,3 D4,1.5,2 C4,.5,1 C4,2,1']},
 {g:'Známé',id:'kuba',t:'Bratře Kubo',s:'Francouzský kánon',bpm:100,p:['C4,1,1 D4,1,2 E4,1,3 C4,1,1 C4,1,1 D4,1,2 E4,1,3 C4,1,1','E4,1,3 F4,1,4 G4,2,5 E4,1,3 F4,1,4 G4,2,5','G4,.5,4 A4,.5,5 G4,.5,4 F4,.5,3 E4,1,2 C4,1,1 G4,.5,4 A4,.5,5 G4,.5,4 F4,.5,3 E4,1,2 C4,1,1','C4,1,4 G3,1,1 C4,2,4 C4,1,4 G3,1,1 C4,2,4']},
 {g:'Známé',id:'largo',t:'Largo z Novosvětské',s:'Antonín Dvořák, pomalé a zpěvné',bpm:66,p:['E4,1.5,3 G4,.5,5 G4,2,5 E4,1.5,3 D4,.5,2 C4,2,1','D4,1.5,2 E4,.5,3 G4,1.5,5 E4,.5,3 D4,4,2','E4,1.5,3 G4,.5,5 G4,2,5 E4,1.5,3 D4,.5,2 C4,2,1','D4,1.5,2 E4,.5,3 D4,1.5,2 C4,.5,1 C4,4,1']},
 {g:'Známé',id:'eliska',t:'Pro Elišku, začátek',s:'Beethoven, první černé klávesy',bpm:66,p:['E5,.5,5 D#5,.5,4 E5,.5,5 D#5,.5,4 E5,.5,5 B4,.5,2 D5,.5,4 C5,.5,3 A4,1,1','R,.5 C4,.5,1 E4,.5,2 A4,.5,4 B4,1,5 R,.5 E4,.5,1 G#4,.5,2 B4,.5,4 C5,1,5 R,.5 E4,.5,1','E5,.5,5 D#5,.5,4 E5,.5,5 D#5,.5,4 E5,.5,5 B4,.5,2 D5,.5,4 C5,.5,3 A4,1,1','R,.5 C4,.5,1 E4,.5,2 A4,.5,4 B4,1,5 R,.5 E4,.5,1 C5,.5,3 B4,.5,2 A4,2,1']}
 ];
 /* Levá ruka: [délka taktu, basové tóny pro každou část] · + půlí takt · @začátek:délka */
-const LH={"ovcaci":[2,["C C C C","C G C G","G C"]],
+const LH={"kone":[4,["C+G C+G F+G C","C G C G","C+G C+G F+G C"]],
+"kaco":[3,["C F C C","C G C C","C C G C"]],
+"nanynka":[4,["C C G C","C C G C","C G G C","C F G C"]],
+"dudy":[4,["C C C+G C","G G C+G C"]],
+"udelano":[4,["C G+C C G+C","G+C G+C C G+C"]],
+"cibulenka":[4,["C C C C","G C G C","G C G C"]],
+"okynko":[4,["C C G C","C C G C","F C G C","C C G C"]],
+"ovecka":[4,["C F G C","C G G C"]],
+"janicku":[4,["C+G C C+G C","C+G C+G C+G C+G","C G G C"]],
+"kutna":[4,["C+G C C C+G C","C F G C","C+G C C C+G C"]],
+"frydek":[4,["C C C G","G G G C","C C G C G C"]],
+"bavorov":[4,["C C G C","C C G C","F C G C","C C G C"]],
+"slouzil":[4,["C C G G","G G C+G C","C C G G","G G C+G C"]],
+"holubicka":[4,["C C C G F C","D C G C","D C G C"]],
+"voda":[3,["C@3:3 G@6:3 C@9:2","G@1:3 C@4:3 G@7:3","C C C G","C G C"]],
+"louka":[3,["C C G G G G C C","F F C C G G C C","F F C C G G C C"]],
+"mesicek":[3,["C C C C C G C C","C G G C","C C C C C G C C"]],
+"dolesa":[3,["C C G C","C C G C","G C G C","C C G C"]],
+"komari":[4,["C+G C G C","C+G C G C","C F F F C+G C+G C","C F F F C+G C+G C"]],
+"muzikant":[4,["C+G C G C","C+G C G C","C G C G","C G C G","C C G C","C C G C"]],
+"husarek":[4,["A A G C","A A A+E A"]],
+"dobrunoc":[4,["A D A+E A","A D A+E A","C+G C G C","A D A+E A"]],
+"vrba":[4,["C C C C+G","C+G C+G C+F C"]],
+"hore":[4,["C G C+G C","C G C+G C","C G C G","C G C+G C"]],
+"stepan":[2,["C+G C+G C+G C+G","C C C C","C C C C"]],
+"maly":[3,["C C G C","C C G C","C G C G G C"]],
+"kralove":[3,["C@3:3 G@6:1.5 C@7.5:1.5 C@9:1.5 F@10.5:1.5 G@12:1.5 C@13.5:1.5","C@0:3 G@3:1.5 C@4.5:1.5 C@6:1.5 F@7.5:1.5 G@9:1.5 C@10.5:1.5"]],
+"chvojka":[4,["C C F C","F C G C","F C G C"]],
+"spal":[3,["G+C G+C G+C","G+C G+C G+C","C C+G C+G","C C+G G+C"]],
+"kbetlemu":[3,["C G C G","C G C G","C G+C","C G C G","C G C G","C C C G+C","C C C G+C"]],
+"cesta":[3,["C@0:3 F@3:2 G@5:1 C@6:3","C@0:3 F@3:2 G@5:1 C@6:3","C@0:2 F@2:1 C@3:2 F@5:1 G@6:3 C@9:3","C@0:2 F@2:1 C@3:2 F@5:1 G@6:3 C@9:3"]],
+"ovcaci":[2,["C C C C","C G C G","G C"]],
 "oda":[2,["C C C G C C C G","C C C G C C G C","G C G C G C C G","C C C G C C G C"]],
 "pes":[2,["C C C G","G G G G+C"]],
 "kocka":[2,["C C","F C F C","F C G G","F C G C"]],
@@ -338,12 +403,12 @@ function left(s){const o=[],add=(m,t,d,part,f)=>o.push({m,t,d,f,part,l:1});
    add(q>8?q+36:q+48,t,4,part,0)}});return o}
  const L=LH[s.id];
  if(!L){for(const n of s.n){let f=6-n.f;if(s.id=='stupnice')f=[5,0,4,0,3,2,0,1,0,3,0,2,1][n.m-60];if(s.id=='cerne')f=[1,3,1,3,2,1,3,1][n.m-60];add(n.m-12,n.t,n.d,n.part,f)}return o}
- const low=Math.min(...s.n.map(n=>n.m))<56,N={C:48,D:50,E:52,F:53,G:low?50:55,A:57};
- L[1].forEach((q,part)=>{let t=s.len[part][0];const a=t;for(const x of q.split(' ')){const e=x.match(/^(.)@(.+):(.+)$/);if(e){add(N[e[1]],a+ +e[2],+e[3],part,FL[N[e[1]]]);continue}
-  const h=x.split('+');for(const c of h){add(N[c],t,L[0]/h.length,part,FL[N[c]]);t+=L[0]/h.length}}});return o}
+ const low=Math.min(...s.n.map(n=>n.m))<58,N={C:48,D:50,E:52,F:53,G:low?50:55,A:low?45:57},FG=s.id=='husarek'||s.id=='dobrunoc'?{45:5,48:3,50:2,52:1}:FL;
+ L[1].forEach((q,part)=>{let t=s.len[part][0];const a=t;for(const x of q.split(' ')){const e=x.match(/^(.)@(.+):(.+)$/);if(e){add(N[e[1]],a+ +e[2],+e[3],part,FG[N[e[1]]]);continue}
+  const h=x.split('+');for(const c of h){add(N[c],t,L[0]/h.length,part,FG[N[c]]);t+=L[0]/h.length}}});return o}
 
 /* ---------- Uložené nastavení ---------- */
-let st={hand:'r',mode:'wait',speed:.75,stars:{},last:S[0].id,loop:false,acc:false,osn:false,mo:true,days:{},err:{},wrong:{},les:null};
+let st={hand:'r',mode:'wait',speed:.75,stars:{},last:S[0].id,loop:false,acc:false,osn:false,mo:true,days:{},err:{},wrong:{},les:null,fav:{},hid:{}};
 try{st={...st,...JSON.parse(localStorage.getItem('klavesy')||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem('klavesy',JSON.stringify(st))}catch(e){}};
 
@@ -364,15 +429,15 @@ $('tabs').onclick=e=>{const g=e.target.dataset.g;if(g){tab=g;home()}};
 const theme=g=>{const e=document.documentElement;e.dataset.th=g;$('tc').content=getComputedStyle(e).getPropertyValue('--base').trim()};
 const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const ago=n=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()-n);return d};
-const by=id=>S.find(s=>s.id==id);
+const by=id=>S.find(s=>s.id==id),V=()=>S.filter(s=>!st.hid[s.id]);
 
 /* ---------- Dnešní lekce ---------- */
 let cs=null; // právě hraný krok lekce
-const weak=()=>Object.entries(st.err).flatMap(([id,o])=>by(id)?Object.entries(o).filter(([p,v])=>v>=.15&&by(id).len[p]).map(([p,v])=>({id,p:+p,v})):[]).sort((a,b)=>b.v-a.v);
-function lesson(){const t=day();if(st.les?.d==t&&st.les.s.every(x=>by(x.id)))return st.les;
- const W=S.filter(s=>s.g=='Rozcvičky'),dn=Math.floor(ago(0)/864e5),w=W.find(s=>!st.stars[s.id])||W[dn%W.length],o=[{id:w.id,p:-1,k:'Rozcvička',mode:'wait'}];
+const weak=()=>Object.entries(st.err).flatMap(([id,o])=>by(id)&&!st.hid[id]?Object.entries(o).filter(([p,v])=>v>=.15&&by(id).len[p]).map(([p,v])=>({id,p:+p,v})):[]).sort((a,b)=>b.v-a.v);
+function lesson(){const t=day();if(st.les?.d==t&&st.les.s.every(x=>by(x.id)&&!st.hid[x.id]))return st.les;
+ const v=V(),W=(v.some(s=>s.g=='Rozcvičky')?v:S).filter(s=>s.g=='Rozcvičky'),dn=Math.floor(ago(0)/864e5),w=W.find(s=>!st.stars[s.id])||W[dn%W.length],o=[{id:w.id,p:-1,k:'Rozcvička',mode:'wait'}];
  const b=weak().find(x=>x.id!=w.id);if(b)o.push({id:b.id,p:b.p,k:'Co minule nešlo',loop:1});
- const md=t.slice(5),xm=md>='12-01'||md<='01-06',q=S.filter(s=>s.g=='Dětské'||s.g=='Známé'),ko=S.filter(s=>s.g=='Koledy'),pool=xm?[...ko,...q]:[...q,...ko];
+ const md=t.slice(5),xm=md>='12-01'||md<='01-06',u=v.some(s=>s.g!='Rozcvičky'&&!s.own)?v:S,q=u.filter(s=>['Dětské','Lidové','Známé'].includes(s.g)),ko=u.filter(s=>s.g=='Koledy'),pool=xm?[...ko,...q]:[...q,...ko];
  const n=pool.find(s=>!st.stars[s.id])||[...pool].sort((a,b)=>st.stars[a.id]-st.stars[b.id])[dn%5];
  o.push({id:n.id,p:0,k:'Nová písnička',loop:1},{id:n.id,p:1,k:'Přidej druhou část',mode:'wait'},{id:n.id,p:-1,k:'A teď celé',mode:'wait'});
  if(!b){const f=pool.filter(s=>st.stars[s.id]>1&&s!=n);if(f.length)o.push({id:f[dn%f.length].id,p:-1,k:'Pro radost v tempu',mode:'time'});else o.splice(1,0,{id:W[(W.indexOf(w)+1)%W.length].id,p:-1,k:'Druhá rozcvička',mode:'wait'})}
@@ -390,7 +455,7 @@ $('l-go').onclick=()=>{const L=lesson();if(L.i>=L.s.length){L.i=0;save()}goStep(
 /* ---------- Pokrok ---------- */
 function progress(){stop();micOff();$('home').hidden=$('play').hidden=true;$('prog').hidden=false;theme('Známé');scrollTo(0,0);
  const D=n=>st.days[day(ago(n))]||0;let k=D(0)>=30?0:1,run=0;while(D(k)>=30){k++;run++}
- let wk=0;const wd=(new Date().getDay()+6)%7;for(let i=0;i<=wd;i++)wk+=D(i);const all=S.filter(s=>!s.own).length,can=S.filter(s=>st.stars[s.id]==3).length;
+ let wk=0;const wd=(new Date().getDay()+6)%7;for(let i=0;i<=wd;i++)wk+=D(i);const all=V().length,can=V().filter(s=>st.stars[s.id]==3).length;
  $('p-num').innerHTML=[[run,run==1?'den v řadě':run>1&&run<5?'dny v řadě':'dní v řadě'],[Math.round(wk/60),'minut tento týden'],[can,'melodií na tři hvězdy z '+all]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
  let h=['Po','Út','St','Čt','Pá','So','Ne'].map(x=>`<span>${x}</span>`).join('');for(let i=21+wd;i>=wd-6;i--){const d=ago(i),v=i<0?0:D(i);h+=`<i class="${v>=600?'b':v>=30?'a':''}${i==0?' t':''}${i<0?' f':''}" title="${Math.round(v/60)} min">${d.getDate()}</i>`}$('p-cal').innerHTML=h;
  const w=weak().slice(0,4),nw=Object.entries(st.wrong).sort((a,b)=>b[1]-a[1]).slice(0,3);
@@ -427,14 +492,28 @@ const fp={};fc.addEventListener('pointerdown',e=>{const r=fc.getBoundingClientRe
 for(const t of['pointerup','pointercancel','pointerleave'])fc.addEventListener(t,e=>{if(fp[e.pointerId]!=null){held.delete(fp[e.pointerId]);delete fp[e.pointerId]}});
 
 function home(){stop();$('free').hidden=true;micOff();cs=null;$('play').hidden=$('prog').hidden=true;$('home').hidden=false;lessonCard();
- const l=S.find(s=>s.id==st.last)||S[0];
+ const l=V().find(s=>s.id==st.last)||V()[0]||S[0];
  $('go').textContent=(Object.keys(st.stars).length||l!=S[0]?'Pokračovat: ':'Začít: ')+l.t;
- const G=[...new Set(S.map(s=>s.g))];if(!G.includes(tab))tab=l.g;theme(tab);$('tabs').innerHTML=G.map(g=>`<button data-g="${g}" aria-pressed="${g==tab}">${g}</button>`).join('');
- $('list').innerHTML=S.filter(s=>s.g==tab).map(s=>`<li><button class="${s.own?'own':''}" data-s="${s.id}"><div><b>${esc(s.t)}</b><span>${st.stars[s.id]?stars(st.stars[s.id]):''}${s.s}</span></div>${curve(s)}</button>${s.own?`<button class="del" data-d="${s.id}">Smazat</button>`:''}</li>`).join('')}
-$('list').onclick=e=>{const d=e.target.closest('[data-d]');if(d){if(!d.dataset.sure){d.dataset.sure=1;d.textContent='Opravdu smazat?';return}
- const i=d.dataset.d;own=own.filter(o=>o.id!=i);S.splice(S.findIndex(s=>s.id==i),1);delete st.stars[i];if(st.last==i)st.last=S[0].id;keep();save();home();return}
- const b=e.target.closest('[data-s]');if(b)location.hash=b.dataset.s};
-$('go').onclick=()=>location.hash=(S.find(s=>s.id==st.last)||S[0]).id;
+ const G=['Oblíbené',...new Set(V().map(s=>s.g))];if(!G.includes(tab))tab=l.g;theme(tab);$('tabs').innerHTML=G.map(g=>`<button data-g="${g}" aria-pressed="${g==tab}">${g}</button>`).join('');rows()}
+/* Seznam: hledání bez ohledu na háčky a čárky, oblíbené a mazání */
+let edit=false;const flat=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const sv=(f,p)=>`<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="${f}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
+const STAR='M12 3l2.700 5.700 6.200.8-4.500 4.300 1.100 6.200L12 17l-5.500 3 1.100-6.200L3.100 9.500l6.200-.8z',BIN='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5';
+function rows(){const q=flat($('find').value.trim()),A=V(),L=q?A.filter(s=>q.split(/\s+/).every(w=>flat(s.t+' '+s.s+' '+s.g).includes(w))):tab=='Oblíbené'?A.filter(s=>st.fav[s.id]):A.filter(s=>s.g==tab),h=Object.keys(st.hid).filter(by).length;
+ $('tabs').hidden=!!q;$('edit').textContent=edit?'Hotovo':'Upravit';$('edit').setAttribute('aria-pressed',edit);$('clr').hidden=!$('find').value;
+ $('list').innerHTML=(L.map(s=>`<li><button class="go" data-s="${s.id}"><div><b>${esc(s.t)}</b><span>${st.stars[s.id]?stars(st.stars[s.id]):''}${q?s.g+' · '+s.s:s.s}</span></div>${curve(s)}</button>${edit?`<button class="ico" data-d="${s.id}" aria-label="Smazat ${esc(s.t)}">${sv('none',BIN)}</button>`:`<button class="ico${st.fav[s.id]?' on':''}" data-f="${s.id}" aria-pressed="${!!st.fav[s.id]}" aria-label="Oblíbená: ${esc(s.t)}">${sv(st.fav[s.id]?'currentColor':'none',STAR)}</button>`}</li>`).join('')
+  ||`<li class="no">${q?'Nic takového tu není. Zkus kratší slovo, nebo si písničku nahraj z MIDI.':tab=='Oblíbené'?'Zatím nemáš žádnou oblíbenou. Klepni u písničky na hvězdičku.':'Tady nic nezbylo.'}</li>`)
+  +(h&&(edit||!L.length)?`<li class="no"><button id="back2" class="glass">Obnovit smazané (${h})</button></li>`:'')}
+$('find').oninput=rows;$('find').onkeydown=e=>{if(e.key=='Enter')e.target.blur()};$('clr').onclick=()=>{$('find').value='';rows()};
+$('edit').onclick=()=>{edit=!edit;rows()};
+$('list').onclick=e=>{const t=e.target,d=t.closest('[data-d]'),f=t.closest('[data-f]');
+ if(t.closest('#back2')){st.hid={};save();home();return}
+ if(f){const i=f.dataset.f;if(st.fav[i])delete st.fav[i];else st.fav[i]=1;save();rows();return}
+ if(d){const i=d.dataset.d,s=by(i);if(s.own&&!d.dataset.sure){d.dataset.sure=1;d.classList.add('sure');d.textContent='Smazat navždy?';return}
+  if(s.own){own=own.filter(o=>o.id!=i);S.splice(S.indexOf(s),1);delete st.stars[i];delete st.err[i];keep()}else st.hid[i]=1;
+  delete st.fav[i];if(st.last==i)st.last=(V()[0]||S[0]).id;save();const y=scrollY;home();scrollTo(0,y);return}
+ const b=t.closest('[data-s]');if(b)location.hash=b.dataset.s};
+$('go').onclick=()=>location.hash=(V().find(s=>s.id==st.last)||V()[0]||S[0]).id;
 $('back').onclick=()=>{history.replaceState(null,'','#');route()};
 function route(){const s=by(location.hash.slice(1));cs=null;s?open(s):location.hash=='#pokrok'?progress():location.hash=='#volne'?free():home()}
 addEventListener('hashchange',route);
@@ -585,7 +664,7 @@ function finish(){const demo=run=='demo',md2=md,mr=run;if(demo){load();return}
   else if(q<.5&&k.v>.5){k.v=Math.round(k.v*10-1)/10;m='Zpomalím na '+pc(k.v)}else m='Ještě jednou, '+pc(k.v);
   if(!won){load();lp=k;begin(k.s);say(m,3500);return}}
  run=null;lp=null;$('play').classList.remove('run');size();
- const worst=Object.keys(w).sort((a,b)=>w[b]/all[b]-w[a]/all[a])[0],next=S[S.indexOf(song)+1],b=[];
+ const worst=Object.keys(w).sort((a,b)=>w[b]/all[b]-w[a]/all[a])[0],next=S.slice(S.indexOf(song)+1).find(x=>!st.hid[x.id]),b=[];
  if(cs){const L=lesson();L.i=Math.max(L.i,cs.i+1);save();const x=L.s[cs.i+1];b.push(x?['Další krok: '+what(x),()=>goStep(cs.i+1)]:['Dokončit lekci',()=>goStep(L.s.length)])}
  else{
   if(part<0&&worst!=null&&s<3)b.push(['Procvičit část '+(+worst+1)+' ve smyčce',()=>{part=+worst;st.loop=true;save();load();ui()}]);
