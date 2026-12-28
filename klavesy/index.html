@@ -424,7 +424,7 @@ const mine=o=>({...o,own:1,g:'Moje',p:o.len,s:'Vlastní, '+o.n.length+' tónů'}
 const famS=o=>({...o,own:1,fam:1,g:'Moje',p:o.len,s:'Soukromá, '+o.n.length+' tónů'});let famC=null;
 const famSet=L=>{for(let i=S.length;i--;)if(S[i].fam)S.splice(i,1);S.push(...L.map(famS))};
 try{famC=JSON.parse(localStorage.getItem('klavesy-rod')||'null');if(famC)famSet(famC.L)}catch(e){famC=null}
-const code=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');
+const code=x=>flat(x).replace(/[^a-z0-9]/g,'');
 async function famLoad(c){const b=x=>Uint8Array.from(atob(x),q=>q.charCodeAt(0)),q=await(await fetch('rodina.json',{cache:'no-cache'})).json();
  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(q.s),iterations:q.n,hash:'SHA-256'},await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
  let p;try{p=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(q.i)},k,b(q.d))}catch(e){throw'kod'}
@@ -806,7 +806,7 @@ cv.addEventListener('pointerdown',e=>{const m=at(e);if(m==null)return;e.preventD
 const PCK={a:60,w:61,s:62,e:63,d:64,f:65,t:66,g:67,z:68,y:68,h:69,u:70,j:71,k:72,o:73,l:74,p:75};
 addEventListener('keydown',e=>{const m=PCK[e.key];if($('play').hidden||m==null||e.repeat||e.metaKey||e.ctrlKey)return;sound(m,.5);noteOn(m,'touch')});
 pic();route();requestAnimationFrame(step);
-if(famC){const v=famC.v;famLoad(famC.c).then(()=>{if(famC.v!=v&&!$('home').hidden)home()}).catch(()=>{})}
+if(famC){const v=famC.v;famLoad(famC.c).then(()=>{if(famC.v!=v&&!$('home').hidden)home()}).catch(e=>{if(e=='kod'){$('fam-in').hidden=false;$('fam-ok').hidden=true;$('fam-m').textContent='Kód se změnil, zadej nový.'}})}
 }
 </script>
 </body>
