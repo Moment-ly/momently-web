@@ -59,7 +59,7 @@ h1,h2,p{margin:0}
 <div class="top"><div class="in">
 <h1>Klávesy</h1>
 <p>Polož iPhone na pultík, vyber melodii a hraj noty, které padají.</p>
-<div class="row2"><button id="go" class="glass"></button><button id="stat" class="glass">Pokrok</button><button id="fr" class="glass">Volné hraní</button></div>
+<div class="row2"><button id="go" class="glass"></button><button id="stat" class="glass">Pokrok</button><button id="fr" class="glass">Volné hraní</button><button class="glass" id="fs1" hidden>Celá obrazovka</button></div>
 <svg id="pic" viewBox="0 0 700 150" aria-hidden="true"></svg>
 </div></div>
 <section id="les" class="glass">
@@ -187,6 +187,11 @@ h1,h2,p{margin:0}
 <div id="f-log"></div>
 <canvas id="fc" aria-label="Osnova a klaviatura"></canvas>
 </main>
+<div id="fsd" class="sheet" role="dialog" aria-modal="true" aria-labelledby="fst" hidden><div><h2 id="fst">Na celou obrazovku</h2>
+<p>Safari na iPhonu lišty schovat nedovolí. Z ikony na ploše se ale appka otevře bez nich.</p>
+<ol><li>Klepni v Safari na <b>Sdílet</b>, čtvereček se šipkou nahoru.</li><li>Vyber <b>Přidat na plochu</b> a potvrď.</li><li>Spusť <b>Klávesy</b> z plochy.</li></ol>
+<p>Poprvé tam znovu zadej kód k soukromým písničkám. Pokrok a vlastní písničky uložené v Safari se nepřenesou.</p>
+<button class="main" id="fsx">Rozumím</button></div></div>
 <main id="play" hidden>
 <style>
 #play{height:100%;height:100dvh;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none}
@@ -201,6 +206,7 @@ h1,h2,p{margin:0}
 #opts .main,#opts .pl{display:block;text-align:center;font-weight:600;color:inherit;text-decoration:none;border-radius:99px;padding:12px 16px;margin-top:10px;min-height:48px}#opts .pl{background:#ffffff2e;box-shadow:inset 0 1px 1px #ffffff80}
 #hud{position:relative;z-index:1;padding:calc(8px + var(--t)) max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px));pointer-events:none}
 #hud>*{pointer-events:auto}
+#max{display:none}#fsd{position:fixed;z-index:50;padding:16px;background:#12060acc}#fsd[hidden]{display:none}#fsd ol{margin:12px 0;padding-left:22px;line-height:1.45}#fsd li{margin:6px 0}#fsd p{line-height:1.4}
 #bar{border-radius:28px;padding:6px}
 .row{display:flex;gap:8px;align-items:center}
 #bar h2{flex:1;font-size:19px;font-weight:600;line-height:1.15}
@@ -234,6 +240,9 @@ h1,h2,p{margin:0}
 #parts .pill{min-height:38px;padding:0 13px;flex:1 0 auto}#parts span{display:none}
 #wrap{left:calc(210px + env(safe-area-inset-left,0px));right:env(safe-area-inset-right,0px)}
 #say{top:calc(var(--T) + 4px);font-size:16px;padding:4px 16px}#start{top:calc(var(--T) + 46px);min-height:52px}#cnt{top:calc(var(--T) + 8px);font-size:72px}#opt{border-radius:99px}
+#max:not([hidden]){display:grid;place-items:center;position:absolute;z-index:2;width:46px;height:46px;border-radius:99px;top:calc(8px + var(--t));right:max(8px,env(safe-area-inset-right,0px))}
+#play.run #max{right:auto;left:calc(max(8px,env(safe-area-inset-left,0px)) + 54px)}
+#fsd{padding:6px 14px}#fsd>div{padding:12px 20px;gap:5px 10px}#fsd h2{font-size:21px}#fsd ol,#fsd p{margin:0;flex:1 0 100%;font-size:15px;line-height:1.3}#fsd li{margin:1px 0}
 #play.run #wrap{left:env(safe-area-inset-left,0px)}
 #play.run #hud{left:auto;right:env(safe-area-inset-right,0px);bottom:auto;width:auto;padding:calc(6px + var(--t)) 6px 0 0}
 #play.run #back,#play.run #name,#play.run .seg,#play.run #tempo,#play.run #hand{display:none}#parts .pill{padding:0 8px;font-size:14px}
@@ -258,6 +267,7 @@ h1,h2,p{margin:0}
 <div class="row glass" id="parts"></div></div>
 <div id="pg"></div>
 <button id="halt" class="glass" aria-label="Zastavit"><svg width="18" height="18" aria-hidden="true"><rect width="18" height="18" rx="4" fill="#fff"/></svg></button>
+<button class="glass" id="max" aria-label="Celá obrazovka" hidden><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5"/></svg></button>
 <div id="wrap">
 <canvas id="cv" aria-label="Padající noty a klaviatura"></canvas>
 <div id="say" role="status"></div><div id="cnt"></div>
@@ -830,6 +840,15 @@ function keyIn(m){if(!$('res').hidden){const b=$('res').querySelectorAll('button
  if(!$('opts').hidden)return;if(run&&run!='demo'&&m==36&&!notes.some(n=>n.m==36))return play();
  if(!run){const f=cur();if(m==96)return play();if(f.some(n=>st.hand=='b'?n.m==m:(n.m-m)%12==0)){play();if(run!='wait')return}}
  noteOn(m,'midi')}
+/* Celá obrazovka: kde to prohlížeč umí, rovnou; v MIDIWeb přes jeho odkaz; na iPhonu jen z ikony na ploše */
+const DE=document.documentElement,fsOn=()=>document.fullscreenElement||document.webkitFullscreenElement,fsCan=DE.requestFullscreen||DE.webkitRequestFullscreen;
+function fsUi(){const ios=/iPhone|iPod/.test(navigator.userAgent),app=navigator.standalone||matchMedia('(display-mode:standalone)').matches,mw=!!window.midiweb,h=app||!(fsCan||ios||mw)||mw&&Math.min(screen.width,screen.height)-Math.min(innerWidth,innerHeight)<24;
+ $('fs1').hidden=$('max').hidden=!!h;const t=fsOn()?'Zmenšit':'Celá obrazovka';$('fs1').textContent=t;$('max').ariaLabel=t}
+function fsGo(){if(window.midiweb){location.href=here;return}
+ if(fsCan){if(fsOn())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else try{fsCan.call(DE)?.catch?.(()=>{})}catch(e){}return}
+ if(run)load();$('fsd').hidden=false;$('fsx').focus()}
+$('fs1').onclick=$('max').onclick=fsGo;$('fsx').onclick=()=>$('fsd').hidden=true;$('fsd').onclick=e=>{if(e.target==$('fsd'))$('fsd').hidden=true};
+for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,fsUi);addEventListener('resize',fsUi);[0,900,2500].forEach(t=>setTimeout(fsUi,t));
 const here='midiweb://open-url?url='+encodeURIComponent(location.origin+location.pathname)+'&fullscreen=1';
 function conn(){load();const mw=!!window.midiweb,b=(o,t,c='')=>`<button data-o="${o}" class="${c||'pl'}">${t}</button>`;
  $('opts').firstElementChild.innerHTML=`<h2>${md.n?md.nm+' je připojené':'Připojení kláves'}</h2><p>${md.n?(md.o?'Ukázky, doprovod i metronom hrají přímo z kláves.':'Klávesy slyším. Zvuk ukázek hraje z telefonu.')+' První tón spustí písničku, nejvyšší C potvrdí další krok a nejnižší C ji pustí znovu.'
