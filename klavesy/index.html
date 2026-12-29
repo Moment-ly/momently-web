@@ -100,10 +100,10 @@ h1,h2,p{margin:0}
 <label>Jak hrát<select id="c-how"><option value="h">Zmáčknout a držet</option><option value="b">Na každou dobu</option></select></label>
 <label><input type="checkbox" id="c-inv">Akordy blízko u sebe, ruka míň skáče</label>
 <button class="main" id="c-save">Uložit a hrát</button><p id="c-err" role="status"></p>
-<details><summary>Jak akordy psát</summary><p>Rozumím českým i anglickým značkám: C, Ami nebo Am, G7, Fmaj7, Dsus4, F#mi, Es, C/E. B znamená české B, tedy klávesu vedle A. Kde je akord kratší nebo delší, připiš počet dob: C:2 G:2. Opakování řádku zapíšeš na konec jako 2x. Když vložíš i text písničky, řádky bez akordů přeskočím.</p></details>
+<details><summary>Jak akordy psát</summary><p>Rozumím českým i anglickým značkám: C, Ami nebo Am, G7, Fmaj7, Dsus4, F#mi, Es, C/E. České H ukážu jako B a české B jako Bb (klávesa A#), aby to sedělo s popisky kláves. Samotné B beru jako české, když je v textu i H, F nebo značka mi. Kde je akord kratší nebo delší, připiš počet dob: C:2 G:2. Opakování řádku zapíšeš na konec jako 2x. Když vložíš i text písničky, řádky bez akordů přeskočím.</p></details>
 </div></section>
 <section id="obs" class="glass"><h2>Obkresli noty</h2>
-<p>Máš obrázek not a neumíš je číst? Klepej na osnovu tam, kde na obrázku vidíš puntíky. Appka z toho udělá padající noty s čísly prstů.</p>
+<p>Máš obrázek not a neumíš je číst? Klepej na osnovu tam, kde na obrázku vidíš puntíky. Appka z toho udělá padající noty s názvy kláves.</p>
 <button class="main" id="o-open">Začít obkreslovat</button></section>
 <section id="add" class="glass"><div>
 <h2>Přidej si vlastní písničku</h2>
@@ -289,7 +289,7 @@ const S=[
 {g:'Dětské',id:'pes',t:'Skákal pes',s:'Lidová, palec začíná na D',bpm:92,p:['G4,.5,4 G4,.5,4 E4,1,2 G4,.5,4 G4,.5,4 E4,1,2 G4,.5,4 G4,.5,4 A4,.5,5 G4,.5,4 G4,1,4 F4,1,3','F4,.5,3 F4,.5,3 D4,1,1 F4,.5,3 F4,.5,3 D4,1,1 F4,.5,3 F4,.5,3 G4,.5,4 F4,.5,3 F4,1,3 E4,1,2']},
 {g:'Dětské',id:'kocka',t:'Kočka leze dírou',s:'Lidová, s jedním posunem ruky',bpm:96,p:['C4,.5,1 D4,.5,2 E4,.5,3 F4,.5,4 G4,1,5 G4,1,5','A4,1,5 A4,1,5 G4,2,4 A4,1,5 A4,1,5 G4,2,4','F4,.5,3 F4,.5,3 F4,.5,3 F4,.5,3 E4,1,2 E4,1,2 D4,1,1 D4,1,1 G4,2,4','F4,.5,3 F4,.5,3 F4,.5,3 F4,.5,3 E4,1,2 E4,1,2 D4,1,1 D4,1,1 C4,2,1']},
 {g:'Dětské',id:"adamku",t:"Adámku náš",s:"Na tři doby",bpm:110,m:3,p:["G4,1,4 G4,1,4 E4,.5,2 F4,.5,3 G4,3,4 G4,1,4 G4,1,4 E4,.5,2 F4,.5,3 G4,3,4","F4,1,3 A4,1,5 A4,1,5 A4,1,5 G4,1,4 G4,1,4 G4,1,4 F4,1,3 F4,1,3 F4,1,3 E4,1,2 E4,1,2","E4,1,2 D4,1,1 D4,1,1 G4,3,4 E4,1,2 D4,1,1 D4,1,1 C4,3,1"]},
-{g:'Dětské',id:"zahradnik",t:"Šel zahradník do zahrady",s:"S posunem palce na H",bpm:84,p:["C4,.5,1 E4,.5,3 E4,.5,3 E4,.5,3 C4,.5,1 E4,.5,3 E4,.5,3 E4,.5,3","G4,.5,5 G4,.5,5 F4,1,4 E4,.5,3 E4,.5,3 D4,1,2","B3,.5,1 D4,.5,3 D4,.5,3 D4,.5,3 B3,.5,1 D4,.5,3 D4,.5,3 D4,.5,3","F4,.5,5 F4,.5,5 E4,1,4 D4,.5,3 D4,.5,3 C4,1,2"]},
+{g:'Dětské',id:"zahradnik",t:"Šel zahradník do zahrady",s:"S posunem palce na B",bpm:84,p:["C4,.5,1 E4,.5,3 E4,.5,3 E4,.5,3 C4,.5,1 E4,.5,3 E4,.5,3 E4,.5,3","G4,.5,5 G4,.5,5 F4,1,4 E4,.5,3 E4,.5,3 D4,1,2","B3,.5,1 D4,.5,3 D4,.5,3 D4,.5,3 B3,.5,1 D4,.5,3 D4,.5,3 D4,.5,3","F4,.5,5 F4,.5,5 E4,1,4 D4,.5,3 D4,.5,3 C4,1,2"]},
 {g:'Dětské',id:"kalamajka",t:"Kalamajka",s:"Ruka se postupně posouvá dolů",bpm:76,p:["G4,.5,4 E4,.5,2 G4,.5,4 E4,.5,2 F4,.5,3 G4,.5,4 A4,1,5","F4,.5,3 D4,.5,1 F4,.5,3 D4,.5,1 E4,.5,2 F4,.5,3 G4,1,4","E4,.5,4 C4,.5,2 E4,.5,4 C4,.5,2 D4,.5,3 E4,.5,4 F4,1,5","D4,.5,3 B3,.5,1 D4,.5,3 B3,.5,1 C4,.5,2 E4,.5,4 C4,1,2"]},
 {g:'Dětské',id:"holka",t:"Holka modrooká",s:"Klidná, palec začíná na D",bpm:130,p:["G4,2,4 A4,2,5 G4,1,4 G4,1,4 E4,1,2 G4,1,4 F4,1,3 F4,1,3 D4,1,1 F4,1,3 G4,1,4 G4,1,4 E4,1,2 F4,1,3","G4,2,4 A4,2,5 G4,1,4 G4,1,4 E4,1,2 G4,1,4 F4,1,3 F4,1,3 D4,1,1 F4,1,3 E4,4,2","F4,1,3 F4,1,3 D4,1,1 F4,1,3 G4,1,4 G4,1,4 E4,1,2 G4,1,4 F4,1,3 F4,1,3 D4,1,1 F4,1,3 G4,1,4 G4,1,4 E4,1,2 F4,1,3","G4,2,4 A4,2,5 G4,1,4 G4,1,4 E4,1,2 G4,1,4 F4,1,3 F4,1,3 D4,1,1 F4,1,3 E4,4,2"]},
 {g:'Dětské',id:"kone",t:"Já mám koně",s:"Vraní koně, s nízkými tóny",bpm:120,p:["C4,1,4 C4,1,4 B3,1,3 G3,1,1 C4,1,4 C4,1,4 B3,1,3 G3,1,1 A3,1,2 A3,1,2 B3,1,3 B3,1,3 C4,4,4","C4,1,1 E4,1,3 E4,1,3 G4,1,5 G4,1,5 F4,1,4 D4,2,2 C4,1,1 E4,1,2 E4,1,2 G4,1,4 G4,1,4 F4,1,3 D4,2,1","C4,1,4 C4,1,4 B3,1,3 G3,1,1 C4,1,4 C4,1,4 B3,1,3 G3,1,1 A3,1,2 A3,1,2 B3,1,3 B3,1,3 C4,4,4"]},
@@ -411,7 +411,9 @@ const LH={"babka":[3,["C G G C","C G G C"]],
 "rolnicky":[4,["C C C C","F C G G","C C C C","F C G C"]],
 "ticha":[3,["C C C C","G G C C","F F C C F F C C","G G C C","C G C"]]};
 const PC={C:0,'C#':1,D:2,'D#':3,E:4,F:5,'F#':6,G:7,'G#':8,A:9,'A#':10,B:11};
-const CZ=['C','Cis','D','Dis','E','F','Fis','G','Gis','A','B','H'];
+const CZ=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+/* Popisek na úzké klávese: C# se vejde vedle sebe, nebo pod sebe */
+function keyTxt(g,m,x,y,w,max){const t=CZ[m%12];if(t.length>1&&w<15){const f=Math.min(11,w+1);g.font='700 '+f+'px Outfit,sans-serif';g.fillText(t[0],x,y-f+1);g.fillText(t[1],x,y)}else{g.font=`${t=='C'?700:600} ${Math.min(max,t.length>1?w*.62:w*.9)}px Outfit,sans-serif`;g.fillText(t,x,y)}}
 const nm=m=>CZ[m%12],black=m=>[1,3,6,8,10].includes(m%12);
 for(const s of S){let t=0;s.n=[];s.len=s.p.map((q,part)=>{const a=t;for(const x of q.split(' ')){const[k,d,f]=x.split(',');if(k!='R')s.n.push({m:PC[k.slice(0,-1)]+12*(+k.slice(-1)+1),t,d:+d,f:+f,part});t+=+d}return[a,t]})}
 
@@ -466,16 +468,19 @@ function melody(src,easy,B=4){let a=[...src].sort((x,y)=>x.t-y.t||y.m-x.m),n=[];
  return{n,len,q:{sh,end,map,back}}}
 /*END2*/
 /*CH*/
-/* Akordy ze zpěvníku. České B = Ais, H = anglické B; když je v textu Bb, bere se zápis jako anglický */
+/* Akordy ze zpěvníku. Názvy se sjednotí na B = klávesa pod C a Bb = černá pod ní.
+   Samotné B je v českém zápisu Bb, v anglickém B; pozná se podle okolních akordů */
+const jm=x=>x.replace(/^([A-G])is/,'$1#').replace(/^Hes/,'Bb').replace(/^([DGEA])e?s(?!us)/,'$1b').replace(/^H/,'B');
 const QL=[[/^(maj7|maj|M7|7maj|7\+)$/,[0,4,7,11],'maj7'],[/^(mi7|m7|min7|-7|moll7)$/,[0,3,7,10],'mi7'],[/^(mi|m|min|moll|-)$/,[0,3,7],'mi'],[/^(dur|)$/,[0,4,7],''],[/^(7|9|11|13)$/,[0,4,7,10],'7'],[/^(dim|dim7|°|o)$/,[0,3,6],'dim'],[/^(\+|aug|5\+|\+5)$/,[0,4,8],'+'],[/^(sus4|sus|4sus|4)$/,[0,5,7],'sus4'],[/^7sus4?$/,[0,5,7,10],'7sus4'],[/^(sus2|2)$/,[0,2,7],'sus2'],[/^(6|6add9|69)$/,[0,4,7,9],'6'],[/^(mi6|m6)$/,[0,3,7,9],'mi6'],[/^(add9|add2|9add)$/,[0,2,4,7],'add9'],[/^(5)$/,[0,7],'5'],[/^(mi9|m9|mi11|m11)$/,[0,3,7,10],'mi7'],[/^(m7b5|mi7b5|mi7\/5-|m7\/5-)$/,[0,3,6,10],'mi7b5'],[/^(mmaj7|mimaj7|mi\+7)$/,[0,3,7,11],'mimaj7']];
 function zaklad(x,en){const m=/^(Cis|Dis|Fis|Gis|Ais|Des|Ges|Hes|[EA]s(?!us)|[A-H])([#♯b♭]?)/.exec(x);if(!m)return null;
  const T={Cis:1,Dis:3,Fis:6,Gis:8,Ais:10,Des:1,Ges:6,Hes:10,Es:3,As:8,C:0,D:2,E:4,F:5,G:7,A:9,H:11};
- let q=m[1]=='B'?(m[2]&&'b♭'.includes(m[2])||en?11:10):T[m[1]];if(m[2])q+='#♯'.includes(m[2])?1:-1;return{q:(q+12)%12,l:m[0].length}}
-function akord(x,en){let d=0;const t=/^(.+):(\d{1,2})$/.exec(x);if(t){x=t[1];d=+t[2]}if(/^[a-h](mi|m|moll)?\d?$/.test(x)&&/mi|m/.test(x))x=x[0].toUpperCase()+x.slice(1);
- let b=null;const sl=/^(.+)\/([A-H].*)$/.exec(x);if(sl){const r=zaklad(sl[2],en);if(!r||r.l!=sl[2].length)return null;b=r.q;x=sl[1]}
+ let q=m[1]=='B'?(m[2]&&'b♭'.includes(m[2])||en?11:10):T[m[1]];if(m[2])q+='#♯'.includes(m[2])?1:-1;q=(q+12)%12;return{q,l:m[0].length,n:m[0]=='B'&&q==10?'Bb':jm(m[0])}}
+function akord(x,en){let d=0;const t=/^(.+):(\d{1,2})$/.exec(x);if(t){x=t[1];d=+t[2]}const x0=x;if(/^[a-h](mi|m|moll)?\d?$/.test(x)&&/mi|m/.test(x))x=x[0].toUpperCase()+x.slice(1);
+ let b=null;const sl=/^(.+)\/([A-H].*)$/.exec(x);if(sl){const r=zaklad(sl[2],en);if(!r||r.l!=sl[2].length)return null;b=r.q;sl[2]=r.n;x=sl[1]}
  const r=zaklad(x,en);if(!r)return null;const suf=x.slice(r.l).replace(/[()]/g,''),k=QL.find(k=>k[0].test(suf));if(!k)return null;
- return{q:r.q,i:k[1],b:b??r.q,d,nm:x.slice(0,r.l)+k[2]+(b!=null&&b!=r.q?'/'+sl[2]:'')}}
-function akordy(txt){const en=/\bB[b♭]/.test(txt),out=[],bad=[];
+ if(sl&&sl[2]=='Bb'&&/\/B$/.test(x0)&&k[1].some(i=>(r.q+i)%12==11)){b=11;sl[2]='B'}
+ return{q:r.q,i:k[1],b:b??r.q,d,nm:r.n+k[2]+(b!=null&&b!=r.q?'/'+sl[2]:'')}}
+function akordy(txt){const en=/\bB[b♭]/.test(txt)||!/(^|[\s\[/|])(H|F(?![#♯i])|[A-G][#b]?mi)/m.test(txt),out=[],bad=[];
  for(let line of txt.split(/\n/)){const br=line.match(/\[[^\]]+\]/g);if(br&&br.some(x=>akord(x.slice(1,-1).trim(),en)))line=br.map(x=>x.slice(1,-1)).join(' ');
   let rep=1;line=line.replace(/(^|\s)(?:(\d{1,2})\s?[x×]|[x×]\s?(\d{1,2}))(?=\s|$)/gi,(m,p,a,b)=>{rep=Math.min(16,+(a||b)||1);return' '});
   const w=line.replace(/[|,;]/g,' ').replace(/\s:|:\s|^:|:$/g,' ').split(/\s+/).filter(x=>x&&!/^(\d+\.?|R\.?|Ref\.?|-+|–)$/i.test(x));if(!w.length)continue;
@@ -491,9 +496,11 @@ function build(L,len,how,inv){const n=[],ln=[],ch=[];let t=0,last=null;
  return{n,len:ln,ch,m:len%3==0?3:undefined}}
 /*ENDCH*/
 let own=[];try{own=JSON.parse(localStorage.getItem('klavesy-moje')||'[]')}catch(e){}
-const mine=o=>({...o,own:1,g:'Moje',p:o.len,s:o.ch?'Akordy '+[...new Set(o.ch.map(c=>c[1]))].slice(0,6).join(', '):'Vlastní, '+o.n.length+' tónů'});S.push(...own.map(mine));
+/* Starší uložené akordy měly české názvy */
+const novy=o=>{if(o.ch)o={...o,ch:o.ch.map(([t,n,b,d])=>{let[a,c]=n.split('/');a=/^B(?![b♭])/.test(a)&&!c&&b==10?'Bb'+a.slice(1):jm(a);if(c)c=c=='B'&&b==10?'Bb':jm(c);return[t,c?a+'/'+c:a,b,d]})};return o};
+const mine=o=>({...(o=novy(o)),own:1,g:'Moje',p:o.len,s:o.ch?'Akordy '+[...new Set(o.ch.map(c=>c[1]))].slice(0,6).join(', '):'Vlastní, '+o.n.length+' tónů'});S.push(...own.map(mine));
 /* Soukromé písničky: na webu leží jen zašifrovaně (AES-GCM), bez kódu nejdou přečíst */
-const famS=o=>({...o,own:1,fam:1,g:'Moje',p:o.len,s:o.ch?'Akordy '+[...new Set(o.ch.map(c=>c[1]))].slice(0,6).join(', '):'Soukromá, '+o.n.length+' tónů'});let famC=null;
+const famS=o=>({...(o=novy(o)),own:1,fam:1,g:'Moje',p:o.len,s:o.ch?'Akordy '+[...new Set(o.ch.map(c=>c[1]))].slice(0,6).join(', '):'Soukromá, '+o.n.length+' tónů'});let famC=null;
 const famSet=L=>{for(let i=S.length;i--;)if(S[i].fam)S.splice(i,1);S.push(...L.map(famS))};
 try{famC=JSON.parse(localStorage.getItem('klavesy-rod')||'null');if(famC)famSet(famC.L)}catch(e){famC=null}
 const code=x=>flat(x).replace(/[^a-z0-9]/g,'');
@@ -711,7 +718,7 @@ function freeDraw(){if($('free').hidden)return;const W=fc.clientWidth,H=fc.clien
  const a=md.n?36:60,b=md.n?96:W>600?84:76,wh=[];for(let m=a;m<=b;m++)if(!black(m))wh.push(m);const w=W/wh.length,kh=st.osn?Math.min(H*.42,md.n?Math.max(70,w*5.2):190):Math.min(H*.5,md.n?Math.max(90,w*6):270),y0=H-kh;FK={};
  wh.forEach((m,i)=>FK[m]={x:i*w,w});for(let m=a;m<=b;m++)if(black(m))FK[m]={x:FK[m-1].x+w*.69,w:w*.62,b:1};FK.y=y0;FK.h=kh;
  const box=(x,y,w,h,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)};
- for(const bl of[0,1])for(let m=a;m<=b;m++){const k=FK[m];if(!!k.b!=!!bl)continue;g.fillStyle=held.has(m)?'#ffd02e':k.b?'#260a0d':'#f4efe8';box(k.x+(k.b?0:.6),y0,k.w-(k.b?0:1.2),k.b?kh*.6:kh-3,[0,0,Math.min(10,k.w/3),Math.min(10,k.w/3)]);g.fill();if(!k.b&&(w>20||m%12==0)){g.fillStyle='#260a0d';g.font='600 '+(w>20?16:13)+'px Outfit,sans-serif';g.textAlign='center';g.fillText(nm(m),k.x+k.w/2,H-12)}}
+ for(const bl of[0,1])for(let m=a;m<=b;m++){const k=FK[m];if(!!k.b!=!!bl)continue;g.fillStyle=held.has(m)?'#ffd02e':k.b?'#260a0d':'#f4efe8';box(k.x+(k.b?0:.6),y0,k.w-(k.b?0:1.2),k.b?kh*.6:kh-3,[0,0,Math.min(10,k.w/3),Math.min(10,k.w/3)]);g.fill();g.fillStyle=k.b&&!held.has(m)?'#fff':'#260a0d';g.textAlign='center';keyTxt(g,m,k.x+k.w/2,k.b?y0+kh*.6-7:H-12,k.w,k.b?14:17)}
  const now=performance.now();for(const m of held)if(!tr.some(x=>x.m==m&&!x.e))tr.push({m,s:now});for(const x of tr)if(!x.e&&!held.has(x.m))x.e=now;tr=tr.filter(x=>!x.e||(now-x.e)*.09<y0);
  if(!st.osn){for(const x of tr){const k=FK[x.m];if(!k)continue;const lo=y0-(x.e?(now-x.e)*.09:0),hi=Math.max(-20,y0-(now-x.s)*.09),h=Math.max(6,lo-hi),bw=Math.min(k.w-3,70),q=g.createLinearGradient(0,hi,0,lo);q.addColorStop(0,'#fff0a8');q.addColorStop(1,'#ffd02e');g.globalAlpha=Math.max(.12,lo/y0);g.fillStyle=q;box(k.x+(k.w-bw)/2,lo-h,bw,h,Math.min(bw/2,h/2,12));g.fill();g.globalAlpha=1}return requestAnimationFrame(freeDraw)}
  const land=side.matches,sx=land?250:16,sw=W-sx-16,sp=Math.max(4,Math.min(11,(y0-24)/17)),top=(y0-sp*16)/2+sp*5.5;
@@ -855,7 +862,7 @@ $('hand').onclick=()=>{st.hand={r:'l',l:'b',b:'r'}[st.hand];save();load();ui();s
 $('halt').onclick=()=>load();
 const play=()=>{load();if(loopOn())lp={s:'wait',v:.6};begin(lp?'wait':mode())};
 $('start').onclick=play;
-const OPT0=[['loop','Smyčka se zrychlováním','Opakuje vybranou část. Po čistém zahrání přidá tempo.'],['acc','Druhou ruku hraje aplikace','Ty hraješ jednu, aplikace druhou. S mikrofonem si vezmi sluchátka, s kabelem je nepotřebuješ.'],['osn','Noty v osnově','Nad padajícími notami běží i notový zápis.']];
+const OPT0=[['loop','Smyčka se zrychlováním','Opakuje vybranou část. Po čistém zahrání přidá tempo.'],['acc','Druhou ruku hraje aplikace','Ty hraješ jednu, aplikace druhou. S mikrofonem si vezmi sluchátka, s kabelem je nepotřebuješ.'],['pr','Čísla prstů','Na padajících notách bude místo názvu klávesy číslo prstu. 1 je palec, 5 malíček.'],['osn','Noty v osnově','Nad padajícími notami běží i notový zápis.']];
 function opts(){const o=k=>k=='loop'?loopOn():st[k],OPT=[...OPT0,...(song.bk?.length?[['bk','Doprovod z MIDI','V ukázce a v tempu hraje basa a akordy z původního souboru.']]:[]),...(md.o?[['mo','Zvuk z kláves','Ukázky, doprovod a metronom hrají z reproduktorů kláves.']]:[])];$('opts').firstElementChild.innerHTML='<h2>Možnosti</h2>'+OPT.map(x=>`<button data-o="${x[0]}" aria-pressed="${!!o(x[0])}"><span>${x[1]}<small>${x[2]}</small></span><u></u></button>`).join('')+(md.n?'':'<button class="pl" data-o="conn">Připojit klávesy</button>')+'<button class="main" data-o="">Hotovo</button>';$('opts').hidden=false}
 $('opt').onclick=()=>{if(!$('opts').hidden){$('opts').hidden=true;return}load();opts()};
 $('opts').onclick=e=>{const b=e.target.closest('[data-o]'),k=b?.dataset.o;if(!b){if(e.target==$('opts'))$('opts').hidden=true;return}if(!k){$('opts').hidden=true;return}
@@ -915,22 +922,22 @@ function finish(){const demo=run=='demo',md2=md,mr=run;if(demo){load();return}
 const side=matchMedia('(orientation:landscape) and (max-height:500px)');
 const cv=$('cv'),g=cv.getContext('2d');let W=0,H=0,T=0,Q=null,R={a:60,b:72,k:[]};
 function range(){const v=line().map(n=>n.m);let a=Math.min(...v),b=Math.max(...v);const wh=()=>{let c=0;for(let m=a;m<=b;m++)c+=!black(m);return c};
- while(wh()<8)b++;if(black(a))a--;if(black(b))b++;R={a,b};size()}
+ const min=side.matches||innerWidth>600?18:8;for(let i=0;wh()<min&&i<99;i++)if((i%2||a<=36)&&b<96||a<=24)b++;else a--;if(black(a))a--;if(black(b))b++;R={a,b};size()}
 function place(){const s=$('start'),b=side.matches?$('bar'):$('wrap');if(s.parentNode!=b)b.append(s)}
-side.addEventListener?.('change',()=>{place();if(song)ui()});
+side.addEventListener?.('change',()=>{place();if(song){range();ui()}});
 function size(){place();W=cv.clientWidth;H=cv.clientHeight;if(!W||!song)return;T=side.matches?0:$('hud').offsetHeight;Q=null;if(st.osn){const two=st.hand=='b',sp=side.matches?(two?(H>340?5.4:4.6):H>340?7.4:6.4):two?6:8;Q={y:T+(side.matches?6:8),sp,two,h:sp*(two?16.5:10.5)};T=Q.y+Q.h}$('play').style.setProperty('--T',T+'px');const d=Math.min(3,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
- const wh=[];for(let m=R.a;m<=R.b;m++)if(!black(m))wh.push(m);const w=W/wh.length;R.h=real()?side.matches?Math.max(66,H*.25):Math.max(110,H*.2):side.matches?Math.min(170,Math.max(104,H*.4)):Math.min(250,Math.max(92,H*.36));R.w=w;R.k={};
+ const wh=[];for(let m=R.a;m<=R.b;m++)if(!black(m))wh.push(m);const w=W/wh.length;R.h=real()?side.matches?Math.max(66,H*.25):Math.max(110,H*.2):side.matches?Math.min(150,Math.max(100,H*.33)):Math.min(250,Math.max(92,H*.36));R.w=w;R.k={};
  wh.forEach((m,i)=>{R.k[m]={x:i*w,w}});for(let m=R.a;m<=R.b;m++)if(black(m))R.k[m]={x:R.k[m-1].x+w*.69,w:w*.62,b:1}}
 const ro=new ResizeObserver(size);ro.observe(cv);
 function rr(x,y,w,h,r){g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)}
 function draw(now){const y0=H-R.h,ppb=Math.min(110,Math.max(56,(y0-T)/3.4));g.clearRect(0,0,W,H);const hs=new Set([...held].map(m=>show(m,'midi')));
- for(const m in R.k){const k=R.k[m];if(k.b){g.fillStyle='#2b000a2e';g.fillRect(k.x,0,k.w,y0)}else{g.fillStyle='#ffffff1a';g.fillRect(k.x,0,1,y0)}}
+ for(const m in R.k){const k=R.k[m];if(k.b){g.fillStyle='#2b000a1f';g.fillRect(k.x,0,k.w,y0)}else if(m%12==0||m%12==5){g.fillStyle=m%12?'#ffffff1f':'#ffffff40';g.fillRect(k.x,0,1,y0)}}
  for(let b=Math.ceil(pos);b<pos+y0/ppb;b++){g.fillStyle='#ffffff1a';g.fillRect(0,y0-(b-pos)*ppb,W,1)}
  const nl=run=='demo'?[]:run=='time'?(f=>f?notes.filter(n=>!n.hit&&!n.miss&&Math.abs(n.t-f.t)<.02):[])(notes.find(n=>!n.hit&&!n.miss)):cur();g.textAlign='center';
- for(const n of notes){const k=R.k[n.m],h=n.d*ppb-4,y=y0-(n.t-pos)*ppb-h-2;if(y>y0||y+h<0)continue;
-  const w=Math.min(k.w-6,76),x=k.x+(k.w-w)/2;g.save();g.beginPath();g.rect(0,0,W,y0);g.clip();
+ for(const bl of[0,1])for(const n of notes){const k=R.k[n.m];if(!!k.b!=!!bl)continue;const h=n.d*ppb-4,y=y0-(n.t-pos)*ppb-h-2;if(y>y0||y+h<0)continue;
+  const w=Math.min(k.b?k.w:k.w-4,76),x=k.x+(k.w-w)/2;g.save();g.beginPath();g.rect(0,0,W,y0);g.clip();
   const ag=n.ht?Math.max(0,Math.min(1,(now-n.ht)/450)):1;g.globalAlpha=(n.miss?.25:n.hit?1-.82*ag:1)*(y+h/2<T?.4:1);const q=Math.min(w/2,h/2,14),gr=g.createLinearGradient(x,y,x+w,y+h),C=n.hit&&ag<1?['#ffffff','#fff6cf','#ffffff']:nl.includes(n)?n.l?['#c9f3ff','#4fc8f5','#8fe0ff']:['#fff0a8','#ffd02e','#ffdf6b']:n.l?['#d3e6fff2','#8fb6f0d9','#b9d4ffe6']:k.b?['#ffc9c2f2','#ff9a91cc','#ffb3abe6']:['#fffffff2','#ffffffbf','#ffffffe0'];C.forEach((c,i)=>gr.addColorStop(i/2,c));g.fillStyle=gr;rr(x,y,w,h,q);g.fill();g.strokeStyle='#ffffffd9';g.lineWidth=1.2;rr(x+.6,y+.6,w-1.2,h-1.2,q);g.stroke();
-  g.fillStyle='#260a0d';g.font='600 '+(w>44?20:16)+'px Outfit,sans-serif';if(n.f&&h>18&&w>13)g.fillText(n.f,x+w/2,Math.min(h<36?y+h/2+6:y+h-9,y0-6));g.restore()}
+  g.fillStyle='#260a0d';const tx=st.pr&&n.f?String(n.f):nm(n.m),fs=Math.min(20,h*.95,tx.length>1?w*.68:w*.95);if(tx.length>1&&w<13&&h>22)keyTxt(g,n.m,x+w/2,Math.min(y+h-5,y0-4),w,11);else if(fs>=7){g.font=`700 ${fs}px Outfit,sans-serif`;g.fillText(tx,x+w/2,Math.min(h<fs*2?y+h/2+fs*.35:y+h-fs*.5,y0-5))}g.restore()}
  g.fillStyle='#ffffffb3';g.fillRect(0,y0-1,W,2);
  for(const n of acc){const k=R.k[n.m],y=y0-(n.t-pos)*ppb-n.d*ppb+2;if(!k||y>y0||y+n.d*ppb<T)continue;const w=Math.min(k.w-10,46);g.save();g.beginPath();g.rect(0,T,W,y0-T);g.clip();g.strokeStyle='#ffffff80';g.lineWidth=1.5;g.setLineDash([5,5]);rr(k.x+(k.w-w)/2,y,w,n.d*ppb-6,Math.min(w/2,12));g.stroke();g.restore()}
  if(song.ch){const a=part<0?0:song.len[part][0],z=part<0?1e9:song.len[part][1];g.textAlign='right';for(const c of song.ch){if(c[0]<a||c[0]>=z)continue;const t=c[0]-a,on=t<=pos+.05&&pos<t+c[3];if(t+c[3]<=pos||t>pos+y0/ppb)continue;
@@ -939,8 +946,8 @@ function draw(now){const y0=H-R.h,ppb=Math.min(110,Math.max(56,(y0-T)/3.4));g.cl
  for(const bl of[0,1])for(const s in R.k){const m=+s,k=R.k[m];if(!!k.b!=!!bl)continue;const f=keys[m],a=f&&now-f.t<(f.k=='no'?380:240)?f.k:hs.has(m)?'ok':null,nx=nl.find(n=>n.m==m),t=nx&&(run!='time'||nx.t-pos<1);
   const h=k.b?R.h*.6:R.h;g.fillStyle=a=='no'?'#d92a2f':t&&nx.l?'#4fc8f5':a=='ok'||t?'#ffd02e':k.b?'#260a0d':'#fffaf5';
   if(k.b)rr(k.x,y0+2,k.w,h,[0,0,9,9]);else rr(k.x+1,y0+2,k.w-2,h-5,[0,0,12,12]);if(!a&&!t&&!k.b)g.globalAlpha=.9;g.fill();g.globalAlpha=1;if(k.b){g.fillStyle='#ffffff33';rr(k.x+3,y0+4,k.w-6,h-10,[2,2,7,7]);g.save();g.clip();g.fillRect(k.x+3,y0+4,Math.max(3,k.w*.22),h);g.restore()}
-  if(!k.b){g.fillStyle=a=='no'?'#fff':'#260a0d';g.font=(m%12==0?'700':'500')+(k.w<24?' 14px':' 17px')+' Outfit,sans-serif';g.fillText(nm(m),k.x+k.w/2,R.h<92?H-11:H-18)}
-  if(t&&!a&&R.h>=92){const cy=k.b?y0+h-18:H-54;g.fillStyle='#260a0d';g.beginPath();g.arc(k.x+k.w/2,cy,Math.min(14,k.w/2-1),0,7);g.fill();g.fillStyle='#fff';g.font='600 16px Outfit,sans-serif';if(nx.f)g.fillText(nx.f,k.x+k.w/2,cy+6)}}}
+  g.fillStyle=a=='no'||k.b&&!a&&!t?'#fff':'#260a0d';keyTxt(g,m,k.x+k.w/2,k.b?y0+h-7:R.h<92?H-11:H-16,k.w,k.b?14:18);
+  if(st.pr&&nx?.f&&t&&!a&&R.h>=92){const cy=k.b?y0+h-36:H-54;g.fillStyle='#260a0d';g.beginPath();g.arc(k.x+k.w/2,cy,Math.min(14,k.w/2-1),0,7);g.fill();g.fillStyle='#fff';g.font='600 16px Outfit,sans-serif';if(nx.f)g.fillText(nx.f,k.x+k.w/2,cy+6)}}}
 /* Záře a jiskry po trefeném tónu */
 function glow(now){const y0=H-R.h;fx=fx.filter(f=>now-f.t<520);for(const f of fx){const k=R.k[f.m];if(!k)continue;const p=Math.max(0,(now-f.t)/520),e=1-(1-p)**3,x=k.x+k.w/2,c=f.l?'143,224,255':'255,224,120';
   const b=g.createLinearGradient(0,y0,0,y0-120);b.addColorStop(0,`rgba(${c},${.75*(1-p)})`);b.addColorStop(1,`rgba(${c},0)`);g.fillStyle=b;g.fillRect(k.x+2,y0-120,k.w-4,120);
