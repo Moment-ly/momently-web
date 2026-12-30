@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Klávesy pro začátečníky</title>
+<meta name="claude:search" content="Česká výuková aplikace na hraní na klávesy pro dospělé začátečníky. Noty padají na klaviaturu, hráč je hraje na vlastních klávesách přes mikrofon nebo na displeji a aplikace na něj čeká, nebo hlídá tempo. Rozcvičky, české dětské písničky, koledy a známé melodie v záložkách, prstoklad, procvičování po částech, denní lekce, smyčka se zrychlováním, notová osnova, přehled pokroku a hvězdičky. Hrát lze pravou, levou nebo oběma rukama. Vlastní písničky lze přidat z MIDI souboru. Vzhled liquid glass: průsvitné plovoucí ovládání nad scénou, která mění barvy podle druhu písniček, podobné Synthesia nebo Simply Piano.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Klávesy">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<meta name="theme-color" id="tc" content="#5a0d1c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--red:#d92a2f;--ink:#260a0d;--soft:#ffe1dc;--hit:#ffd02e;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:max(16px,env(safe-area-inset-left,0px));--r:max(16px,env(safe-area-inset-right,0px));
+--base:#5a0d1c;--mid:#8a2438;--c1:#f0523fcc;--c2:#c51f3fcc;--c3:#8a1a5acc;--c4:#d6352fcc;
+--scene:radial-gradient(60% 38% at 88% 8%,var(--c1),transparent),radial-gradient(70% 40% at 5% 32%,var(--c2),transparent),radial-gradient(70% 45% at 95% 68%,var(--c3),transparent),radial-gradient(60% 35% at 15% 98%,var(--c4),transparent),var(--base);
+--edge:inset 0 1px 1px #ffffffa6,inset 1px 0 1px #ffffff40,inset -1px -1px 1px #ffffff38,inset 0 -8px 14px -8px #ffffff2e,0 8px 24px #2b000a47}
+:root[data-th="Rozcvičky"]{--base:#26242c;--mid:#4b4652;--c1:#77707fcc;--c2:#57505fcc;--c3:#6b4a4fcc;--c4:#4c4954cc}
+:root[data-th="Dětské"]{--base:#6e1036;--mid:#b03a55;--c1:#ff8a3dcc;--c2:#e0366fcc;--c3:#c2308fcc;--c4:#ff6a4dcc}
+:root[data-th="Koledy"]{--base:#06291d;--mid:#1d5a40;--c1:#a87a1ccc;--c2:#0f6242cc;--c3:#7d1b26cc;--c4:#1a6b45cc}
+:root[data-th="Lidové"]{--base:#0d1d49;--mid:#2f4c94;--c1:#3f74c9cc;--c2:#23479ecc;--c3:#a3303acc;--c4:#2b59b5cc}
+:root[data-th="Moje"]{--base:#062c36;--mid:#1d5c6b;--c1:#2b8a93cc;--c2:#0f5a70cc;--c3:#24496fcc;--c4:#1d7a78cc}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+html{background:var(--base)}
+body{margin:0;color:#fff;font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--scene)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation;transition:transform .18s}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+h1,h2,p{margin:0}
+.glass{background:linear-gradient(160deg,#ffffff38,#ffffff12 45%,#ffffff1f);-webkit-backdrop-filter:blur(14px) saturate(1.25) brightness(.82);backdrop-filter:blur(14px) saturate(1.25) brightness(.82);box-shadow:var(--edge)}
+.main{background:linear-gradient(170deg,#ffe588,#ffd02e 55%,#ffc21a)!important;color:var(--ink)!important;box-shadow:inset 0 1px 1px #fff,inset 0 -6px 10px -6px #fff9,0 6px 18px #2b000a47!important;border-radius:99px!important}
+@media (prefers-reduced-transparency:reduce){.glass{background:var(--mid);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main id="home">
+<style>
+.top{padding:calc(26px + var(--t)) var(--r) 0 var(--l)}
+.in{max-width:760px;margin:auto}
+.top h1{font-size:clamp(38px,10vw,52px);line-height:1.05;font-weight:700}
+.top p{margin:8px 0 18px;max-width:34ch;font-size:17px}
+#go{padding:10px 24px;font-weight:600;text-align:left;min-height:50px}
+#pic{display:block;width:100%;height:auto;margin-top:24px;border-radius:26px;filter:drop-shadow(0 14px 22px #2b000a66)}
+#list{list-style:none;margin:10px auto 0;padding:6px 18px;border-radius:30px;width:calc(100% - var(--l) - var(--r));max-width:760px}
+#list button{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:12px;align-items:center;width:100%;text-align:left;padding:14px 0}
+#list li+li{border-top:1px solid #ffffff2e}#tabs{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;margin:10px auto 0;padding:5px;border-radius:30px;width:fit-content;max-width:min(760px,calc(100% - var(--l) - var(--r)))}#tabs button{border-radius:99px;padding:0 11px;font-size:15px;font-weight:500}#tabs [aria-pressed=true]{background:linear-gradient(170deg,#fff,#ffffffd9);color:var(--ink)}
+#list b{display:block;font-size:19px;font-weight:600;line-height:1.25}
+#list span{font-size:15px;color:var(--soft)}
+#list svg.c{width:72px;height:34px;display:block}
+.stars{display:inline-flex;gap:2px;vertical-align:-2px;margin-right:6px}
+</style>
+<div class="top"><div class="in">
+<h1>Klávesy</h1>
+<p>Polož iPhone na pultík, vyber melodii a hraj noty, které padají.</p>
+<div class="row2"><button id="go" class="glass"></button><button id="stat" class="glass">Pokrok</button><button id="fr" class="glass">Volné hraní</button><button class="glass" id="fs1" hidden>Celá obrazovka</button></div>
+<svg id="pic" viewBox="0 0 700 150" aria-hidden="true"></svg>
+</div></div>
+<section id="les" class="glass">
+<style>
+.row2{display:flex;flex-wrap:wrap;gap:8px}.row2 button{border-radius:99px;padding:8px 20px;font-weight:600;min-height:48px}
+#les,#prog>section{margin:20px auto 0;padding:20px;border-radius:30px;width:calc(100% - var(--l) - var(--r));max-width:760px}
+#les h2,#prog h2{font-size:26px;line-height:1.1}#les p{margin:4px 0 0;color:var(--soft)}
+#les ol{list-style:none;margin:12px 0 16px;padding:0}#les li{display:flex;gap:12px;align-items:center;padding:6px 0;line-height:1.3}
+#les li i{flex:none;width:26px;height:26px;border-radius:99px;border:2px solid #ffffff80;display:grid;place-items:center}#les li.d i{background:var(--hit);border-color:var(--hit)}#les li.d{color:var(--soft)}#les li.n{font-weight:600}#les li.n i{border-color:var(--hit)}
+#les button{padding:10px 26px;font-weight:600;min-height:50px}
+</style>
+<h2>Dnešní lekce</h2><p id="l-sub"></p><ol id="l-list"></ol><button class="main" id="l-go"></button></section>
+<div id="bar2"><label class="glass"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.500"/><path d="M13 13l4.500 4.500"/></svg><input id="find" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="Najít písničku" aria-label="Najít písničku"><button id="clr" aria-label="Smazat hledání" hidden>✕</button></label><button id="edit" class="glass">Upravit</button></div>
+<div id="tabs" class="glass" role="group" aria-label="Druh písniček"></div>
+<ol id="list" class="glass"></ol>
+<style>
+#list li{display:flex;align-items:center}#list button.go{flex:1}#list button.ico{flex:none;width:48px;height:48px;padding:0;display:grid;grid-template-columns:none;place-items:center;margin-right:-12px;color:#ffffffb3}#list .ico.on{color:var(--hit)}#list .ico.sure{width:auto;padding:0 14px;margin:0;border-radius:99px;background:#fff;color:#a8191f;font-weight:600;font-size:15px}
+#list li.no{padding:18px 0;color:var(--soft)}#list #back2{width:auto;display:block;color:#fff;border-radius:99px;padding:8px 20px;font-weight:600}
+#bar2{display:flex;gap:8px;margin:20px auto 0;width:calc(100% - var(--l) - var(--r));max-width:760px}#bar2 label{flex:1;display:flex;align-items:center;gap:10px;border-radius:99px;padding:0 6px 0 16px;height:50px}#bar2 input{flex:1;height:48px;border:0;background:none;color:#fff;font:inherit;font-size:17px;outline:0}#bar2 input::placeholder{color:#ffffffc4}#bar2 label:focus-within{outline:3px solid var(--hit)}#clr{width:40px}#edit{border-radius:99px;padding:0 18px;font-weight:600}#edit[aria-pressed=true]{background:#fff;color:var(--ink)}
+#cho h2{margin-top:0}#cho p{margin:0 0 16px}#cho textarea#c-txt{height:auto;min-height:120px;border-radius:22px;padding:12px 16px;line-height:1.6;resize:vertical}#cho textarea::placeholder{color:#ffffff80}#cho .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px}#c-see:empty,#c-err:empty{display:none}#c-see b{display:inline-block;margin:0 6px 6px 0;padding:3px 11px;border-radius:99px;background:#ffffff26;font-weight:600}#c-err{color:#ffe588;font-weight:500;margin:14px 0 0!important}#c-save{padding:0 28px}#cho details{margin-top:18px}#cho summary{min-height:44px;line-height:44px;cursor:pointer;font-weight:500}#cho details p{margin:0}
+#obs h2{margin-top:0}#obs p{margin:0 0 16px}#fam p{margin:0 0 16px}#fam-go,#o-open{padding:0 28px}#fam-m{color:#ffe588;font-weight:500;margin:14px 0 0!important}#fam-m:empty{display:none}#fam h2{margin-top:0}
+#cho,#obs,#fam,#add{margin:18px auto calc(28px + var(--b));padding:24px 20px;border-radius:30px;width:calc(100% - var(--l) - var(--r));max-width:760px}
+#add h2{font-size:26px;line-height:1.1}#add p{margin:8px 0 16px;max-width:52ch}
+#add button{padding:10px 24px;font-weight:600;min-height:50px}
+#cho label,#fam label,#add label{display:block;margin:0 0 14px;font-weight:500}
+#cho input[type=text],#cho select,#cho textarea,#fam input,#add input[type=text],#add select{display:block;width:100%;max-width:420px;height:48px;font:inherit;font-size:16px;margin-top:4px;padding:0 16px;border:1px solid #ffffff59;border-radius:99px;background:#2b000a59;color:#fff}
+#cho input[type=checkbox],#add input[type=checkbox]{width:22px;height:22px;accent-color:var(--hit);vertical-align:-5px;margin-right:8px}
+#err{color:#ffe588;font-weight:500}#err:empty{display:none}#imp{margin-top:20px}#i-play{display:block;margin:0 0 18px;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid #ffffff59;background:#ffffff1f;color:#fff;font:inherit;font-weight:500}
+</style>
+<section id="cho" class="glass"><div>
+<h2>Hraj podle akordů</h2>
+<p>Opiš akordy ze zpěvníku a appka ukáže, které klávesy zmáčknout. Každý řádek bude jedna část.</p>
+<label>Název<input type="text" id="c-name" maxlength="60" autocomplete="off"></label>
+<label>Akordy<textarea id="c-txt" rows="4" placeholder="C G Ami F&#10;C G F C 2x" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></label>
+<p id="c-see" role="status"></p>
+<div class="two"><label>Akord trvá<select id="c-len"><option value="4">4 doby</option><option value="2">2 doby</option><option value="3">3 doby</option><option value="6">6 dob</option><option value="8">8 dob</option></select></label>
+<label>Tempo<select id="c-bpm"><option value="70">Pomalé</option><option value="95" selected>Střední</option><option value="120">Rychlejší</option><option value="140">Rychlé</option></select></label></div>
+<label>Jak hrát<select id="c-how"><option value="h">Zmáčknout a držet</option><option value="b">Na každou dobu</option></select></label>
+<label><input type="checkbox" id="c-inv">Akordy blízko u sebe, ruka míň skáče</label>
+<button class="main" id="c-save">Uložit a hrát</button><p id="c-err" role="status"></p>
+<details><summary>Jak akordy psát</summary><p>Rozumím českým i anglickým značkám: C, Ami nebo Am, G7, Fmaj7, Dsus4, F#mi, Es, C/E. České H ukážu jako B a české B jako Bb (klávesa A#), aby to sedělo s popisky kláves. Samotné B beru jako české, když je v textu i H, F nebo značka mi. Kde je akord kratší nebo delší, připiš počet dob: C:2 G:2. Opakování řádku zapíšeš na konec jako 2x. Když vložíš i text písničky, řádky bez akordů přeskočím.</p></details>
+</div></section>
+<section id="obs" class="glass"><h2>Obkresli noty</h2>
+<p>Máš obrázek not a neumíš je číst? Klepej na osnovu tam, kde na obrázku vidíš puntíky. Appka z toho udělá padající noty s názvy kláves.</p>
+<button class="main" id="o-open">Začít obkreslovat</button></section>
+<section id="add" class="glass"><div>
+<h2>Přidej si vlastní písničku</h2>
+<p>Nahraj soubor MIDI (.mid). Hvězdička označuje stopu, která vypadá jako melodie. Poslechni si ji, a když to není ona, vyber jinou. Noty zůstanou jen v tomhle telefonu.</p>
+<button class="main" id="pick">Vybrat MIDI soubor</button><input type="file" id="file" hidden>
+<p id="err" role="status"></p>
+<div id="imp" hidden>
+<label>Název<input type="text" id="i-name" maxlength="60"></label>
+<label>Stopa s melodií<select id="i-track"></select></label>
+<button id="i-play" type="button">Poslechnout stopu</button>
+<label><input type="checkbox" id="i-easy" checked>Převést do tóniny s méně černými klávesami</label>
+<button class="main" id="i-save">Uložit a hrát</button>
+</div></div></section>
+<section id="fam" class="glass"><h2>Soukromé písničky</h2>
+<div id="fam-in"><p>Jsou zamčené. Zadej kód, telefon si ho zapamatuje.</p><label>Kód<input type="text" id="fam-c" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label><button class="main" id="fam-go">Odemknout</button><p id="fam-m" role="status"></p></div>
+<p id="fam-ok" hidden>Odemčeno. Najdeš je v záložce Moje.</p></section>
+</main>
+
+<style>
+@media (orientation:landscape) and (max-height:500px){
+#home:not([hidden]){display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0 18px;align-items:start;max-width:1000px;margin:auto;padding:0 var(--r) 0 var(--l)}
+.top{grid-row:1/9;position:sticky;top:0;padding:calc(14px + var(--t)) 0 0}.top h1{font-size:36px}.top p{font-size:16px;margin:4px 0 12px}#pic{margin-top:16px;border-radius:18px}
+#les,#bar2,#tabs,#list,#add,#fam,#cho,#obs{grid-column:2}#bar2{width:100%;margin:12px 0 0}#les{width:100%;margin:calc(12px + var(--t)) 0 0;padding:16px 20px}#tabs{margin:12px 0 0;max-width:100%}#list,#add,#fam,#cho,#obs{width:100%}#pic{margin-top:14px}.row2 button{min-height:44px;padding:6px 16px}
+}
+</style>
+<main id="prog" hidden>
+<style>
+#prog{padding-bottom:calc(28px + var(--b))}
+#prog header{display:flex;align-items:center;gap:4px;padding:calc(14px + var(--t)) var(--r) 0 calc(var(--l) - 10px);max-width:780px;margin:auto}#prog h1{font-size:36px;line-height:1.05}
+#p-num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#p-num b{display:block;font-size:40px;line-height:1.05;font-weight:700}#p-num span{font-size:15px;line-height:1.25;display:block;color:var(--soft)}
+#p-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px;text-align:center;font-size:14px}#p-cal i{font-style:normal;height:36px;border-radius:12px;background:#ffffff1f;display:grid;place-items:center}#p-cal i.a{background:#ffe08a;color:var(--ink)}#p-cal i.b{background:var(--hit);color:var(--ink);font-weight:700}#p-cal i.t{outline:2px solid #fff}#p-cal i.f{opacity:.35}
+#prog p{margin-top:8px}#p-bad button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 0;border-top:1px solid #ffffff2e}#p-bad button:first-of-type{border:0;margin-top:6px}#p-bad span{display:block;font-size:15px;color:var(--soft)}#p-bad u{text-decoration:none;font-weight:600;color:var(--hit)}
+.nb{display:grid;grid-template-columns:44px minmax(0,1fr) 40px;gap:10px;align-items:center;margin-top:10px}.nb i{height:14px;border-radius:9px;background:var(--hit)}
+</style>
+<header><button class="ic" id="p-back" aria-label="Zpět"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Pokrok</h1></header>
+<section class="glass" id="p-num"></section>
+<section class="glass"><h2>Poslední čtyři týdny</h2><div id="p-cal"></div></section>
+<section class="glass" id="p-bad"></section>
+</main>
+<main id="obk" hidden>
+<style>
+#obk{position:fixed;inset:0;z-index:30;overflow:auto;-webkit-overflow-scrolling:touch;background:color-mix(in srgb,var(--base) 62%,#0b0508);padding:calc(8px + var(--t)) 0 calc(20px + var(--b));user-select:none;-webkit-user-select:none}
+#obk>*{max-width:900px;margin-left:auto;margin-right:auto}
+.ob{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px;margin-top:10px;align-items:center}
+.ob button,.ob select{border-radius:14px;background:#ffffff24;min-width:46px;min-height:46px;padding:4px 12px;font:inherit;font-size:16px;font-weight:600;color:#fff;border:0}
+.ob select{flex:1 1 90px;min-width:0}.ob select option{color:#260a0d}
+.ob button[aria-pressed=true]{background:#ffd02e;color:#260a0d}.ob button:disabled{opacity:.35}
+.ob button.main{color:var(--ink);padding:4px 24px}.ob .gr{flex:1 1 0;display:grid;place-items:center;padding:2px}
+.ob input{flex:1 1 180px;min-width:0;height:46px;font:inherit;font-size:16px;padding:0 16px;border:1px solid #ffffff59;border-radius:99px;background:#2b000a59;color:#fff}
+#o-img{margin:10px 12px 0;height:22vh;min-height:130px;overflow:auto;border-radius:16px;background:#fff}#o-img img{display:block;width:100%;max-width:none}
+#o-st{display:flex;margin-top:10px;background:#fffaf5;height:262px;position:relative}
+#o-sc{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}#o-sc::-webkit-scrollbar{display:none}
+#o-pad{flex:none;width:104px;touch-action:none;background:#ffd02e47;border-left:2px dashed #260a0d55;cursor:crosshair}
+#o-st svg{display:block}#o-kb{display:block;width:100%;height:40px;margin-top:0!important}
+#o-msg{padding:8px 16px 0;min-height:34px;font-weight:500}
+@media (orientation:landscape) and (max-height:500px){#o-img{height:46vh}}
+</style>
+<div class="ob"><button id="o-x" aria-label="Zavřít">✕</button><select id="o-load" aria-label="Písnička"></select><button id="o-pic">Fotka</button><button id="o-zoom" hidden>Zvětšit</button><input type="file" id="o-file" accept="image/*" hidden></div>
+<div id="o-img" hidden><img alt="Tvůj obrázek not"></div>
+<div id="o-st"><div id="o-sc"></div><div id="o-pad" role="button" aria-label="Sem klepej noty"></div></div>
+<canvas id="o-kb"></canvas>
+<p id="o-msg" role="status"></p>
+<div class="ob" id="o-dur"></div>
+<div class="ob"><button id="o-dot">Tečka</button><button id="o-rest">Pauza</button><button id="o-ch">Dvě noty pod sebou</button><button id="o-tie">Oblouček</button></div>
+<div class="ob"><button data-a="1">♯ křížek</button><button data-a="-1">♭ béčko</button><button data-a="0">♮ odrážka</button></div>
+<div class="ob"><select id="o-key" aria-label="Křížky a béčka na začátku řádku"></select><select id="o-bar" aria-label="Takt"><option value="4">Takt 4/4</option><option value="3">Takt 3/4 nebo 6/8</option><option value="2">Takt 2/4</option><option value="0">Bez taktů</option></select></div>
+<div class="ob"><button id="o-back">Smazat poslední</button><button id="o-ins" hidden>Vložit za ni</button><button id="o-end" hidden>Hotovo s opravou</button><button id="o-play">Přehrát</button><button id="o-new">Začít znovu</button></div>
+<div class="ob"><input type="text" id="o-name" maxlength="60" placeholder="Název" aria-label="Název"><select id="o-bpm" aria-label="Tempo"><option value="60">Pomalé tempo</option><option value="85" selected>Střední tempo</option><option value="110">Rychlejší tempo</option><option value="140">Rychlé tempo</option></select><button class="main" id="o-save">Uložit a hrát</button></div>
+</main>
+<main id="free" hidden>
+<style>
+#free{height:100%;height:100dvh;display:flex;flex-direction:column;padding:calc(8px + var(--t)) 0 var(--b);overflow:hidden;user-select:none;-webkit-user-select:none;background:color-mix(in srgb,var(--base) 62%,#0b0508)}
+#free header{display:flex;align-items:center;gap:4px;margin:0 var(--r) 0 var(--l);padding:4px;border-radius:28px}#free h1{flex:1;font-size:19px;font-weight:600}
+#f-ch{text-align:center;padding:14px 16px 6px;min-height:104px}#f-ch b{display:block;font-size:46px;line-height:1.1;font-weight:700}#f-ch span{font-size:17px;color:var(--soft)}
+#fc{flex:1;width:100%;min-height:0;touch-action:none;display:block}
+#f-log{display:flex;gap:8px;overflow:hidden;justify-content:flex-end;padding:0 var(--r) 8px var(--l);min-height:38px}#f-log i{font-style:normal;flex:none;background:#ffffff1f;border-radius:99px;padding:4px 14px;font-size:15px}
+@media (orientation:landscape) and (max-height:500px){#f-ch{position:absolute;left:var(--l);top:calc(62px + var(--t));width:230px;text-align:left;padding:0}#f-ch b{font-size:36px}#f-log{position:absolute;right:0;top:calc(14px + var(--t));padding-right:calc(var(--r) + 12px);max-width:55%}}
+</style>
+<header class="glass"><button class="ic" id="f-back" aria-label="Zpět"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Volné hraní</h1></header>
+<div id="f-ch" role="status"><b></b><span></span></div>
+<div id="f-log"></div>
+<canvas id="fc" aria-label="Osnova a klaviatura"></canvas>
+</main>
+<div id="fsd" class="sheet" role="dialog" aria-modal="true" aria-labelledby="fst" hidden><div><h2 id="fst">Na celou obrazovku</h2>
+<p>Safari na iPhonu lišty schovat nedovolí. Z ikony na ploše se ale appka otevře bez nich.</p>
+<ol><li>Klepni v Safari na <b>Sdílet</b>, čtvereček se šipkou nahoru.</li><li>Vyber <b>Přidat na plochu</b> a potvrď.</li><li>Spusť <b>Klávesy</b> z plochy.</li></ol>
+<p>Poprvé tam znovu zadej kód k soukromým písničkám. Pokrok a vlastní písničky uložené v Safari se nepřenesou.</p>
+<button class="main" id="fsx">Rozumím</button></div></div>
+<main id="play" hidden>
+<style>
+#play{height:100%;height:100dvh;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none}
+#play{background:linear-gradient(#0000 0,#0003 100%),color-mix(in srgb,var(--base) 62%,#0b0508)}
+#pg{position:absolute;z-index:3;left:0;right:0;top:var(--t);height:4px;background:var(--hit);transform:scaleX(0);transform-origin:0 0}
+#halt{display:none;place-items:center;position:absolute;z-index:2;width:44px;height:44px;border-radius:99px;top:calc(14px + var(--t));left:16px}
+#play.run #halt{display:grid}#play.run #back{visibility:hidden}#play.run #parts,#play.run #r2,#play.run #opt{display:none}
+#opts button{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:12px;align-items:center;text-align:left;border-radius:22px;padding:9px 16px}
+#opts small{display:block;font-size:14px;font-weight:400;line-height:1.3;color:var(--soft)}
+#opts u{width:52px;height:32px;border-radius:99px;background:#0005;position:relative}#opts u::after{content:"";position:absolute;width:26px;height:26px;left:3px;top:3px;border-radius:99px;background:#fff;transition:transform .2s}
+#opts [aria-pressed=true] u{background:#ffc21a}#opts [aria-pressed=true] u::after{transform:translateX(20px)}
+#opts .main,#opts .pl{display:block;text-align:center;font-weight:600;color:inherit;text-decoration:none;border-radius:99px;padding:12px 16px;margin-top:10px;min-height:48px}#opts .pl{background:#ffffff2e;box-shadow:inset 0 1px 1px #ffffff80}
+#hud{position:relative;z-index:1;padding:calc(8px + var(--t)) max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px));pointer-events:none}
+#hud>*{pointer-events:auto}
+#max{display:none}#fsd{position:fixed;z-index:50;padding:16px;background:#12060acc}#fsd[hidden]{display:none}#fsd ol{margin:12px 0;padding-left:22px;line-height:1.45}#fsd li{margin:6px 0}#fsd p{line-height:1.4}
+#bar{border-radius:28px;padding:6px}
+.row{display:flex;gap:8px;align-items:center}
+#bar h2{flex:1;font-size:19px;font-weight:600;line-height:1.15}
+.ic{width:44px;display:grid;place-items:center;flex:none}
+.pill{border-radius:99px;padding:0 15px;background:#2b000a4d;white-space:nowrap;font-size:15px;font-weight:500}
+.seg{display:flex;background:#2b000a4d;border-radius:99px;flex:1}
+.seg button{flex:1;border-radius:99px;font-size:15px;font-weight:500;padding:0 8px;white-space:nowrap}
+.seg [aria-pressed=true],.pill[aria-pressed=true]{background:linear-gradient(170deg,#fff,#ffffffd9);color:var(--ink);box-shadow:inset 0 1px 1px #fff,0 3px 10px #2b000a40}
+#tempo,#hand{padding:0 12px;flex:none}#hand i{display:inline-block;width:10px;height:10px;border-radius:9px;margin-right:4px}#hand{min-width:88px}
+#parts{overflow-x:auto;padding:5px;margin-top:8px;border-radius:99px;scrollbar-width:none;gap:4px;width:fit-content;max-width:100%}
+#parts .pill{background:none;flex:none}
+#parts .pill[aria-pressed=true]{background:linear-gradient(170deg,#fff,#ffffffd9)}
+#wrap{position:absolute;inset:0 0 var(--b)}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#say{position:absolute;top:calc(var(--T,160px) + 10px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);text-align:center;font-size:17px;font-weight:500;pointer-events:none;border-radius:22px;padding:7px 18px;background:color-mix(in srgb,var(--base) 86%,#000);box-shadow:var(--edge)}
+#say:empty{display:none}
+#cnt{position:absolute;top:calc(var(--T,160px) + 56px);left:0;right:0;text-align:center;font-size:96px;font-weight:700;line-height:1;pointer-events:none;text-shadow:0 4px 20px #2b000a80}
+#start{position:absolute;left:50%;top:calc(var(--T,160px) + 84px);translate:-50% 0;font-weight:600;font-size:19px;min-height:60px;padding:0 36px;white-space:nowrap}
+.sheet{position:absolute;inset:0;padding:calc(var(--T,160px) + 12px) 16px 16px;background:#2b000a73;display:grid;place-items:center;overflow:auto}
+.sheet>div{background:linear-gradient(160deg,var(--mid),var(--base));box-shadow:var(--edge);border-radius:32px;padding:22px;width:100%;max-width:400px}
+.sheet h2{font-size:28px;line-height:1.1;margin:8px 0}
+.sheet button{display:block;width:100%;border-radius:99px;font-weight:600;margin-top:10px;background:#ffffff2e;box-shadow:inset 0 1px 1px #ffffff80;padding:8px 14px;min-height:48px}
+@media (orientation:landscape) and (max-height:500px){
+#hud{position:absolute;left:0;top:0;bottom:var(--b);width:calc(204px + env(safe-area-inset-left,0px));padding:calc(6px + var(--t)) 0 6px max(6px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:6px;overflow-y:auto;scrollbar-width:none;pointer-events:auto}
+#bar{border-radius:26px;padding:5px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;flex:none}
+#bar .row{display:contents}
+#bar button{min-height:40px}
+#back{width:38px}#opt{width:36px}#bar h2{flex:1 0 calc(100% - 86px);font-size:16px;padding-right:6px}
+#mic,#hand{flex:1 1 40%;order:3;padding:0 6px}.seg{flex:1 1 118px;order:4}#tempo{flex:0 0 58px!important;order:4;padding:0}.seg button{font-size:14px;padding:0 4px}#back,#bar h2,#opt{order:1}#bar #start{order:2;position:static;translate:none;flex:1 0 100%;min-height:46px;font-size:18px;padding:0}
+#parts{margin:0;padding:5px;border-radius:26px;flex-wrap:wrap;width:100%;overflow:visible;flex:none}
+#parts .pill{min-height:38px;padding:0 13px;flex:1 0 auto}#parts span{display:none}
+#wrap{left:calc(210px + env(safe-area-inset-left,0px));right:env(safe-area-inset-right,0px)}
+#say{top:calc(var(--T) + 4px);font-size:16px;padding:4px 16px}#start{top:calc(var(--T) + 46px);min-height:52px}#cnt{top:calc(var(--T) + 8px);font-size:72px}#opt{border-radius:99px}
+#max:not([hidden]){display:grid;place-items:center;position:absolute;z-index:2;width:46px;height:46px;border-radius:99px;top:calc(8px + var(--t));right:max(8px,env(safe-area-inset-right,0px))}
+#play.run #max{right:auto;left:calc(max(8px,env(safe-area-inset-left,0px)) + 54px)}
+#fsd{padding:6px 14px}#fsd>div{padding:12px 20px;gap:5px 10px}#fsd h2{font-size:21px}#fsd ol,#fsd p{margin:0;flex:1 0 100%;font-size:15px;line-height:1.3}#fsd li{margin:1px 0}
+#play.run #wrap{left:env(safe-area-inset-left,0px)}
+#play.run #hud{left:auto;right:env(safe-area-inset-right,0px);bottom:auto;width:auto;padding:calc(6px + var(--t)) 6px 0 0}
+#play.run #back,#play.run #name,#play.run .seg,#play.run #tempo,#play.run #hand{display:none}#parts .pill{padding:0 8px;font-size:14px}
+#play.run #bar{padding:3px}#play.run #mic{flex:none;background:none;color:#fff;box-shadow:none;padding:0 14px}
+#halt{width:46px;height:46px;top:calc(8px + var(--t));left:max(8px,env(safe-area-inset-left,0px))}
+#opts>div{gap:8px}#opts button{flex:1 1 100%;padding:5px 16px}#opts h2{display:none}#opts .main,#opts .pl{flex:1 1 40%;margin:0;min-height:44px;padding:9px 12px}
+.sheet{padding:10px 14px}.sheet>div{max-width:540px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.sheet h2{font-size:24px;margin:0}.sheet p{flex:1 0 100%}.sheet button{width:auto;flex:1 1 auto;margin:0;min-height:44px}
+}
+</style>
+<div id="hud"><div id="bar" class="glass">
+<div class="row">
+<button class="ic" id="back" aria-label="Zpět na seznam"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<h2 id="name"></h2>
+<button class="pill" id="mic" aria-pressed="false">Mikrofon</button>
+<button class="ic" id="opt" aria-label="Možnosti"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7h9M18 7h1M3 15h1M10 15h9"/><circle cx="15" cy="7" r="2.6"/><circle cx="7" cy="15" r="2.6"/></svg></button>
+</div>
+<div class="row" id="r2" style="margin-top:6px">
+<div class="seg"><button id="m-wait">Čeká</button><button id="m-time">V tempu</button></div>
+<button class="pill" id="tempo"></button><button class="pill" id="hand"></button>
+</div>
+</div>
+<div class="row glass" id="parts"></div></div>
+<div id="pg"></div>
+<button id="halt" class="glass" aria-label="Zastavit"><svg width="18" height="18" aria-hidden="true"><rect width="18" height="18" rx="4" fill="#fff"/></svg></button>
+<button class="glass" id="max" aria-label="Celá obrazovka" hidden><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5"/></svg></button>
+<div id="wrap">
+<canvas id="cv" aria-label="Padající noty a klaviatura"></canvas>
+<div id="say" role="status"></div><div id="cnt"></div>
+<button id="start" class="main">Začít hrát</button>
+<div class="sheet" id="res" hidden><div></div></div>
+<div class="sheet" id="opts" hidden><div></div></div>
+</div>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+/* ---------- Melodie: tón,doby,prst · R = pauza · každý řetězec je jedna část ---------- */
+const S=[
+{g:'Rozcvičky',id:'pet-prstu',t:'Pět prstů',s:'Najdi C a polož ruku',bpm:70,p:['C4,1,1 D4,1,2 E4,1,3 F4,1,4 G4,2,5 R,2','G4,1,5 F4,1,4 E4,1,3 D4,1,2 C4,2,1 R,2','C4,1,1 E4,1,3 D4,1,2 F4,1,4 E4,1,3 G4,1,5 C4,2,1']},
+{g:"Rozcvičky",id:"dvakrat",t:"Každý prst dvakrát",s:"Vyrovnaná síla všech prstů",bpm:80,p:["C4,1,1 C4,1,1 D4,1,2 D4,1,2 E4,1,3 E4,1,3 F4,1,4 F4,1,4","G4,1,5 G4,1,5 F4,1,4 F4,1,4 E4,1,3 D4,1,2 C4,2,1"]},
+{g:"Rozcvičky",id:"schody",t:"Schody",s:"Tři kroky nahoru, tři dolů",bpm:84,p:["C4,1,1 D4,1,2 E4,2,3 D4,1,2 E4,1,3 F4,2,4 E4,1,3 F4,1,4 G4,2,5","G4,1,5 F4,1,4 E4,2,3 F4,1,4 E4,1,3 D4,2,2 E4,1,3 D4,1,2 C4,2,1"]},
+{g:"Rozcvičky",id:"ob-prst",t:"Přes jeden prst",s:"Skáčeš vždycky ob klávesu",bpm:80,p:["C4,1,1 E4,1,3 D4,1,2 F4,1,4 E4,1,3 G4,1,5 F4,1,4 D4,1,2","G4,1,5 E4,1,3 F4,1,4 D4,1,2 E4,1,3 C4,1,1 C4,2,1"]},
+{g:"Rozcvičky",id:"slabe",t:"Čtvrtý a pátý prst",s:"Posílení nejslabších prstů",bpm:72,p:["E4,.5,3 F4,.5,4 E4,.5,3 F4,.5,4 G4,1,5 G4,1,5 F4,.5,4 G4,.5,5 F4,.5,4 G4,.5,5 E4,1,3 E4,1,3","G4,.5,5 F4,.5,4 G4,.5,5 F4,.5,4 E4,.5,3 F4,.5,4 E4,.5,3 D4,.5,2 C4,1,1 G4,1,5 C4,2,1"]},
+{g:"Rozcvičky",id:"stupnice",t:"Stupnice C dur",s:"Palec se podvléká pod ruku",bpm:80,p:["C4,1,1 D4,1,2 E4,1,3 F4,1,1 G4,1,2 A4,1,3 B4,1,4 C5,1,5","C5,1,5 B4,1,4 A4,1,3 G4,1,2 F4,1,1 E4,1,3 D4,1,2 C4,1,1"]},
+{g:"Rozcvičky",id:"rozlozene",t:"Rozložené akordy",s:"Prsty 1, 3 a 5, ruka se posouvá",bpm:76,p:["C4,1,1 E4,1,3 G4,1,5 E4,1,3 F4,1,1 A4,1,3 C5,1,5 A4,1,3","G4,1,1 B4,1,3 D5,1,5 B4,1,3 C4,1,1 E4,1,3 G4,2,5"]},
+{g:"Rozcvičky",id:"cerne",t:"Bílá, černá, bílá",s:"Půltóny a první černé klávesy",bpm:66,p:["C4,1,1 C#4,1,3 D4,1,1 D#4,1,3 E4,1,1 F4,1,2 F#4,1,3 G4,1,1","G4,1,1 F#4,1,3 F4,1,2 E4,1,1 D#4,1,3 D4,1,1 C#4,1,3 C4,1,1"]},
+{g:'Dětské',id:'ovcaci',t:'Ovčáci, čtveráci',s:'Lidová, ruka se nehýbe',bpm:90,p:['C4,1,1 E4,1,3 G4,2,5 C4,1,1 E4,1,3 G4,2,5','E4,.5,3 E4,.5,3 D4,.5,2 E4,.5,3 F4,1,4 D4,1,2 E4,.5,3 E4,.5,3 D4,.5,2 E4,.5,3 F4,1,4 D4,1,2','E4,1,3 D4,1,2 C4,2,1']},
+{g:'Dětské',id:"liska",t:"Běží liška k Táboru",s:"Pět prstů, ruka stojí na C",bpm:80,p:["C4,.5,1 E4,.5,3 C4,.5,1 E4,.5,3 G4,1,5 G4,.5,5 G4,.5,5","C4,.5,1 E4,.5,3 C4,.5,1 E4,.5,3 D4,1,2 D4,.5,2 D4,.5,2","C4,.5,1 E4,.5,3 G4,.5,5 E4,.5,3 D4,.5,2 D4,.5,2 E4,1,3","C4,.5,1 E4,.5,3 G4,.5,5 E4,.5,3 D4,.5,2 D4,.5,2 C4,1,1"]},
+{g:'Dětské',id:"travicka",t:"Travička zelená",s:"Pět prstů, ruka stojí na C",bpm:80,p:["E4,.5,3 E4,.5,3 F4,1,4 G4,.5,5 G4,.5,5 E4,1,3 F4,.5,4 F4,.5,4 D4,.5,2 D4,.5,2 G4,.5,5 G4,.5,5 E4,.5,3 E4,.5,3","E4,.5,3 E4,.5,3 F4,1,4 G4,.5,5 G4,.5,5 E4,1,3 F4,.5,4 F4,.5,4 D4,.5,2 D4,.5,2 C4,.5,1 E4,.5,3 C4,1,1","F4,.5,4 F4,.5,4 D4,.5,2 D4,.5,2 G4,.5,5 G4,.5,5 E4,.5,3 E4,.5,3 F4,.5,4 F4,.5,4 D4,.5,2 D4,.5,2 G4,.5,5 G4,.5,5 E4,.5,3 E4,.5,3","E4,.5,3 E4,.5,3 F4,1,4 G4,.5,5 G4,.5,5 E4,1,3 F4,.5,4 F4,.5,4 D4,.5,2 D4,.5,2 C4,.5,1 E4,.5,3 C4,1,1"]},
+{g:'Dětské',id:"malicka",t:"Maličká su",s:"Pomalá, pět prstů",bpm:110,p:["E4,1,3 E4,1,3 D4,2,2 C4,2,1 R,2 E4,1,3 E4,1,3 D4,2,2 C4,2,1 R,2","C4,1,1 E4,1,3 C4,1,1 E4,1,3 C4,2,1 E4,2,3 F4,1,4 E4,1,3 D4,2,2 G4,2,5 R,2","C4,1,1 E4,1,3 C4,1,1 E4,1,3 C4,2,1 E4,2,3 F4,1,4 E4,1,3 D4,2,2 C4,4,1"]},
+{g:'Dětské',id:"prsi",t:"Prší, prší",s:"Palec začíná na D",bpm:80,p:["G4,.5,4 G4,.5,4 A4,.5,5 G4,.5,4 G4,.5,4 G4,.5,4 A4,.5,5 G4,.5,4 G4,.5,4 G4,.5,4 A4,.5,5 G4,.5,4 G4,.5,4 G4,.5,4 A4,.5,5 G4,.5,4","F4,.5,3 F4,.5,3 F4,.5,3 F4,.5,3 E4,.5,2 E4,.5,2 E4,1,2 D4,.5,1 D4,.5,1 G4,.5,4 G4,.5,4 C4,.5,1 C4,.5,1 C4,1,1","F4,.5,3 F4,.5,3 F4,.5,3 F4,.5,3 E4,.5,2 E4,.5,2 E4,1,2 D4,.5,1 D4,.5,1 G4,.5,4 G4,.5,4 C4,.5,1 C4,.5,1 C4,1,1"]},
+{g:'Dětské',id:"pec",t:"Pec nám spadla",s:"Palec začíná na D",bpm:130,p:["G4,1,4 E4,1,2 E4,1,2 E4,1,2 G4,1,4 E4,1,2 E4,1,2 E4,1,2","G4,1,4 G4,1,4 A4,1,5 G4,1,4 G4,1,4 F4,1,3 F4,2,3","F4,1,3 D4,1,1 D4,1,1 D4,1,1 F4,1,3 D4,1,1 D4,1,1 D4,1,1","F4,1,3 F4,1,3 G4,1,4 F4,1,3 F4,1,3 E4,1,2 E4,2,2"]},
+{g:'Dětské',id:'pes',t:'Skákal pes',s:'Lidová, palec začíná na D',bpm:92,p:['G4,.5,4 G4,.5,4 E4,1,2 G4,.5,4 G4,.5,4 E4,1,2 G4,.5,4 G4,.5,4 A4,.5,5 G4,.5,4 G4,1,4 F4,1,3','F4,.5,3 F4,.5,3 D4,1,1 F4,.5,3 F4,.5,3 D4,1,1 F4,.5,3 F4,.5,3 G4,.5,4 F4,.5,3 F4,1,3 E4,1,2']},
+{g:'Dětské',id:'kocka',t:'Kočka leze dírou',s:'Lidová, s jedním posunem ruky',bpm:96,p:['C4,.5,1 D4,.5,2 E4,.5,3 F4,.5,4 G4,1,5 G4,1,5','A4,1,5 A4,1,5 G4,2,4 A4,1,5 A4,1,5 G4,2,4','F4,.5,3 F4,.5,3 F4,.5,3 F4,.5,3 E4,1,2 E4,1,2 D4,1,1 D4,1,1 G4,2,4','F4,.5,3 F4,.5,3 F4,.5,3 F4,.5,3 E4,1,2 E4,1,2 D4,1,1 D4,1,1 C4,2,1']},
+{g:'Dětské',id:"adamku",t:"Adámku náš",s:"Na tři doby",bpm:110,m:3,p:["G4,1,4 G4,1,4 E4,.5,2 F4,.5,3 G4,3,4 G4,1,4 G4,1,4 E4,.5,2 F4,.5,3 G4,3,4","F4,1,3 A4,1,5 A4,1,5 A4,1,5 G4,1,4 G4,1,4 G4,1,4 F4,1,3 F4,1,3 F4,1,3 E4,1,2 E4,1,2","E4,1,2 D4,1,1 D4,1,1 G4,3,4 E4,1,2 D4,1,1 D4,1,1 C4,3,1"]},
+{g:'Dětské',id:"zahradnik",t:"Šel zahradník do zahrady",s:"S posunem palce na B",bpm:84,p:["C4,.5,1 E4,.5,3 E4,.5,3 E4,.5,3 C4,.5,1 E4,.5,3 E4,.5,3 E4,.5,3","G4,.5,5 G4,.5,5 F4,1,4 E4,.5,3 E4,.5,3 D4,1,2","B3,.5,1 D4,.5,3 D4,.5,3 D4,.5,3 B3,.5,1 D4,.5,3 D4,.5,3 D4,.5,3","F4,.5,5 F4,.5,5 E4,1,4 D4,.5,3 D4,.5,3 C4,1,2"]},
+{g:'Dětské',id:"kalamajka",t:"Kalamajka",s:"Ruka se postupně posouvá dolů",bpm:76,p:["G4,.5,4 E4,.5,2 G4,.5,4 E4,.5,2 F4,.5,3 G4,.5,4 A4,1,5","F4,.5,3 D4,.5,1 F4,.5,3 D4,.5,1 E4,.5,2 F4,.5,3 G4,1,4","E4,.5,4 C4,.5,2 E4,.5,4 C4,.5,2 D4,.5,3 E4,.5,4 F4,1,5","D4,.5,3 B3,.5,1 D4,.5,3 B3,.5,1 C4,.5,2 E4,.5,4 C4,1,2"]},
+{g:'Dětské',id:"holka",t:"Holka modrooká",s:"Klidná, palec začíná na D",bpm:130,p:["G4,2,4 A4,2,5 G4,1,4 G4,1,4 E4,1,2 G4,1,4 F4,1,3 F4,1,3 D4,1,1 F4,1,3 G4,1,4 G4,1,4 E4,1,2 F4,1,3","G4,2,4 A4,2,5 G4,1,4 G4,1,4 E4,1,2 G4,1,4 F4,1,3 F4,1,3 D4,1,1 F4,1,3 E4,4,2","F4,1,3 F4,1,3 D4,1,1 F4,1,3 G4,1,4 G4,1,4 E4,1,2 G4,1,4 F4,1,3 F4,1,3 D4,1,1 F4,1,3 G4,1,4 G4,1,4 E4,1,2 F4,1,3","G4,2,4 A4,2,5 G4,1,4 G4,1,4 E4,1,2 G4,1,4 F4,1,3 F4,1,3 D4,1,1 F4,1,3 E4,4,2"]},
+{g:'Dětské',id:"kone",t:"Já mám koně",s:"Vraní koně, s nízkými tóny",bpm:120,p:["C4,1,4 C4,1,4 B3,1,3 G3,1,1 C4,1,4 C4,1,4 B3,1,3 G3,1,1 A3,1,2 A3,1,2 B3,1,3 B3,1,3 C4,4,4","C4,1,1 E4,1,3 E4,1,3 G4,1,5 G4,1,5 F4,1,4 D4,2,2 C4,1,1 E4,1,2 E4,1,2 G4,1,4 G4,1,4 F4,1,3 D4,2,1","C4,1,4 C4,1,4 B3,1,3 G3,1,1 C4,1,4 C4,1,4 B3,1,3 G3,1,1 A3,1,2 A3,1,2 B3,1,3 B3,1,3 C4,4,4"]},
+{g:'Dětské',id:"nanynka",t:"Šla Nanynka do zelí",s:"Známá a svižná",bpm:120,p:["E4,1,2 E4,1,2 E4,1,2 E4,1,2 E4,1,2 F4,1,3 G4,2,4 A4,1,5 G4,1,4 F4,2,3 G4,1,4 F4,1,3 E4,2,2","E4,1,2 E4,1,2 E4,1,2 E4,1,2 E4,1,2 F4,1,3 G4,2,4 A4,1,5 G4,1,4 F4,2,3 E4,4,2","G4,1,4 G4,1,4 A4,1,5 G4,1,4 D4,1,1 D4,1,1 D4,2,1 G4,1,3 G4,1,3 A4,1,4 G4,1,3 E4,1,1 E4,1,1 E4,2,1","C5,1,5 C5,1,5 C5,2,5 A4,1,4 A4,1,4 A4,2,4 G4,1,3 E4,1,2 F4,1,3 D4,1,2 C4,1,1 C4,1,1 C4,2,1"]},
+{g:'Dětské',id:"dudy",t:"Šel tudy, měl dudy",s:"Pět prstů, ruka stojí na C",bpm:116,p:["G4,2,5 E4,1,3 F4,1,4 G4,2,5 E4,1,3 F4,1,4 G4,1,5 F4,1,4 E4,1,3 D4,1,2 C4,2,1 C4,2,1","D4,2,2 D4,1,2 E4,1,3 D4,2,2 D4,1,2 E4,1,3 G4,1,5 F4,1,4 E4,1,3 D4,1,2 C4,2,1 C4,2,1"]},
+{g:'Dětské',id:"udelano",t:"Už je to uděláno",s:"Pět prstů, ruka stojí na C",bpm:120,p:["G4,2,5 E4,1,3 E4,1,3 D4,1,2 D4,1,2 E4,1,3 E4,1,3 G4,2,5 E4,1,3 E4,1,3 D4,1,2 D4,1,2 C4,2,1","D4,1,2 D4,1,2 E4,1,3 E4,1,3 D4,1,2 D4,1,2 E4,1,3 E4,1,3 G4,1,5 G4,1,5 E4,1,3 E4,1,3 D4,1,2 D4,1,2 C4,2,1"]},
+{g:'Dětské',id:"cibulenka",t:"Cib, cib, cibulenka",s:"Pět prstů s pauzami",bpm:116,p:["G4,1,5 R,1 G4,1,5 R,1 G4,1,5 E4,1,3 C4,1,1 E4,1,3 G4,1,5 R,1 G4,1,5 R,1 G4,1,5 E4,1,3 C4,1,1 E4,1,3","D4,1,2 D4,1,2 D4,1,2 D4,1,2 C4,1,1 E4,1,3 G4,2,5 D4,1,2 D4,1,2 D4,1,2 D4,1,2 E4,1,3 D4,1,2 C4,2,1","D4,1,2 D4,1,2 D4,1,2 D4,1,2 C4,1,1 E4,1,3 G4,2,5 D4,1,2 D4,1,2 D4,1,2 D4,1,2 E4,1,3 D4,1,2 C4,2,1"]},
+{g:'Dětské',id:"okynko",t:"Pod naším okýnkem",s:"Pomalá a zpěvná",bpm:104,p:["E4,1,1 E4,1,1 E4,2,1 G4,1,3 A4,1,4 G4,2,3 G4,1,3 F4,1,2 F4,2,2 F4,1,2 E4,1,1 E4,2,1","E4,1,1 E4,1,1 E4,2,1 G4,1,3 A4,1,4 G4,2,3 G4,1,3 F4,1,2 F4,2,2 E4,4,1","A4,1,4 A4,1,4 A4,2,4 A4,1,4 G4,1,3 G4,2,3 G4,1,3 F4,1,2 F4,2,2 F4,1,2 E4,1,1 E4,2,1","E4,1,1 E4,1,1 E4,2,1 G4,1,3 A4,1,4 G4,2,3 G4,1,3 F4,1,2 F4,2,2 E4,4,1"]},
+{g:'Lidové',id:"kutna",t:"Já jsem z Kutný Hory",s:"Pochodová",bpm:120,p:["C4,2,1 D4,2,2 E4,1,3 G4,1,5 G4,1,5 F4,1,4 E4,1,3 G4,1,5 G4,1,5 F4,1,4 E4,1,3 E4,1,3 D4,1,2 D4,1,2 C4,4,1","G4,1,4 G4,1,4 G4,1,4 G4,1,4 A4,1,5 A4,1,5 A4,2,5 F4,1,3 F4,1,3 F4,1,3 F4,1,3 G4,1,4 G4,1,4 G4,2,4","C4,2,1 D4,2,2 E4,1,3 G4,1,5 G4,1,5 F4,1,4 E4,1,3 G4,1,5 G4,1,5 F4,1,4 E4,1,3 E4,1,3 D4,1,2 D4,1,2 C4,4,1"]},
+{g:'Lidové',id:"frydek",t:"Okolo Frýdku",s:"Dlouhé zpěvné tóny",bpm:120,p:["C4,2,1 C4,1,1 E4,1,3 G4,3,5 E4,1,3 E4,2,3 D4,2,2 F4,4,3","F4,2,3 F4,1,3 G4,1,4 A4,3,5 F4,1,3 F4,2,3 E4,2,2 G4,4,4","G4,1,4 G4,1,4 F4,1,3 D4,1,1 E4,2,2 E4,1,2 E4,1,2 D4,1,1 E4,1,2 F4,1,3 A4,1,5 G4,2,4 G4,1,4 F4,1,3 E4,2,2 D4,2,1 C4,4,2"]},
+{g:'Lidové',id:"bavorov",t:"Kdyby byl Bavorov",s:"Jihočeská, šest tónů",bpm:112,p:["E4,1,2 E4,1,2 E4,2,2 G4,1,4 A4,1,5 G4,2,4 G4,1,4 F4,1,3 D4,1,1 F4,1,3 E4,4,2","E4,1,2 E4,1,2 E4,2,2 G4,1,4 A4,1,5 G4,2,4 G4,1,4 F4,1,3 D4,1,1 F4,1,3 E4,4,2","A4,1,5 A4,1,5 A4,1,5 A4,1,5 A4,1,5 G4,1,4 G4,2,4 G4,1.5,4 A4,.5,5 G4,1,4 F4,1,3 F4,1,3 E4,1,2 E4,2,2","E4,1,2 E4,1,2 E4,2,2 G4,1,4 A4,1,5 G4,2,4 G4,1,4 F4,1,3 D4,1,1 F4,1,3 E4,4,2"]},
+{g:'Lidové',id:"slouzil",t:"Když jsem já sloužil",s:"To první léto, s nízkým G",bpm:120,p:["C4,2,2 C4,1,2 C4,1,2 C4,2,2 E4,2,4 D4,1,3 C4,1,2 B3,1,1 C4,1,2 D4,4,3","D4,2,3 D4,1,3 D4,1,3 D4,2,3 F4,2,5 E4,1,4 E4,1,4 D4,1,3 D4,1,3 C4,4,2","G3,1,1 C4,1,3 C4,1,3 C4,1,3 E4,2,5 C4,1,3 C4,1,3 D4,1,4 C4,1,3 B3,1,2 C4,1,3 D4,4,4","D4,1,4 D4,1,4 D4,1,4 D4,1,4 D4,2,4 F4,2,5 E4,1,4 E4,1,4 D4,1,3 D4,1,3 C4,4,2"]},
+{g:'Lidové',id:"holubicka",t:"Vyletěla holubička",s:"Celá stupnice nahoru",bpm:116,p:["C4,1,1 D4,1,2 E4,1,3 F4,1,4 G4,1,1 A4,1,2 B4,1,3 G4,1,1 C5,2,4 C5,2,4 B4,4,3 A4,2,2 A4,2,2 G4,4,1","F4,1,3 A4,1,5 F4,1,3 D4,1,1 E4,1,2 G4,1,4 E4,1,2 C4,1,1 D4,2,2 D4,2,2 G4,4,4","F4,1,3 A4,1,5 F4,1,3 D4,1,1 E4,1,2 G4,1,4 E4,1,2 C4,1,1 D4,2,2 D4,2,2 C4,4,1"]},
+{g:'Lidové',id:"voda",t:"Teče voda, teče",s:"Na tři doby, začíná předtaktím",bpm:96,m:3,p:["R,2 G3,1,1 E4,2,5 E4,1,5 D4,1,4 C4,1,3 D4,1,4 C4,2,3","G3,1,1 F4,2,5 F4,1,5 E4,1,3 C4,1,1 E4,1,2 D4,3,1","E4,1,2 F4,1,3 G4,1,4 G4,1,4 A4,1,5 G4,1,4 G4,1,4 F4,1,3 E4,1,2 D4,2,1 G4,.5,5 F4,.5,4","E4,2,3 E4,1,3 D4,1,2 C4,1,1 D4,1,2 C4,3,1"]},
+{g:'Lidové',id:"louka",t:"Na tý louce zelený",s:"Valčík s větším rozsahem",bpm:126,m:3,p:["E4,2,2 D4,1,1 E4,2,2 G4,1,4 G4,2,4 F4,1,3 D4,3,1 F4,2,2 E4,1,1 F4,2,2 A4,1,4 A4,2,4 G4,1,3 E4,3,1","C5,2,5 B4,1,4 C5,1,5 B4,1,4 A4,1,3 G4,2,2 C5,1,5 E4,2,1 G4,1,3 F4,2,2 E4,1,1 F4,2,2 D4,1,1 E4,1,2 F4,1,3 G4,1,4 G4,1,2 A4,1,3 B4,1,4","C5,2,5 B4,1,4 C5,1,5 B4,1,4 A4,1,3 G4,2,2 C5,1,5 E4,2,1 G4,1,3 F4,2,2 E4,1,1 F4,2,2 D4,1,1 E4,1,2 F4,1,3 G4,1,4 E4,3,2"]},
+{g:'Lidové',id:"mesicek",t:"Měsíček svítí",s:"Pět prstů, na tři doby",bpm:104,m:3,p:["C4,1,1 C4,1,1 C4,1,1 C4,2,1 D4,1,2 E4,1,3 E4,1,3 E4,1,3 E4,2,3 F4,1,4 G4,1.5,5 F4,.5,4 E4,1,3 F4,1.5,4 E4,.5,3 D4,1,2 E4,1,3 E4,.5,3 D4,.5,2 E4,.5,3 F4,.5,4 E4,3,3","G4,1,5 F4,1,4 E4,1,3 G4,1,5 F4,2,4 F4,1,4 E4,1,3 D4,1,2 F4,1,4 E4,2,3","C4,1,1 C4,1,1 C4,1,1 C4,2,1 D4,1,2 E4,1,3 E4,1,3 E4,1,3 E4,2,3 F4,1,4 G4,1.5,5 F4,.5,4 E4,1,3 F4,1.5,4 E4,.5,3 D4,1,2 E4,1,3 E4,.5,3 D4,.5,2 E4,.5,3 F4,.5,4 E4,3,3"]},
+{g:'Lidové',id:"dolesa",t:"Já do lesa nepojedu",s:"Živá, na tři doby",bpm:100,m:3,p:["C4,.5,1 E4,.5,3 G4,1,5 G4,1,2 C5,.5,5 C5,.5,5 G4,1,4 G4,1,4 F4,.5,3 F4,.5,3 D4,1,2 D4,1,2 C4,.5,1 E4,.5,3 G4,2,5","C4,.5,1 E4,.5,3 G4,1,5 G4,1,2 C5,.5,5 C5,.5,5 G4,1,4 G4,1,4 F4,.5,3 F4,.5,3 D4,1,2 D4,1,2 C4,.5,1 E4,.5,3 C4,2,1","F4,.5,4 F4,.5,4 D4,1,2 D4,1,2 C4,.5,1 E4,.5,3 G4,1,5 G4,1,5 F4,.5,4 F4,.5,4 D4,1,2 D4,1,2 C4,.5,1 E4,.5,3 G4,2,5","C4,.5,1 E4,.5,3 G4,1,5 G4,1,2 C5,.5,5 C5,.5,5 G4,1,4 G4,1,4 F4,.5,3 F4,.5,3 D4,1,2 D4,1,2 C4,.5,1 E4,.5,3 C4,2,1"]},
+{g:'Lidové',id:"komari",t:"Komáři se ženili",s:"Se skokem o celou oktávu",bpm:126,p:["G4,1,5 G4,1,5 F4,1,4 F4,1,4 E4,1,3 E4,1,3 G4,2,5 D4,2,2 F4,2,4 E4,1,3 E4,1,3 G4,2,5","G4,1,5 G4,1,5 F4,1,4 F4,1,4 E4,1,3 E4,1,3 G4,2,5 D4,2,2 F4,2,4 E4,1,3 D4,1,2 C4,2,1","C4,2,1 C5,2,5 A4,3,3 B4,1,4 C5,1,5 B4,1,4 A4,2,3 C5,1,5 B4,1,4 A4,2,3 G4,1,2 A4,1,4 G4,1,3 F4,1,2 E4,2,1 F4,2,2 G4,4,3","C4,2,1 C5,2,5 A4,3,3 B4,1,4 C5,1,5 B4,1,4 A4,2,3 C5,1,5 B4,1,4 A4,2,3 G4,1,2 A4,1,3 G4,1,2 F4,1,1 E4,2,3 D4,2,2 C4,4,1"]},
+{g:'Lidové',id:"muzikant",t:"Já jsem muzikant",s:"Delší, s nízkým G",bpm:132,p:["C4,2,2 D4,2,3 E4,1,4 E4,1,4 E4,1,4 F4,1,5 D4,1,4 D4,1,4 D4,1,4 E4,1,5 C4,1,4 B3,1,3 A3,1,2 G3,1,1","C4,2,2 D4,2,3 E4,1,4 E4,1,4 E4,1,4 F4,1,5 D4,1,3 D4,1,3 D4,1,3 E4,1,4 C4,4,2","G4,2,5 E4,1,4 C4,1,2 D4,2,3 G3,2,1 G4,1,5 G4,1,5 E4,1,3 C4,1,2 D4,2,3 G3,2,1","G4,2,5 E4,1,4 C4,1,2 D4,2,3 G3,2,1 G4,1,5 G4,1,5 E4,1,3 C4,1,2 D4,2,3 G3,2,1","C4,1,2 C4,1,2 C4,1,2 D4,1,3 E4,1,4 E4,1,4 E4,1,4 F4,1,5 D4,1,3 D4,1,3 D4,1,3 E4,1,4 C4,1,2 E4,1,3 G4,2,5","C4,1,1 C4,1,1 C4,1,1 D4,1,2 E4,1,3 E4,1,3 E4,1,3 F4,1,4 D4,1,2 D4,1,2 D4,1,2 E4,1,3 C4,1,1 E4,1,3 C4,2,1"]},
+{g:'Dětské',id:"babka",t:"Měla babka čtyři jabka",s:"Skáče nahoru a dolů, na tři doby",bpm:88,m:3,p:["E5,.5,3 G5,.5,5 C5,1,2 C5,1,2 B4,.5,1 D5,.5,3 G4,1,1 G4,1,1 G4,.5,1 B4,.5,3 D5,1,5 D5,1,2 C5,.5,1 E5,.5,3 G5,1,5 R,1","E5,.5,3 G5,.5,5 C5,1,2 C5,1,2 B4,.5,1 D5,.5,3 G4,1,1 G4,1,1 F5,.5,5 F5,.5,5 E5,1,4 D5,1,3 D5,1,3 C5,1,2 R,1"]},
+{g:'Dětské',id:"kolo",t:"Kolo, kolo mlýnský",s:"Pět prstů, ruka stojí na C",bpm:108,p:["G4,1,3 G4,1,3 F4,1,2 F4,1,2 E4,2,1 F4,2,2 G4,2,3 F4,1,2 F4,1,2 E4,2,1 F4,2,2","G4,1,3 G4,1,3 G4,1,3 E4,1,1 G4,1,3 G4,1,3 G4,1,3 G4,1,3 G4,1,3 G4,1,3 G4,1,3 E4,1,1 G4,1,3 G4,1,3 G4,1,3 G4,1,3","G4,1,3 E4,1,1 G4,1,3 G4,1,3 E4,4,1"]},
+{g:'Dětské',id:"jede",t:"Jede, jede poštovský panáček",s:"Na tři doby, s nízkým G",bpm:132,m:3,p:["E4,2,3 G4,1,5 C4,2,1 E4,1,3 G4,1,5 G3,1,1 G3,1,1 C4,1,2 E4,1,3 G4,1,5","E4,2,3 G4,1,5 C4,2,1 E4,1,3 G4,1,5 G3,1,1 G3,1,1 C4,3,3","G4,1,5 G3,1,1 G3,1,1 C4,1,2 E4,1,3 G4,1,5 G4,1,5 G3,1,1 G3,1,1 C4,1,2 E4,1,3 G4,1,5","E4,2,3 G4,1,5 C4,2,1 E4,1,3 G4,1,5 G3,1,1 G3,1,1 C4,3,4"]},
+{g:'Dětské',id:"pasla",t:"Pásla ovečky",s:"Valčík, prostřední část poskakuje",bpm:138,m:3,p:["G4,2,3 F4,1,2 E4,1,1 G4,1,2 C5,1,5 B4,1,4 A4,1,3 B4,1,4 C5,1,5 G4,1,3 G4,1,3","G4,2,3 F4,1,2 E4,1,1 G4,1,2 C5,1,4 B4,1,3 A4,1,2 B4,1,3 C5,2,4 R,1","D5,1,5 G4,1,1 G4,1,1 G4,.5,1 A4,.5,2 G4,.5,1 A4,.5,2 G4,1,1 D5,1,5 G4,1,1 G4,1,1 G4,.5,1 A4,.5,2 G4,.5,1 A4,.5,2 G4,1,1","G4,2,1 F4,1,2 E4,1,1 G4,1,2 C5,1,5 B4,1,4 A4,1,3 B4,1,4 C5,1,5 G4,1,3 G4,1,3","G4,2,3 F4,1,2 E4,1,1 G4,1,2 C5,1,5 B4,1,4 A4,1,3 B4,1,4 C5,2,5 R,1"]},
+{g:'Dětské',id:"twinkle",t:"Twinkle, Twinkle, Little Star",s:"Pomalá, šest tónů",bpm:100,p:["C4,1,1 C4,1,1 G4,1,4 G4,1,4 A4,1,5 A4,1,5 G4,2,4 F4,1,3 F4,1,3 E4,1,2 E4,1,2 D4,1,1 D4,1,2 C4,2,1","G4,1,5 G4,1,5 F4,1,4 F4,1,4 E4,1,3 E4,1,3 D4,2,2 G4,1,5 G4,1,5 F4,1,4 F4,1,4 E4,1,3 E4,1,3 D4,2,2","C4,1,1 C4,1,1 G4,1,4 G4,1,4 A4,1,5 A4,1,5 G4,2,4 F4,1,3 F4,1,3 E4,1,2 E4,1,2 D4,1,1 D4,1,2 C4,2,1"]},
+{g:'Dětské',id:"oldmac",t:"Old MacDonald Had a Farm",s:"Bílé klávesy, uprostřed rychlé opakování",bpm:116,p:["R,3 D4,1,1 G4,1,4 G4,1,4 G4,1,4 D4,1,1 E4,1,2 E4,1,2 D4,2,1 B4,1,5 B4,1,5 A4,1,4 A4,1,4 G4,3,3 D4,1,1","G4,1,4 G4,1,4 G4,1,4 D4,1,1 E4,1,2 E4,1,2 D4,2,1 B4,1,5 B4,1,5 A4,1,4 A4,1,4 G4,3,3 D4,.5,1 D4,.5,1","G4,1,4 G4,1,4 G4,1,4 D4,.5,1 D4,.5,1 G4,1,4 G4,1,4 G4,2,4 G4,.5,4 G4,.5,4 G4,1,4 G4,.5,4 G4,.5,4 G4,1,4 G4,.5,4 G4,.5,4 G4,.5,4 G4,.5,4 G4,1,4 G4,1,4 G4,1,4 G4,1,4 G4,1,4 D4,1,1","E4,1,2 E4,1,2 D4,2,1 B4,1,5 B4,1,5 A4,1,4 A4,1,4 G4,4,3"]},
+{g:'Dětské',id:"mary",t:"Mary Had a Little Lamb",s:"Jen čtyři tóny, dobrá na začátek",bpm:112,p:["E4,1,3 D4,1,2 C4,1,1 D4,1,2 E4,1,3 E4,1,3 E4,2,3 D4,1,2 D4,1,2 D4,2,2 E4,1,3 G4,1,5 G4,2,5","E4,1,3 D4,1,2 C4,1,1 D4,1,2 E4,1,3 E4,1,3 E4,1,3 E4,1,3 D4,1,2 D4,1,2 E4,1,3 D4,1,2 C4,4,1"]},
+{g:'Lidové',id:"beskyde",t:"Beskyde, Beskyde",s:"Houpavá, dlouhé a krátké tóny",bpm:126,p:["E4,1,2 E4,2,2 D4,1,1 E4,2,2 G4,2,4 F4,4,3 F4,1,3 F4,2,3 E4,1,2 F4,2,3 A4,2,5 G4,4,4","A4,1,1 A4,2,1 B4,1,2 C5,1,3 B4,1,2 A4,2,1 G4,1,4 G4,2,4 F4,1,3 E4,2,2 F4,2,3 G4,4,4","E4,1,2 E4,2,2 D4,1,1 E4,2,2 G4,2,3 F4,4,2 F4,1,2 F4,2,2 E4,1,1 F4,2,2 A4,2,3 G4,4,1","A4,1,2 A4,2,2 B4,1,3 C5,1,4 B4,1,3 A4,2,2 G4,1,1 G4,2,1 F4,1,4 E4,2,3 D4,2,2 C4,4,1"]},
+{g:'Lidové',id:"helpa",t:"To ta Heľpa",s:"Mollová, nízko položená",bpm:112,p:["A3,1,1 E4,1,3 E4,1,3 D4,1,2 G4,1,5 E4,1,4 E4,1,4 D4,1,3 C4,1.5,2 A3,.5,1 C4,.5,3 B3,1.5,2 A3,2,1 A3,2,1","A3,1,1 E4,1,3 E4,1,3 D4,1,2 G4,1,5 E4,1,4 E4,1,4 D4,1,3 C4,1.5,2 A3,.5,1 C4,.5,3 B3,1.5,2 A3,2,1 A3,2,1","A4,1,5 A4,1,5 A4,1,5 G4,1,4 E4,1,3 E4,1,3 D4,1,2 C4,1,1 D4,1.5,2 D4,.5,2 G4,.5,5 F4,1.5,4 E4,2,3 E4,2,3","A3,1,1 E4,1,3 E4,1,3 D4,1,2 G4,1,5 E4,1,4 E4,1,4 D4,1,3 C4,1.5,2 A3,.5,1 C4,.5,3 B3,1.5,2 A3,2,1 A3,2,1"]},
+{g:'Lidové',id:"panenky",t:"Šly panenky silnicí",s:"Pochodová, s vysokými tóny",bpm:126,p:["C5,1,4 C5,1,4 B4,1,3 A4,1,2 A4,1,2 G4,1,1 C5,2,3 C5,1,3 B4,1,2 D5,2,4 D5,1,4 C5,1,3 E5,2,5","C5,1,4 C5,1,4 B4,1,3 A4,1,2 A4,1,2 G4,1,1 C5,2,4 C5,1,4 B4,1,3 D5,2,5 C5,2,4 R,2","G4,1,1 B4,1,3 D5,1,1 F5,1,3 A5,1,5 G5,1,4 E5,2,2 G5,1,4 F5,1,3 D5,2,1 A5,1,5 G5,1,4 E5,2,3","G4,1,1 B4,1,3 D5,1,1 F5,1,3 A5,1,5 G5,1,4 E5,2,2 G5,1,5 F5,1,4 A4,1,1 B4,1,2 C5,2,3 R,2"]},
+{g:"Koledy",id:"stedrej",t:"Štědrej večer nastal",s:"Nejlehčí koleda na začátek",bpm:88,p:["C4,1,1 E4,1,3 F4,.5,4 E4,.5,3 D4,1,2 C4,2,1","E4,1,2 G4,1,4 G4,.5,4 F4,.5,3 F4,.5,3 A4,.5,5 D4,1,1 F4,1,3 F4,.5,3 E4,.5,2 E4,.5,2 G4,.5,4","C4,1,1 E4,1,3 F4,.5,4 E4,.5,3 D4,1,2 C4,2,1"]},
+{g:"Koledy",id:"stesti",t:"Štěstí, zdraví, pokoj svatý",s:"Hodně opakovaných tónů",bpm:126,p:["G4,1,4 G4,1,4 G4,1,4 A4,1,5 F4,1,3 F4,1,3 F4,1,3 G4,1,4 E4,1,2 E4,1,2 D4,1,1 D4,1,1 C4,4,1","G4,1,4 G4,1,4 G4,1,4 A4,1,5 F4,1,3 F4,1,3 F4,1,3 G4,1,4 E4,1,2 E4,1,2 D4,1,1 D4,1,1 C4,4,1","E4,1,3 E4,1,3 E4,1,3 D4,1,2 E4,1,3 G4,1,5 F4,2,4","E4,1,2 E4,1,2 E4,1,2 D4,1,1 E4,1,2 A4,1,5 G4,2,4","G4,1,4 G4,1,4 G4,1,4 A4,1,5 F4,1,3 F4,1,3 F4,1,3 G4,1,4 E4,1,2 E4,1,2 D4,1,1 D4,1,1 C4,4,1"]},
+{g:"Koledy",id:"valasi",t:"Pásli ovce Valaši",s:"Začíná na horním C",bpm:116,p:["C5,1,5 G4,1,3 G4,1,3 F4,1,2 E4,1,1 F4,1,2 G4,2,3","C5,1,5 G4,1,5 G4,1,5 F4,1,4 E4,1,3 D4,1,2 C4,2,1","C4,1,1 E4,1,3 E4,1,3 F4,1,4 E4,1,3 D4,1,2 E4,2,3","C4,1,1 E4,1,3 E4,1,3 F4,1,4 E4,1,3 D4,1,2 C4,2,1"]},
+{g:"Koledy",id:"hody",t:"Veselé vánoční hody",s:"Živá, s krokem na horní C",bpm:80,p:["C4,.5,1 E4,.5,2 G4,.5,3 G4,.5,3 G4,1,3 C5,.5,5 A4,.5,4 G4,1,3 F4,1,2 E4,2,1","C4,.5,1 E4,.5,2 G4,.5,3 G4,.5,3 G4,1,3 C5,.5,5 A4,.5,4 G4,1,3 F4,1,2 E4,2,1","G4,.5,5 G4,.5,5 F4,.5,4 E4,.5,3 D4,.5,2 E4,.5,3 F4,.5,4 D4,.5,2 G4,.5,5 G4,.5,5 F4,.5,4 E4,.5,3 D4,.5,2 E4,.5,3 F4,.5,4 D4,.5,2 E4,1,3 D4,1,2 C4,2,1"]},
+{g:"Koledy",id:"nevinatko",t:"Jak jsi krásné neviňátko",s:"Pomalá a zpěvná",bpm:92,p:["E4,1,2 E4,1,2 G4,1,4 G4,1,4 F4,1,3 F4,.5,3 A4,.5,5 G4,1,4 G4,1,4","E4,1,3 E4,1,3 G4,1,5 G4,1,5 D4,1,2 D4,.5,2 F4,.5,4 E4,1,3 E4,1,3","C5,2,5 G4,1,3 E4,1,1 F4,1,2 F4,.5,2 A4,.5,4 G4,2,3","C5,2,5 G4,1,3 E4,1,1 F4,1,4 D4,1,2 C4,2,1"]},
+{g:"Koledy",id:"noviny",t:"Nesem vám noviny",s:"Na tři doby",bpm:84,m:3,p:["G4,1,4 G4,.5,4 E4,.5,2 A4,.5,5 F4,.5,3 G4,1,4 G4,.5,4 E4,.5,2 A4,.5,5 F4,.5,3 G4,1,4 E4,.5,2 G4,.5,4 D4,.5,1 E4,.5,2 C4,3,1","G4,1,4 G4,.5,4 E4,.5,2 A4,.5,5 F4,.5,3 G4,1,4 G4,.5,4 E4,.5,2 A4,.5,5 F4,.5,3 G4,1,4 E4,.5,2 G4,.5,4 D4,.5,1 E4,.5,2 C4,3,1","C4,1,1 E4,.5,3 C4,.5,1 E4,.5,3 G4,.5,5 C4,1,3 E4,.5,5 C4,.5,3 D4,.5,4 G3,.5,1 C4,1,1 E4,.5,3 C4,.5,1 E4,.5,3 G4,.5,5 C4,1,3 E4,.5,5 C4,.5,3 D4,.5,4 G3,.5,1","G4,1,4 E4,.5,2 G4,.5,4 D4,.5,1 E4,.5,2 C4,3,1"]},
+{g:"Koledy",id:"narodil",t:"Narodil se Kristus Pán",s:"S jednou černou klávesou",bpm:100,p:["C4,1,1 C4,.5,1 D4,.5,2 E4,1,3 F#4,1,4 G4,1,5 G4,1,5 G4,2,5 F#4,1,3 G4,1,4 A4,2,5 G4,4,4","G4,1,5 G4,1,5 F4,1,4 F4,1,4 E4,1,3 E4,1,3 D4,2,2 E4,1,3 F4,1,4 E4,1,3 D4,1,2 C4,4,1","E4,1,3 D4,1,2 E4,1,3 F4,1,4 G4,2,5 C4,2,1 E4,1,3 D4,1,2 E4,1,3 F4,1,4 G4,2,5 C4,2,1","C4,2,1 A4,2,5 G4,1,4 F4,1,3 E4,1,2 D4,1,1 C4,4,1"]},
+{g:"Koledy",id:"betlem",t:"Půjdem spolu do Betléma",s:"Rychlejší střed s černou klávesou",bpm:96,p:["C4,1,4 C4,1,4 G3,1,1 G3,1,1 E4,1,5 E4,1,5 C4,1,3 C4,1,3","F#4,.5,2 G4,.5,3 A4,.5,4 G4,.5,3 F#4,.5,2 G4,.5,3 A4,.5,4 G4,.5,3 F#4,.5,2 G4,.5,3 A4,.5,4 F#4,.5,2 G4,2,3","F4,1,3 F4,.5,3 A4,.5,5 D4,2,1 E4,1,2 E4,.5,2 G4,.5,4 C4,2,1 D4,1,5 D4,1,5 B3,1,3 G3,1,1 C4,1,1 E4,1,3 C4,1,1 E4,1,3","F4,1,3 F4,.5,3 A4,.5,5 D4,2,1 E4,1,2 E4,.5,2 G4,.5,4 C4,2,1 D4,1,5 D4,1,5 B3,1,3 G3,1,1 C4,1,1 E4,1,3 C4,2,1"]},
+{g:"Koledy",id:"rolnicky",t:"Rolničky, refrén",s:"James Pierpont",bpm:120,p:["E4,1,3 E4,1,3 E4,2,3 E4,1,3 E4,1,3 E4,2,3 E4,1,3 G4,1,5 C4,1.5,1 D4,.5,2 E4,4,3","F4,1,4 F4,1,4 F4,1.5,4 F4,.5,4 F4,1,4 E4,1,3 E4,1,3 E4,.5,3 E4,.5,3 E4,1,3 D4,1,2 D4,1,2 E4,1,3 D4,2,2 G4,2,5","E4,1,3 E4,1,3 E4,2,3 E4,1,3 E4,1,3 E4,2,3 E4,1,3 G4,1,5 C4,1.5,1 D4,.5,2 E4,4,3","F4,1,4 F4,1,4 F4,1.5,4 F4,.5,4 F4,1,4 E4,1,3 E4,1,3 E4,.5,3 E4,.5,3 G4,1,5 G4,1,5 F4,1,4 D4,1,2 C4,4,1"]},
+{g:"Koledy",id:"ticha",t:"Tichá noc",s:"Franz Xaver Gruber, velký rozsah",bpm:84,m:3,p:["G4,1.5,3 A4,.5,4 G4,1,3 E4,3,1 G4,1.5,3 A4,.5,4 G4,1,3 E4,3,1","D5,2,5 D5,1,5 B4,3,3 C5,2,4 C5,1,4 G4,3,1","A4,2,2 A4,1,2 C5,1.5,4 B4,.5,3 A4,1,2 G4,1.5,3 A4,.5,4 G4,1,3 E4,3,1 A4,2,2 A4,1,2 C5,1.5,4 B4,.5,3 A4,1,2 G4,1.5,3 A4,.5,4 G4,1,3 E4,3,1","D5,2,4 D5,1,4 F5,1.5,5 D5,.5,3 B4,1,1 C5,3,2 E5,3,4","C5,1,5 G4,1,3 E4,1,1 G4,1,5 F4,1,4 D4,1,2 C4,3,1"]},
+{g:'Koledy',id:"stepan",t:"Koleda, koleda, Štěpáne",s:"Jen tři tóny, zato rychlá",bpm:72,p:["G4,.25,3 G4,.25,3 G4,.5,3 F4,.25,2 F4,.25,2 F4,.5,2 E4,.5,1 E4,.5,1 F4,1,2 G4,.5,3 G4,.5,3 F4,.5,2 F4,.5,2 E4,.5,1 E4,.5,1 F4,1,2","G4,.5,3 G4,.5,3 G4,.5,3 E4,.5,1 G4,.5,3 G4,.5,3 G4,1,3 G4,.5,3 E4,.5,1 G4,.5,3 G4,.5,3 E4,.5,1 E4,.5,1 E4,1,1","G4,.5,3 G4,.5,3 G4,.5,3 E4,.5,1 G4,1,3 G4,1,3 G4,.5,3 E4,.5,1 G4,.5,3 G4,.5,3 E4,1,1 E4,1,1"]},
+{g:'Koledy',id:"kralove",t:"My tři králové",s:"Krátká, dvě sloky",bpm:76,m:3,p:["R,2 R,.5 G3,.5,1 C4,1,3 C4,.5,3 C4,1,3 E4,.5,5 D4,1,4 D4,.5,4 E4,1.5,5 C4,.5,3 B3,.5,2 A3,.5,1 D4,1,4 D4,.5,4 G3,.5,1 A3,.5,2 B3,.5,3 C4,1,4 G3,.5,1","C4,1,3 C4,.5,3 C4,1,3 E4,.5,5 D4,1,4 D4,.5,4 E4,1.5,5 C4,.5,3 B3,.5,2 A3,.5,1 D4,1,4 D4,.5,4 G3,.5,1 A3,.5,2 B3,.5,3 C4,1.5,4"]},
+{g:'Koledy',id:"spal",t:"Chtíc, aby spal",s:"Adam Michna z Otradovic, 1647",bpm:66,m:3,p:["G3,.5,1 A3,.5,2 B3,.5,3 C4,1,4 C4,.5,2 D4,1,3 D4,.5,3 E4,1.5,4 F4,.5,5 E4,.5,4 D4,.5,3 C4,1.5,2","G3,.5,1 A3,.5,2 B3,.5,3 C4,1,4 C4,.5,2 D4,1,3 D4,.5,3 E4,1.5,4 F4,.5,5 E4,.5,4 D4,.5,3 C4,1.5,2","E4,.5,5 E4,.5,5 D4,.5,4 E4,1,5 D4,.5,4 E4,.5,5 C4,1,4 D4,1.5,5 C4,.5,4 B3,.5,3 A3,.5,2 G3,1.5,1","E4,.5,4 E4,.5,4 D4,.5,3 E4,1,4 D4,.5,3 E4,.5,4 C4,1,2 D4,1.5,3 F4,.5,5 E4,.5,4 D4,.5,3 C4,1.5,2"]},
+{g:'Známé',id:'oda',t:'Óda na radost',s:'Ludwig van Beethoven',bpm:100,p:['E4,1,3 E4,1,3 F4,1,4 G4,1,5 G4,1,5 F4,1,4 E4,1,3 D4,1,2 C4,1,1 C4,1,1 D4,1,2 E4,1,3 E4,1.5,3 D4,.5,2 D4,2,2','E4,1,3 E4,1,3 F4,1,4 G4,1,5 G4,1,5 F4,1,4 E4,1,3 D4,1,2 C4,1,1 C4,1,1 D4,1,2 E4,1,3 D4,1.5,2 C4,.5,1 C4,2,1','D4,1,2 D4,1,2 E4,1,3 C4,1,1 D4,1,2 E4,.5,3 F4,.5,4 E4,1,3 C4,1,1 D4,1,2 E4,.5,3 F4,.5,4 E4,1,3 D4,1,2 C4,1,1 D4,1,2 G3,2,1','E4,1,3 E4,1,3 F4,1,4 G4,1,5 G4,1,5 F4,1,4 E4,1,3 D4,1,2 C4,1,1 C4,1,1 D4,1,2 E4,1,3 D4,1.5,2 C4,.5,1 C4,2,1']},
+{g:'Známé',id:'kuba',t:'Bratře Kubo',s:'Francouzský kánon',bpm:100,p:['C4,1,1 D4,1,2 E4,1,3 C4,1,1 C4,1,1 D4,1,2 E4,1,3 C4,1,1','E4,1,3 F4,1,4 G4,2,5 E4,1,3 F4,1,4 G4,2,5','G4,.5,4 A4,.5,5 G4,.5,4 F4,.5,3 E4,1,2 C4,1,1 G4,.5,4 A4,.5,5 G4,.5,4 F4,.5,3 E4,1,2 C4,1,1','C4,1,4 G3,1,1 C4,2,4 C4,1,4 G3,1,1 C4,2,4']},
+{g:'Známé',id:'largo',t:'Largo z Novosvětské',s:'Antonín Dvořák, pomalé a zpěvné',bpm:66,p:['E4,1.5,3 G4,.5,5 G4,2,5 E4,1.5,3 D4,.5,2 C4,2,1','D4,1.5,2 E4,.5,3 G4,1.5,5 E4,.5,3 D4,4,2','E4,1.5,3 G4,.5,5 G4,2,5 E4,1.5,3 D4,.5,2 C4,2,1','D4,1.5,2 E4,.5,3 D4,1.5,2 C4,.5,1 C4,4,1']},
+{g:'Známé',id:'eliska',t:'Pro Elišku, začátek',s:'Beethoven, první černé klávesy',bpm:66,p:['E5,.5,5 D#5,.5,4 E5,.5,5 D#5,.5,4 E5,.5,5 B4,.5,2 D5,.5,4 C5,.5,3 A4,1,1','R,.5 C4,.5,1 E4,.5,2 A4,.5,4 B4,1,5 R,.5 E4,.5,1 G#4,.5,2 B4,.5,4 C5,1,5 R,.5 E4,.5,1','E5,.5,5 D#5,.5,4 E5,.5,5 D#5,.5,4 E5,.5,5 B4,.5,2 D5,.5,4 C5,.5,3 A4,1,1','R,.5 C4,.5,1 E4,.5,2 A4,.5,4 B4,1,5 R,.5 E4,.5,1 C5,.5,3 B4,.5,2 A4,2,1']},
+{g:'Známé',id:"hymna",t:"Kde domov můj",s:"Česká hymna, zjednodušeně v C dur",bpm:76,p:["R,1 G4,2,4 A4,.5,5 G4,.5,4 D4,1,2 F4,2,4 E4,.5,3 D4,.5,2 C4,2,1 R,1 C4,.5,1 C4,.5,1 C4,.75,1 F4,.25,3 F4,2,3 G4,.5,4 A4,.5,5 G4,.5,4 E4,.5,2 C4,1,1 R,1 C4,.5,1 C4,.5,1","C4,.5,1 F4,.5,4 F4,.5,1 A4,.5,3 C5,1,5 B4,.5,4 A4,.5,3 A4,1,3 G4,1,2 R,1 G4,.5,2 G4,.5,2 G4,2.5,2 A4,.5,4 G4,.5,3 F4,.5,2 E4,2,1 R,1 G4,.5,3 G4,.5,3","B4,2.5,5 A4,.5,4 G4,.5,3 F4,.5,2 E4,2,1 R,1 E4,.5,1 E4,.5,1 E4,1.5,1 E4,.5,1 E4,1,1 F#4,.5,2 G#4,.5,3 G#4,.5,3 A4,.5,4 A4,1,4 R,1 A4,.5,4 A4,.5,4","A4,.5,4 G4,.5,3 G4,2,3 F4,.5,2 G4,.5,3 E4,1,1 C5,2,5 B4,.5,4 A4,.5,3 A4,1,3 G4,2,2 D4,.5,1 E4,.5,2 C4,2,1 R,2"]},
+{g:'Známé',id:"vltava",t:"Vltava",s:"Bedřich Smetana, hlavní téma v a moll",bpm:100,m:3,p:["R,2 R,.5 E4,.5,1 A4,1,4 B4,.5,1 C5,1,2 D5,.5,3 E5,1,4 E5,.5,4 E5,1,4 E5,.5,4 F5,1.5,5 F5,1.5,5 E5,1.5,4 R,1 E5,.5,4 D5,1.5,3 D5,1,3 D5,.5,3 C5,1,2 D5,.5,3 C5,1,2 C5,.5,2 B4,1.5,1 B4,1,1 B4,.5,5 A4,1.5,4 R,1 E4,.5,1","A4,1,4 B4,.5,1 C5,1,2 D5,.5,3 E5,1,4 E5,.5,4 E5,1,4 E5,.5,4 F5,1.5,5 F5,1.5,5 E5,1.5,4 R,1 E5,.5,4 D5,1.5,3 D5,1,3 D5,.5,3 C5,1,2 D5,.5,3 C5,1,2 C5,.5,2 B4,1.5,1 B4,1,1 B4,.5,4 A4,3,3","F4,1,1 G4,.5,2 A4,1,3 B4,.5,4 C5,1,1 D5,.5,2 E5,1,3 F5,.5,4 G5,1.5,5 D5,1,3 F5,.5,5 E5,1.5,4 R,1.5 D4,1,1 E4,.5,2 F4,1,3 G4,.5,4 A4,1,1 B4,.5,2 C5,1,3 D5,.5,4 E5,1.5,5 B4,1,2 D5,.5,4 C5,1.5,3 R,1 C5,.5,3","C5,1,3 R,.5 A4,1,1 C5,.5,3 E5,1.5,5 B4,1,2 B4,.5,2 C5,1.5,3 A4,1,1 C5,.5,3 E5,1.5,5 B4,1,2 B4,.5,2 E5,1.5,5 B4,1,2 B4,.5,2 E5,1.5,5 R,1 E4,.5,1","A4,1,4 B4,.5,1 C#5,1,2 D5,.5,3 E5,1,4 E5,.5,4 E5,1,4 E5,.5,4 F5,1.5,5 F5,1.5,5 E5,1.5,4 R,1 E5,.5,4 D5,1.5,3 D5,1,3 D5,.5,3 C5,1,2 D5,.5,4 C5,1,3 C5,.5,3 B4,1.5,2 B4,1,2 B4,.5,2 A4,3,1"]},
+{g:'Známé',id:"eliskacela",t:"Pro Elišku, celá hlavní část",s:"Beethoven, i s prostřední částí",bpm:66,m:3,p:["E5,.5,5 D#5,.5,4 E5,.5,5 D#5,.5,4 E5,.5,5 B4,.5,2 D5,.5,4 C5,.5,3 A4,1,1","R,.5 C4,.5,1 E4,.5,2 A4,.5,4 B4,1,5 R,.5 E4,.5,1 G#4,.5,2 B4,.5,4 C5,1,5 R,.5 E4,.5,1","E5,.5,5 D#5,.5,4 E5,.5,5 D#5,.5,4 E5,.5,5 B4,.5,2 D5,.5,4 C5,.5,3 A4,1,1","R,.5 C4,.5,1 E4,.5,2 A4,.5,4 B4,1,5 R,.5 E4,.5,1 C5,.5,4 B4,.5,2 A4,1,1","R,.5 B4,.5,2 C5,.5,3 D5,.5,4 E5,1.5,5 G4,.5,1 F5,.5,5 E5,.5,4 D5,1.5,3 F4,.5,1 E5,.5,5 D5,.5,4 C5,1.5,3 E4,.5,1 D5,.5,5 C5,.5,4 B4,1,3","R,.5 E4,.5,1 E5,.5,5 R,.5 R,.5 E5,.5,5 E5,.5,5 R,.5 R,.5 D#5,.5,4 E5,.5,5 R,.5 R,.5 D#5,.5,4","E5,.5,5 D#5,.5,4 E5,.5,5 D#5,.5,4 E5,.5,5 B4,.5,2 D5,.5,4 C5,.5,3 A4,1,1","R,.5 C4,.5,1 E4,.5,2 A4,.5,4 B4,1,5 R,.5 E4,.5,1 G#4,.5,2 B4,.5,4 C5,1,5 R,.5 E4,.5,1","E5,.5,5 D#5,.5,4 E5,.5,5 D#5,.5,4 E5,.5,5 B4,.5,2 D5,.5,4 C5,.5,3 A4,1,1","R,.5 C4,.5,1 E4,.5,2 A4,.5,4 B4,1,5 R,.5 E4,.5,1 C5,.5,5 B4,.5,4 A4,2,3"]},
+{g:'Známé',id:"nocni",t:"Malá noční hudba",s:"Mozart, slavný začátek",bpm:116,p:["G4,1,4 R,.5 D4,.5,1 G4,1,4 R,.5 D4,.5,1 G4,.5,4 D4,.5,1 G4,.5,2 B4,.5,3 D5,1,5 R,1 C5,1,4 R,.5 A4,.5,2 C5,1,4 R,.5 A4,.5,3 C5,.5,5 A4,.5,3 F#4,.5,2 A4,.5,4 D4,1,1 R,1","G4,1,3 G4,1.5,3 B4,.5,5 A4,.5,4 G4,.5,3 G4,.5,3 F#4,.5,2 F#4,1.5,2 A4,.5,3 C5,.5,5 F#4,.5,2 A4,.5,4 G4,.5,3 G4,1.5,3 B4,.5,5 A4,.5,4 G4,.5,3 G4,.5,3 F#4,.5,2 F#4,1.5,2 A4,.5,3 C5,.5,5 F#4,.5,2 G4,2,3 R,2"]},
+{g:'Známé',id:"ave",t:"Ave Maria",s:"Franz Schubert, zjednodušená melodie",bpm:60,p:["C4,3,3 B3,.5,2 C4,.5,3 E4,3,5 D4,1,4 C4,2,3 D4,2,4 C4,.5,3 B3,.5,2 A3,.5,1 B3,.5,2 C4,2,3","R,1 E4,1,5 E4,1.5,5 D4,.5,4 B3,.5,2 A3,.5,1 E4,.5,4 F#4,.5,5 E4,2,4 D#4,1.5,3 B3,.5,1 D4,1.5,3 C4,.5,2 B3,1,1 E4,1,4 C4,2,2","C4,2,2 D4,2,4 C4,.5,3 B3,.5,2 A3,.5,1 B3,.5,2 C4,2,3"]},
+{g:'Známé',id:"happy",t:"Happy Birthday",s:"Narozeninová, jen bílé klávesy",bpm:96,m:3,p:["R,2 G3,.75,1 G3,.25,1 A3,1,2 G3,1,1 C4,1,4 B3,2,3 G3,.75,1 G3,.25,1 A3,1,2 G3,1,1 D4,1,5 C4,2,4","G3,.75,1 G3,.25,1 G4,1,5 E4,1,4 C4,1,3 B3,1,2 A3,1,1 F4,.75,5 F4,.25,5 E4,1,4 C4,1,2 D4,1,3 C4,3,2"]},
+{g:'Známé',id:"grace",t:"Amazing Grace",s:"Klidná, na tři doby",bpm:84,m:3,p:["R,2 C4,1,1 F4,2,4 A4,.5,5 F4,.5,3 A4,2,5 G4,1,4 F4,2,3 D4,1,2 C4,2,1 C4,1,1 F4,2,4 A4,.5,5 F4,.5,3 A4,2,5 G4,1,2 C5,3,5 C5,2,5","A4,1,3 C5,2,5 A4,.5,3 F4,.5,1 A4,2,3 G4,1,2 F4,2,1 D4,1,2 C4,2,1 C4,1,1 F4,2,4 A4,.5,5 F4,.5,3 A4,2,5 G4,1,4 F4,3,3"]},
+{g:'Známé',id:"susanna",t:"Oh! Susanna",s:"Veselá americká, refrén s dlouhými tóny",bpm:126,p:["R,3 C4,.5,1 D4,.5,2 E4,1,3 G4,1,4 G4,1.5,4 A4,.5,5 G4,1,4 E4,1,2 C4,1.5,1 D4,.5,2 E4,1,3 E4,1,3 D4,1,2 C4,1,1 D4,3,2","C4,.5,1 D4,.5,2 E4,1,3 G4,1,4 G4,1.5,4 A4,.5,5 G4,1,4 E4,1,2 C4,1.5,1 D4,.5,2 E4,1,3 E4,1,3 D4,1,2 D4,1,2 C4,4,1","F4,2,3 F4,2,3 A4,1,5 A4,2,5 A4,1,5 G4,1,4 G4,1,4 E4,1,2 C4,1,1 D4,3,2","C4,.5,1 D4,.5,2 E4,1,3 G4,1,4 G4,1.5,4 A4,.5,5 G4,1,4 E4,1,2 C4,1.5,1 D4,.5,2 E4,1,3 E4,1,3 D4,1,2 D4,1,2 C4,4,1"]}
+];
+/* Levá ruka: [délka taktu, basové tóny pro každou část] · + půlí takt · @začátek:délka */
+const LH={"babka":[3,["C G G C","C G G C"]],
+"kolo":[4,["C+G C+G C+G C+G","C C C C","G C"]],
+"jede":[3,["C C G C","C C G C","G C G C","C C G C"]],
+"pasla":[3,["C C G C","C C G C","G G G G","C C G C","C C G C"]],
+"twinkle":[4,["C F+C F+C G+C","C+F C+G C+F C+G","C F+C F+C G+C"]],
+"oldmac":[4,["G@4:4 C@8:2 G@10:2 G@12:2 D@14:2 G@16:4","G@0:4 C@4:2 G@6:2 G@8:2 D@10:2 G@12:4","G@0:4 G@4:4 G@8:4 G@12:4 G@16:4","C@0:2 G@2:2 G@4:2 D@6:2 G@8:4"]],
+"mary":[4,["C C G C","C C G C"]],
+"beskyde":[4,["C C G G G C","F F C C+G C","C C G G G C","F F C C+G C"]],
+"helpa":[4,["A+D A+D A+E A","A+D A+D A+E A","F C G E","A+D A+D A+E A"]],
+"panenky":[4,["C C G G+C","C C G C","G C G C","G C G C"]],
+"hymna":[4,["C G C F C","F C G C","G C E A","C+G C G C"]],
+"vltava":[3,["A@3:3 A@6:3 F@9:3 C@12:3 D@15:3 A@18:3 E@21:3 A@24:3","A@0:3 A@3:3 F@6:3 C@9:3 D@12:3 A@15:3 E@18:3 A@21:3","F@0:3 C@3:3 G@6:3 C@9:3 D@12:3 A@15:3 E@18:3 A@21:3","A@0:3 E@3:3 A@6:3 E@9:3 E@12:3 E@15:3","A@0:3 A@3:3 D@6:3 C@9:3 D@12:3 F@15:3 E@18:3 A@21:3"]],
+"eliskacela":[3,["A@4:1","E@2:3 A@5:1","A@4:1","E@2:3 A@5:1","C@2:3 G@5:3 A@8:3 E@11:1","E@0:2","A@4:1","E@2:3 A@5:1","A@4:1","E@2:3 A@5:2"]],
+"nocni":[4,["G G D D","G D G D G"]],
+"ave":[4,["C+A G A+F G+C","C@0:4 E@4:4 G@10:2 E@12:2 A@14:2","A+F G+C"]],
+"happy":[3,["C@3:3 G@6:3 G@9:3 C@12:2","C@1:3 F@4:3 C@7:1 C@8:1 G@9:1 C@10:3"]],
+"grace":[3,["F@3:3 F@6:3 D@9:3 C@12:3 F@15:3 F@18:3 C@21:3 C@24:2","F@1:3 F@4:3 D@7:3 C@10:3 F@13:3 C@16:3 F@19:3"]],
+"susanna":[4,["C@4:4 C@8:4 C@12:4 G@16:3","C@1:4 C@5:4 C@9:2 G@11:2 C@13:4","F@0:4 F@4:4 C@8:4 G@12:3","C@1:4 C@5:4 C@9:2 G@11:2 C@13:4"]],
+"kone":[4,["C+G C+G F+G C","C G C G","C+G C+G F+G C"]],
+"nanynka":[4,["C C G C","C C G C","C G G C","C F G C"]],
+"dudy":[4,["C C C+G C","G G C+G C"]],
+"udelano":[4,["C G+C C G+C","G+C G+C C G+C"]],
+"cibulenka":[4,["C C C C","G C G C","G C G C"]],
+"okynko":[4,["C C G C","C C G C","F C G C","C C G C"]],
+"kutna":[4,["C+G C C C+G C","C F G C","C+G C C C+G C"]],
+"frydek":[4,["C C C G","G G G C","C C G C G C"]],
+"bavorov":[4,["C C G C","C C G C","F C G C","C C G C"]],
+"slouzil":[4,["C C G G","G G C+G C","C C G G","G G C+G C"]],
+"holubicka":[4,["C C C G F C","D C G C","D C G C"]],
+"voda":[3,["C@3:3 G@6:3 C@9:2","G@1:3 C@4:3 G@7:3","C C C G","C G C"]],
+"louka":[3,["C C G G G G C C","F F C C G G C C","F F C C G G C C"]],
+"mesicek":[3,["C C C C C G C C","C G G C","C C C C C G C C"]],
+"dolesa":[3,["C C G C","C C G C","G C G C","C C G C"]],
+"komari":[4,["C+G C G C","C+G C G C","C F F F C+G C+G C","C F F F C+G C+G C"]],
+"muzikant":[4,["C+G C G C","C+G C G C","C G C G","C G C G","C C G C","C C G C"]],
+"stepan":[2,["C+G C+G C+G C+G","C C C C","C C C C"]],
+"kralove":[3,["C@3:3 G@6:1.5 C@7.5:1.5 C@9:1.5 F@10.5:1.5 G@12:1.5 C@13.5:1.5","C@0:3 G@3:1.5 C@4.5:1.5 C@6:1.5 F@7.5:1.5 G@9:1.5 C@10.5:1.5"]],
+"spal":[3,["G+C G+C G+C","G+C G+C G+C","C C+G C+G","C C+G G+C"]],
+"ovcaci":[2,["C C C C","C G C G","G C"]],
+"oda":[2,["C C C G C C C G","C C C G C C G C","G C G C G C C G","C C C G C C G C"]],
+"pes":[2,["C C C G","G G G G+C"]],
+"kocka":[2,["C C","F C F C","F C G G","F C G C"]],
+"liska":[2,["C C","C G","C G+C","C G+C"]],
+"travicka":[2,["C C G C","C C G C","G C G C","C C G C"]],
+"malicka":[4,["C+G C C+G C","C C F+G G","C C F+G C"]],
+"prsi":[2,["C C C C","F C G C","F C G C"]],
+"pec":[4,["C C","C G","G G","G C"]],
+"holka":[4,["C+F C G C","C+F C G C","G C G C","C+F C G C"]],
+"adamku":[3,["C C C C","F C G C","G G G C"]],
+"zahradnik":[2,["C C","C G","G G","G+C G+C"]],
+"kalamajka":[2,["C F","G C","C G","G C"]],
+"kuba":[4,["C C","C C","C C","C C"]],
+"largo":[4,["C C","G G","C C","G C"]],
+"eliska":[3,["A@4:1","E@2:3 A@5:1","A@4:1","E@2:3 A@5:2"]],
+"stedrej":[2,["C G C","C F G C","C G C"]],
+"stesti":[4,["C G C+G C","C G C+G C","C C+G","C C","C G C+G C"]],
+"valasi":[4,["C C","C G+C","C C","C G+C"]],
+"hody":[2,["C C+F C+G C","C C+F C+G C","C G C G C+G C"]],
+"nevinatko":[4,["C F+C","C G+C","C F+C","C G+C"]],
+"noviny":[3,["C@0:2 F@2:1 C@3:2 F@5:1 C@6:2 G@8:1 C@9:3","C@0:2 F@2:1 C@3:2 F@5:1 C@6:2 G@8:1 C@9:3","C@0:3 C@3:2 G@5:1 C@6:3 C@9:2 G@11:1","C@0:2 G@2:1 C@3:3"]],
+"narodil":[4,["C G D G","C+F C+G G C","C G+C C G+C","C+F G C"]],
+"betlem":[4,["C C","C C","F+G C G C","F+G C G C"]],
+"rolnicky":[4,["C C C C","F C G G","C C C C","F C G C"]],
+"ticha":[3,["C C C C","G G C C","F F C C F F C C","G G C C","C G C"]]};
+const PC={C:0,'C#':1,D:2,'D#':3,E:4,F:5,'F#':6,G:7,'G#':8,A:9,'A#':10,B:11};
+const CZ=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+/* Popisek na úzké klávese: C# se vejde vedle sebe, nebo pod sebe */
+function keyTxt(g,m,x,y,w,max){const t=CZ[m%12];if(t.length>1&&w<15){const f=Math.min(11,w+1);g.font='700 '+f+'px Outfit,sans-serif';g.fillText(t[0],x,y-f+1);g.fillText(t[1],x,y)}else{g.font=`${t=='C'?700:600} ${Math.min(max,t.length>1?w*.62:w*.9)}px Outfit,sans-serif`;g.fillText(t,x,y)}}
+const nm=m=>CZ[m%12],black=m=>[1,3,6,8,10].includes(m%12);
+for(const s of S){let t=0;s.n=[];s.len=s.p.map((q,part)=>{const a=t;for(const x of q.split(' ')){const[k,d,f]=x.split(',');if(k!='R')s.n.push({m:PC[k.slice(0,-1)]+12*(+k.slice(-1)+1),t,d:+d,f:+f,part});t+=+d}return[a,t]})}
+
+/* ---------- Vlastní písničky z MIDI ---------- */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/*MIDI*/
+const GM=['Klavír','Zvonkohra','Varhany','Kytara','Basa','Smyčce','Sbor a smyčce','Žestě','Saxofon a klarinet','Flétna','Syntezátor','Syntezátor','Efekty','Lidový nástroj','Bicí','Efekty'];
+function midi(buf){const u=new Uint8Array(buf),v=new DataView(buf);let p=0;const id=()=>{const x=String.fromCharCode(...u.slice(p,p+4));p+=4;return x};
+ if(id()!='MThd')throw 0;const hl=v.getUint32(p);p+=4;const div=v.getUint16(p+4);p+=hl;if(div&0x8000||!div)throw 0;
+ let bpm=0,bar=0;const out=[];
+ while(p+8<=u.length){const k=id(),L=v.getUint32(p);p+=4;const e=Math.min(u.length,p+L);if(k!='MTrk'){p=e;continue}
+  let t=0,run=0,name='';const ch={},on={},pg={};const vl=()=>{let x=0,b;do{b=u[p++];x=x*128+(b&127)}while(b&128&&p<e);return x};
+  while(p<e){t+=vl();let s=u[p];if(s&128)p++;else s=run;
+   if(s==255){const y=u[p++],l=vl();if(y==3)name=new TextDecoder().decode(u.slice(p,p+l)).trim();if(y==88&&!bar)bar=u[p]*4/2**u[p+1];if(y==81&&!bpm)bpm=6e7/(u[p]*65536+u[p+1]*256+u[p+2]);p+=l}
+   else if(s==240||s==247){const l=vl();p+=l}
+   else{run=s;const h=s>>4,c=s&15,a=u[p++],b=h==12||h==13?0:u[p++];
+    if(h==12)pg[c]??=a;if(h==8||h==9){const q=c*128+a;if(on[q]){on[q].d=Math.max(.1,t/div-on[q].t);on[q]=null}
+     if(h==9&&b&&c!=9){const n={m:a,t:t/div,d:.5};on[q]=n;(ch[c]??=[]).push(n)}}}}
+  p=e;for(const c in ch)out.push({name,pg:pg[c]??0,n:ch[c]})}
+ const cnt={};out.forEach(x=>cnt[x.name]=(cnt[x.name]||0)+1);
+ out.forEach(x=>{x.lab=x.name&&cnt[x.name]<2?x.name:GM[x.pg>>3]});
+ return{bpm:Math.min(220,Math.max(40,bpm||120)),bar:[2,3,4,6].includes(bar)?bar:4,tr:out.filter(x=>x.n.length>7)}}
+/* Jak moc stopa vypadá jako zpívaná melodie: jeden tón naráz, střední poloha, hraje většinu písničky, není moc hustá */
+const med=n=>n.map(x=>x.m).sort((a,b)=>a-b)[n.length>>1],chords=t=>1-melody(t.n).n.length/t.n.length;
+const cover=(t,B,Z)=>new Set(t.n.map(x=>Math.floor(x.t/B))).size/Math.max(1,Z/B);
+function rank(im){const Z=Math.max(...im.tr.flatMap(t=>t.n.map(x=>x.t+x.d))),B=im.bar;
+ im.tr.forEach(t=>{const c=cover(t,B,Z),m=med(t.n),den=t.n.length/Math.max(1,c*Z/B);t.c=c;t.ch=chords(t);
+  t.s=(/melod|vocal|vox|voice|lead|zp[eě]v|sing/i.test(t.name)&&t.lab==t.name?80:0)+Math.min(c,.7)*90-Math.min(...t.n.map(x=>x.t))/Z*60-t.ch*60-Math.max(0,Math.abs(m-68)-8)*3-Math.max(0,den-6*B/4)*6-(t.pg>>3==4?60:0)});
+ return im.tr.indexOf([...im.tr].sort((a,b)=>b.s-a.s)[0])}
+/* Doprovod: basa a stopa s akordy, podle nich i základní tóny pro levou ruku */
+function backing(im,mel,q){const o=im.tr.filter(t=>t!=mel&&t.c>.3),bs=o.filter(t=>med(t.n)<53&&t.ch<.3).sort((a,b)=>b.c-a.c)[0],hs=o.filter(t=>t!=bs&&t.ch>.3).sort((a,b)=>b.c*b.ch-a.c*a.ch)[0],B=im.bar,bk=[],lh=[];
+ const z=x=>Math.round(x*100)/100;
+ for(const[t,v]of[[bs,1],[hs,0]])if(t)for(const x of t.n){const k=q.map(x.t+.05);if(k==null)continue;bk.push([Math.max(0,z(k-.05)),x.m+q.sh,z(Math.min(4,x.d)),v])}
+ bk.sort((a,b)=>a[0]-b[0]);
+ const all=[...im.tr].flatMap(t=>t.n);
+ for(let b=0;b<q.end;b+=B){const o=q.back(b);let pc=null;
+  if(bs){const x=bs.n.filter(x=>Math.abs(x.t-o)<.3).sort((x,y)=>x.m-y.m)[0];if(x)pc=x.m%12}
+  if(pc==null){const w=Array(12).fill(0);let any=0;for(const n of all){const x=Math.min(n.t+n.d,o+B)-Math.max(n.t,o);if(x>0){w[n.m%12]+=x;any=1}}if(!any)continue;
+   let g=-1;for(let c=0;c<12;c++)for(const k of[4,3]){const v=w[c]*1.2+w[(c+k)%12]+w[(c+7)%12];if(v>g){g=v;pc=c}}}
+  lh.push([b,(pc+q.sh+120)%12])}
+ return{bk,lh,m:B==3?3:undefined}}
+function melody(src,easy,B=4){let a=[...src].sort((x,y)=>x.t-y.t||y.m-x.m),n=[];
+ for(const x of a){const l=n.at(-1);if(l&&x.t-l.t<.1){if(x.m>l.m){l.m=x.m;l.d=x.d}}else n.push({...x})}
+ let cut=0,prev=null;const seg=[];n.forEach((x,i)=>{const o=x.t,b=Math.floor(o/B+.02)*B;if(!i){cut=b;seg.push([b,cut])}else{const g=o-(prev.o+prev.d);if(g>2*B){const c=Math.floor((g-B)/B)*B;cut+=c;seg.push([b,cut])}}prev={o,d:x.d};x.t=Math.max(0,o-cut)});
+ n.forEach((x,i)=>{if(n[i+1])x.d=Math.min(x.d,n[i+1].t-x.t)});
+ let sh=0;if(easy){let best=1e9;for(const k of[0,-1,1,-2,2,-3,3,-4,4,-5,5,6]){const c=n.filter(x=>[1,3,6,8,10].includes((x.m+k+120)%12)).length;if(c<best){best=c;sh=k}}}
+ n.forEach(x=>x.m+=sh);const w=[...n].map(x=>x.m).sort((x,y)=>x-y),mid=w[w.length>>1],oct=Math.round((69-mid)/12)*12;
+ n.forEach(x=>{x.m+=oct;while(x.m<57)x.m+=12;while(x.m>81)x.m-=12});
+ const len=[],by=new Map();for(const x of n){const P=B*4,k=Math.floor(x.t/P+.005);if(!by.has(k)){by.set(k,len.length);len.push([k*P,k*P+P])}x.part=by.get(k);x.f=0;x.t=Math.round(x.t*1000)/1000;x.d=Math.round(x.d*1000)/1000}
+ const end=len.at(-1)?.[1]||0;
+ const map=t=>{let r=null;for(let i=0;i<seg.length;i++)if(t>=seg[i][0])r=t-seg[i][1]>=(seg[i+1]?seg[i+1][0]-seg[i+1][1]:end)?null:t-seg[i][1];return r},back=t=>{let c=seg[0][1];for(const[b,k]of seg)if(t>=b-k)c=k;return t+c};
+ return{n,len,q:{sh,end,map,back}}}
+/*END2*/
+/*CH*/
+/* Akordy ze zpěvníku. Názvy se sjednotí na B = klávesa pod C a Bb = černá pod ní.
+   Samotné B je v českém zápisu Bb, v anglickém B; pozná se podle okolních akordů */
+const jm=x=>x.replace(/^([A-G])is/,'$1#').replace(/^Hes/,'Bb').replace(/^([DGEA])e?s(?!us)/,'$1b').replace(/^H/,'B');
+const QL=[[/^(maj7|maj|M7|7maj|7\+)$/,[0,4,7,11],'maj7'],[/^(mi7|m7|min7|-7|moll7)$/,[0,3,7,10],'mi7'],[/^(mi|m|min|moll|-)$/,[0,3,7],'mi'],[/^(dur|)$/,[0,4,7],''],[/^(7|9|11|13)$/,[0,4,7,10],'7'],[/^(dim|dim7|°|o)$/,[0,3,6],'dim'],[/^(\+|aug|5\+|\+5)$/,[0,4,8],'+'],[/^(sus4|sus|4sus|4)$/,[0,5,7],'sus4'],[/^7sus4?$/,[0,5,7,10],'7sus4'],[/^(sus2|2)$/,[0,2,7],'sus2'],[/^(6|6add9|69)$/,[0,4,7,9],'6'],[/^(mi6|m6)$/,[0,3,7,9],'mi6'],[/^(add9|add2|9add)$/,[0,2,4,7],'add9'],[/^(5)$/,[0,7],'5'],[/^(mi9|m9|mi11|m11)$/,[0,3,7,10],'mi7'],[/^(m7b5|mi7b5|mi7\/5-|m7\/5-)$/,[0,3,6,10],'mi7b5'],[/^(mmaj7|mimaj7|mi\+7)$/,[0,3,7,11],'mimaj7']];
+function zaklad(x,en){const m=/^(Cis|Dis|Fis|Gis|Ais|Des|Ges|Hes|[EA]s(?!us)|[A-H])([#♯b♭]?)/.exec(x);if(!m)return null;
+ const T={Cis:1,Dis:3,Fis:6,Gis:8,Ais:10,Des:1,Ges:6,Hes:10,Es:3,As:8,C:0,D:2,E:4,F:5,G:7,A:9,H:11};
+ let q=m[1]=='B'?(m[2]&&'b♭'.includes(m[2])||en?11:10):T[m[1]];if(m[2])q+='#♯'.includes(m[2])?1:-1;q=(q+12)%12;return{q,l:m[0].length,n:m[0]=='B'&&q==10?'Bb':jm(m[0])}}
+function akord(x,en){let d=0;const t=/^(.+):(\d{1,2})$/.exec(x);if(t){x=t[1];d=+t[2]}const x0=x;if(/^[a-h](mi|m|moll)?\d?$/.test(x)&&/mi|m/.test(x))x=x[0].toUpperCase()+x.slice(1);
+ let b=null;const sl=/^(.+)\/([A-H].*)$/.exec(x);if(sl){const r=zaklad(sl[2],en);if(!r||r.l!=sl[2].length)return null;b=r.q;sl[2]=r.n;x=sl[1]}
+ const r=zaklad(x,en);if(!r)return null;const suf=x.slice(r.l).replace(/[()]/g,''),k=QL.find(k=>k[0].test(suf));if(!k)return null;
+ if(sl&&sl[2]=='Bb'&&/\/B$/.test(x0)&&k[1].some(i=>(r.q+i)%12==11)){b=11;sl[2]='B'}
+ return{q:r.q,i:k[1],b:b??r.q,d,nm:r.n+k[2]+(b!=null&&b!=r.q?'/'+sl[2]:'')}}
+function akordy(txt){const en=/\bB[b♭]/.test(txt)||!/(^|[\s\[/|])(H|F(?![#♯i])|[A-G][#b]?mi)/m.test(txt),out=[],bad=[];
+ for(let line of txt.split(/\n/)){const br=line.match(/\[[^\]]+\]/g);if(br&&br.some(x=>akord(x.slice(1,-1).trim(),en)))line=br.map(x=>x.slice(1,-1)).join(' ');
+  let rep=1;line=line.replace(/(^|\s)(?:(\d{1,2})\s?[x×]|[x×]\s?(\d{1,2}))(?=\s|$)/gi,(m,p,a,b)=>{rep=Math.min(16,+(a||b)||1);return' '});
+  const w=line.replace(/[|,;]/g,' ').replace(/\s:|:\s|^:|:$/g,' ').split(/\s+/).filter(x=>x&&!/^(\d+\.?|R\.?|Ref\.?|-+|–)$/i.test(x));if(!w.length)continue;
+  const c=w.map(x=>akord(x,en)),ok=c.filter(Boolean);if(ok.length*2<w.length){if(w.length==1&&!/:\s*$/.test(line))bad.push(w[0]);continue}
+  bad.push(...w.filter((x,i)=>!c[i]));const L=[];for(let i=0;i<rep;i++)L.push(...ok);out.push(L)}
+ return{out,bad}}
+function build(L,len,how,inv){const n=[],ln=[],ch=[];let t=0,last=null;
+ L.forEach((l,part)=>{const a=t;for(const c of l){const d=c.d||len,b=c.q>=7?48+c.q:60+c.q;let v=c.i.map(x=>b+x),k=0;
+   if(inv&&last){let best=1e9,bv=v;for(let i=0;i<v.length;i++)for(const o of[-12,0]){const w=c.i.map((x,j)=>b+x+(j<i?12:0)+o).sort((x,y)=>x-y);if(w[0]<55||w.at(-1)>79)continue;const e=Math.abs(w[0]-last[0])+Math.abs(w.at(-1)-last.at(-1));if(e<best){best=e;bv=w;k=i}}v=bv}
+   last=v;const f=v.length==4?[1,2,3,5]:v.length==2?[1,5]:k==1?[1,2,5]:[1,3,5];
+   for(let q=0;q<(how=='b'?d:1);q++)v.forEach((m,i)=>n.push({m,t:t+q,d:how=='b'?.9:d-.1,f:f[i],part}));
+   ch.push([t,c.nm,c.b,d]);t+=d}ln.push([a,t])});
+ return{n,len:ln,ch,m:len%3==0?3:undefined}}
+/*ENDCH*/
+let own=[];try{own=JSON.parse(localStorage.getItem('klavesy-moje')||'[]')}catch(e){}
+/* Starší uložené akordy měly české názvy */
+const novy=o=>{if(o.ch)o={...o,ch:o.ch.map(([t,n,b,d])=>{let[a,c]=n.split('/');a=/^B(?![b♭])/.test(a)&&!c&&b==10?'Bb'+a.slice(1):jm(a);if(c)c=c=='B'&&b==10?'Bb':jm(c);return[t,c?a+'/'+c:a,b,d]})};return o};
+const mine=o=>({...(o=novy(o)),own:1,g:'Moje',p:o.len,s:o.ch?'Akordy '+[...new Set(o.ch.map(c=>c[1]))].slice(0,6).join(', '):'Vlastní, '+o.n.length+' tónů'});S.push(...own.map(mine));
+/* Soukromé písničky: na webu leží jen zašifrovaně (AES-GCM), bez kódu nejdou přečíst */
+const famS=o=>({...(o=novy(o)),own:1,fam:1,g:'Moje',p:o.len,s:o.ch?'Akordy '+[...new Set(o.ch.map(c=>c[1]))].slice(0,6).join(', '):'Soukromá, '+o.n.length+' tónů'});let famC=null;
+const famSet=L=>{for(let i=S.length;i--;)if(S[i].fam)S.splice(i,1);S.push(...L.map(famS))};
+try{famC=JSON.parse(localStorage.getItem('klavesy-rod')||'null');if(famC)famSet(famC.L)}catch(e){famC=null}
+const code=x=>flat(x).replace(/[^a-z0-9]/g,'');
+async function famLoad(c){const b=x=>Uint8Array.from(atob(x),q=>q.charCodeAt(0)),q=await(await fetch('rodina.json',{cache:'no-cache'})).json();
+ const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(q.s),iterations:q.n,hash:'SHA-256'},await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
+ let p;try{p=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(q.i)},k,b(q.d))}catch(e){throw'kod'}
+ famC={c,v:q.i,L:JSON.parse(new TextDecoder().decode(p))};famSet(famC.L);try{localStorage.setItem('klavesy-rod',JSON.stringify(famC))}catch(e){}}
+const famUi=()=>{$('fam-in').hidden=!!famC;$('fam-ok').hidden=!famC};famUi();
+$('fam-go').onclick=async()=>{const c=code($('fam-c').value),m=$('fam-m');if(!c)return;m.textContent='Odemykám…';
+ try{await famLoad(c);m.textContent='';famUi();tab='Moje';home();$('tabs').scrollIntoView({block:'center'})}catch(e){m.textContent=e=='kod'?'Kód nesedí. Zkontroluj ho a zkus to znovu.':'Nepovedlo se načíst písničky. Zkontroluj připojení.'}};
+$('fam-c').onkeydown=e=>{if(e.key=='Enter')$('fam-go').click()};
+const keep=()=>{try{localStorage.setItem('klavesy-moje',JSON.stringify(own));return true}catch(e){return false}};
+let im=null;
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('err').textContent='';$('imp').hidden=true;
+ try{im=midi(await f.arrayBuffer())}catch(x){im=null}
+ if(!im||!im.tr.length){$('err').textContent='Tohle není čitelný MIDI soubor s melodií. Zkus jiný s koncovkou .mid.';return}
+ const b=rank(im);
+ $('i-track').innerHTML=im.tr.map((t,i)=>[t.s,`<option value="${i}">${i==b?'★ ':''}${esc(t.lab)} (${t.n.length} tónů${t.ch>.4?', akordy':''})</option>`]).sort((x,y)=>y[0]-x[0]).map(x=>x[1]).join('');$('i-track').value=b;
+ $('i-name').value=f.name.replace(/\.midi?$/i,'').replace(/[_-]+/g,' ').slice(0,60);$('imp').hidden=false;$('i-name').scrollIntoView({block:'center'})};
+/* Poslech vybrané stopy, ať je jasné, která je melodie */
+let pv=[];const hush=()=>{pv.forEach(clearTimeout);pv=[];$('i-play').textContent='Poslechnout stopu'};
+$('i-play').onclick=()=>{if(pv.length)return hush();audio();const n=melody(im.tr[$('i-track').value].n).n.filter(x=>x.t<im.bar*8),k=60000/im.bpm;$('i-play').textContent='Zastavit';
+ pv=n.map(x=>setTimeout(()=>sound(x.m,x.d*k/1000),x.t*k));pv.push(setTimeout(hush,im.bar*8*k))};$('i-track').onchange=hush;
+$('i-save').onclick=()=>{const o={id:'moje-'+Date.now().toString(36),t:$('i-name').value.trim()||'Moje písnička',bpm:im.bpm,m:undefined};
+ const T=im.tr[$('i-track').value],{q,...M}=melody(T.n,$('i-easy').checked,im.bar);Object.assign(o,M,backing(im,T,q));fingers(o.n);const le=lefty(im,T,q);if(le)o.le=le;hush();
+ own.push(o);S.push(mine(o));if(!keep())alertSave=1;$('imp').hidden=true;location.hash=o.id};
+let alertSave=0;
+/*FIN*/
+/* Prstoklad: nejlevnější cesta, malé posuny ruky a palec mimo černé klávesy */
+function fingers(n){const L=[];for(const x of[...n].sort((a,b)=>a.t-b.t||a.m-b.m)){const l=L.at(-1);if(l&&Math.abs(l[0].t-x.t)<.03)l.push(x);else L.push([x])}
+ const D=[0,0,1,1,2,3,3,4,4,5,5,6],di=m=>D[m%12]+7*Math.floor(m/12),bl=m=>[1,3,6,8,10].includes(m%12);
+ const cost=(a,b,f,g,free)=>{let w=di(b)-di(a),k,cr,c;if(a==b)return f==g?0:3;if(w<0){w=-w;k=f-g;cr=f==1&&g>1&&g<5}else{k=g-f;cr=g==1&&f>1&&f<5}
+  if(k>0)c=Math.abs(w-k)*(w>k?1:1.6)+(w-k>2?2*(w-k-2):0);else if(cr&&w<=2)c=3.2;else c=6+w*.5;return c*(free?.55:1)};
+ const top=L.map(l=>l.at(-1)),st=(i,g)=>(g<L[i].length&&L[i].length<6?60:0)+(bl(top[i].m)&&(g==1||g==5)?1.5:0)+(L[i].length>1?2.5*Math.abs(g-Math.min(5,1+di(top[i].m)-di(L[i][0].m))):0);if(!top.length)return n;
+ let B=[1,2,3,4,5].map(g=>[st(0,g),[g]]);
+ for(let i=1;i<top.length;i++){const fr=top[i].t-top[i-1].t>=2;B=[1,2,3,4,5].map(g=>{let b=null;B.forEach(([c,p],j)=>{const v=c+cost(top[i-1].m,top[i].m,j+1,g,fr)+st(i,g);if(!b||v<b[0])b=[v,p,g]});return[b[0],[...b[1],b[2]]]})}
+ const F=B.reduce((a,b)=>b[0]<a[0]?b:a)[1];
+ L.forEach((l,i)=>{let g=F[i],prev=l.at(-1);prev.f=g;for(let j=l.length-2;j>=0;j--){const w=di(prev.m)-di(l[j].m);g=Math.max(j+1,g-Math.max(1,Math.min(w,4)));l[j].f=g;prev=l[j]}});return n}
+/* Skutečná levá ruka z MIDI, když ji soubor má. Prstoklad je zrcadlově podle D, aby seděly černé klávesy */
+function lefty(im,T,q){const H=im.tr.find(t=>t!=T&&/^(lev|left|l\.?h\.?$)/i.test(flat(t.name||'')));if(!H)return null;
+ const n=[];for(const x of H.n){const t=q.map(x.t+.05);if(t==null)continue;n.push({t:Math.max(0,Math.round((t-.05)*100)/100),m:124-(x.m+q.sh),d:Math.round(x.d*100)/100,f:0})}
+ if(!n.length)return null;fingers(n);return n.sort((a,b)=>a.t-b.t).map(x=>[x.t,124-x.m,x.d,x.f])}
+/*ENDFIN*/
+/*OBK*/
+/* Obkreslování not: zápis přesně tak, jak je na papíře. s = pořadí na osnově (C4 = 28), a = znaménko u noty */
+const SHARP=[3,0,4,1,5,2,6];
+function pitches(E,key,bar){let t=0,al={},nb=bar||1e9;const out=[];for(const e of E){if(t>=nb-1e-6){al={};while(nb<=t+1e-6)nb+=bar}
+  out.push({t,d:e.d,tie:e.tie,m:e.p.map(({s,a})=>{if(a!=null)al[s]=a;const i=s%7,k=key>0&&SHARP.slice(0,key).includes(i)?1:key<0&&SHARP.slice(7+key).includes(i)?-1:0;return 12*(Math.floor(s/7)+1)+[0,2,4,5,7,9,11][i]+(al[s]??k)})});t+=e.d}return out}
+function compose(E,key,bar){const n=[];let last=[],end=0;for(const x of pitches(E,key,bar)){end=x.t+x.d;const cur=[];for(const m of x.m){const p=x.tie&&last.find(l=>l.m==m);if(p){p.d+=x.d;cur.push(p)}else{const o={m,t:x.t,d:x.d};n.push(o);cur.push(o)}}last=cur}
+ const P=(bar||4)*4,len=[],by=new Map();for(const x of n){const k=Math.floor(x.t/P+1e-6);if(!by.has(k)){by.set(k,len.length);len.push([k*P,k*P+P])}x.part=by.get(k);x.f=0}return{n,len,m:bar==3?3:undefined}}
+/*ENDOBK*/
+{const LS=20,H=262,Y0=H/2+LS*2,y=s=>Y0-(s-30)*LS/2,INK='#260a0d',SMIN=25,SMAX=42;
+let D,cur,sel=-1,dur=1,dot=0,acc=null,rest=0,cho=0,tie=0,pvT=[],zoom=100,gh=null;
+const blank=()=>({name:'',key:0,bar:4,bpm:85,E:[]});try{D=JSON.parse(localStorage.getItem('klavesy-obkres'))}catch(e){}if(!D?.E)D=blank();cur=D.E.length;
+const store=()=>{try{localStorage.setItem('klavesy-obkres',JSON.stringify(D))}catch(e){}};
+const line=(x1,y1,x2,y2,w,c=INK)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/>`;
+const staff5=(a,b)=>[30,32,34,36,38].map(s=>line(a,y(s),b,y(s),1.4,'#260a0d99')).join('');
+const lead=(x,s)=>{let h='';for(let k=28;k>=s;k-=2)h+=line(x-17,y(k),x+17,y(k),1.6);for(let k=40;k<=s;k+=2)h+=line(x-17,y(k),x+17,y(k),1.6);return h};
+/* tvar noty podle délky */
+function glyph(x,p,d,col,yy=y){const b=[4,2,1,.5,.25].find(k=>d>=k-1e-6)||.25,dt=d>b+1e-6,S=p.map(q=>q.s),hi=Math.max(...S),lo=Math.min(...S),up=(hi+lo)/2<34;let h='';
+ for(const q of p){h+=(yy==y?lead(x,q.s):'')+`<ellipse cx="${x}" cy="${yy(q.s)}" rx="12.500" ry="8.800" transform="rotate(-20 ${x} ${yy(q.s)})" fill="${b>=2?'none':col}" stroke="${col}" stroke-width="${b>=2?3:1}"/>`;if(dt)h+=`<circle cx="${x+20}" cy="${yy(q.s)-(q.s%2?0:LS/4)}" r="3.200" fill="${col}"/>`;if(q.a!=null)h+=`<text x="${x-20}" y="${yy(q.s)+8}" font-size="25" text-anchor="middle" fill="${col}" font-family="system-ui">${{1:'♯','-1':'♭',0:'♮'}[q.a]}</text>`}
+ if(b<4){const sx=up?x+11.5:x-11.5,a=yy(up?lo:hi),z=up?yy(hi)-58:yy(lo)+58;h+=line(sx,a,sx,z,2.6,col);for(let i=0;i<(b==.5?1:b==.25?2:0);i++){const f=z+(up?1:-1)*i*13,g=up?1:-1;h+=`<path d="M${sx} ${f}q3 ${g*12} 13 ${g*18}q5 ${g*8} 0 ${g*16}q0 ${-g*14} -13 ${-g*18}z" fill="${col}"/>`}}return h}
+function pause(x,d,col){const b=[4,2,1,.5,.25].find(k=>d>=k-1e-6)||.25,dt=d>b+1e-6,c=y(34);let h;
+ if(b>=2)h=`<rect x="${x-10}" y="${b==4?y(36):c-LS/2}" width="20" height="${LS/2}" fill="${col}"/>`;else if(b==1)h=`<path d="M${x-5} ${c-28}l11 15q-9 8 2 20q-14 -3 -8 12q-13 -14 1 -18l-10 -13q9 -8 4 -16z" fill="${col}"/>`;
+ else{h=line(x+8,c-14,x-1,c+(b==.5?18:28),2.6,col);for(let i=0;i<(b==.5?1:2);i++)h+=`<circle cx="${x-6-i*3}" cy="${c-10+i*14}" r="4.500" fill="${col}"/><path d="M${x-6-i*3} ${c-6+i*14}q9 5 ${14} -7" stroke="${col}" stroke-width="2.500" fill="none"/>`}
+ return h+(dt?`<circle cx="${x+18}" cy="${c-5}" r="3.200" fill="${col}"/>`:'')}
+const need=()=>dur*(dot?1.5:1);
+function draw(){const sc=$('o-sc'),E=D.E;let x=66,h='';h+=`<path d="${CLEFG}" transform="translate(8 ${y(30)}) scale(${LS/250} ${-LS/250})" fill="${INK}"/>`;
+ const ks=D.key>0?[38,35,39,36,33,37,34].slice(0,D.key):[34,37,33,36,32,35,31].slice(0,-D.key);for(const s of ks){h+=`<text x="${x}" y="${y(s)+9}" font-size="27" text-anchor="middle" fill="${INK}" font-family="system-ui">${D.key>0?'♯':'♭'}</text>`;x+=13}x+=22;
+ let t=0,no=1,bs=0,bad=[];const X=[];const barAt=()=>{const w=t-bs;if(D.bar&&w>=D.bar-1e-6){const er=w>D.bar+1e-6;if(er)bad.push(no);h+=line(x-8,y(38),x-8,y(30),er?4:1.8,er?'#d92a2f':INK);no++;h+=`<text x="${x-2}" y="16" font-size="13" fill="#260a0d99" font-family="system-ui">${no}</text>`;bs=t;x+=20}};
+ E.forEach((e,i)=>{x+=e.p.some(q=>q.a!=null)?16:0;const c=i==sel?'#c2410c':INK;if(i==sel)h+=`<rect x="${x-24}" y="22" width="48" height="${H-30}" rx="12" fill="#ffd02e80"/>`;
+  h+=e.p.length?glyph(x,e.p,e.d,c):pause(x,e.d,c);if(e.tie&&i){const a=X[i-1],s=Math.min(...e.p.map(q=>q.s)),v=y(s)+15;h+=`<path d="M${a+4} ${v}Q${(a+x)/2} ${v+16} ${x-4} ${v}" stroke="${INK}" stroke-width="2.500" fill="none"/>`}
+  X.push(x);if(cur==i+1&&cur<E.length&&sel<0)h+=line(x+21,30,x+21,H-14,3,'#c2410c');t+=e.d;x+=34+Math.min(26,e.d*13);barAt()});
+ const w=Math.max(x+10,sc.clientWidth);sc.innerHTML=`<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}">${staff5(0,w)}${h}</svg>`;sc.X=X;
+ if(sel<0)sc.scrollLeft=cur>=E.length?w:Math.max(0,(X[cur-1]||0)-sc.clientWidth/2);
+ $('o-pad').innerHTML=`<svg width="104" height="${H}" viewBox="0 0 104 ${H}">${staff5(0,104)}${gh!=null?(rest?'':glyph(52,[{s:gh,a:acc}],need(),'#c2410c')):`<text x="52" y="20" text-anchor="middle" font-size="14" font-weight="600" fill="${INK}" font-family="Outfit,system-ui">${rest?'klepni':'klepej sem'}</text>`}</svg>`;
+ $('o-dur').innerHTML=[4,2,1,.5,.25].map(d=>`<button class="gr" data-d="${d}" aria-pressed="${dur==d}" aria-label="${{4:'celá',2:'půlová',1:'čtvrťová',.5:'osminová',.25:'šestnáctinová'}[d]} nota"><svg width="44" height="50" viewBox="0 0 44 82">${glyph(20,[{s:30,a:null}],d,dur==d?INK:'#ffffff',()=>68)}</svg></button>`).join('');
+ for(const[i,v]of[['o-dot',dot],['o-rest',rest],['o-ch',cho],['o-tie',tie]])$(i).setAttribute('aria-pressed',!!v);document.querySelectorAll('#obk [data-a]').forEach(b=>b.setAttribute('aria-pressed',acc===+b.dataset.a));
+ $('o-back').disabled=!E.length;$('o-back').textContent=sel>=0?'Smazat označenou':'Smazat poslední';$('o-ins').hidden=sel<0;$('o-end').hidden=sel<0&&cur>=E.length;$('o-key').value=D.key;$('o-bar').value=D.bar;$('o-bpm').value=D.bpm;if($('o-name')!=document.activeElement)$('o-name').value=D.name;
+ const nn=E.filter(e=>e.p.length).length,left=D.bar?D.bar-(t-bs):0,cz=v=>String(Math.round(v*100)/100).replace('.',',');
+ $('o-msg').textContent=sel>=0?'Oprava: klepni vpravo na jinou výšku nebo změň délku.':bad.length?`Takt ${bad.slice(0,4).join(', ')} je delší, než má být. Zkontroluj délky not.`:!E.length?'Dole nejdřív nastav křížky a takt podle začátku řádku. Pak vyber tvar noty a klepni vpravo na stejné místo jako na obrázku.':D.bar&&t>bs?`${nn} not. Takt ${no}: chybí ještě ${cz(left)} ${left==1?'doba':'doby'}.`:`${nn} not. Teď začíná takt ${no}.`;
+ keys()}
+/* klávesa, která patří k ukazované notě */
+let hot=[];function keys(){const c=$('o-kb'),W=c.clientWidth,h=40,d=Math.min(3,devicePixelRatio||1);if(!W)return;c.width=W*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);const ws=[];for(let m=55;m<=84;m++)if(![1,3,6,8,10].includes(m%12))ws.push(m);const w=W/ws.length;
+ ws.forEach((m,i)=>{g.fillStyle=hot.includes(m)?'#ffd02e':'#fffaf5';g.fillRect(i*w+.5,0,w-1,h);if(hot.includes(m)||m%12==0){g.fillStyle=INK;g.font='600 12px Outfit,sans-serif';g.textAlign='center';g.fillText(nm(m),i*w+w/2,h-6)}});
+ ws.forEach((m,i)=>{if([0,2,5,7,9].includes(m%12)&&m<84){g.fillStyle=hot.includes(m+1)?'#ffb800':INK;g.fillRect(i*w+w*.68,0,w*.64,h*.6)}})}
+const upd=()=>{store();draw()};
+function put(s){const E=D.E,q=s==null?null:{s,a:acc};
+ if(sel>=0){const e=E[sel];if(q){if(cho&&e.p.length){if(!e.p.some(z=>z.s==s))e.p.push(q)}else e.p=[q]}else e.p=[];e.tie=0}
+ else if(cho&&q&&cur>0&&E[cur-1].p.length){if(!E[cur-1].p.some(z=>z.s==s))E[cur-1].p.push(q);cho=0}
+ else{E.splice(cur,0,{p:q?[q]:[],d:need(),...(tie&&q&&cur>0?{tie:1}:{})});cur++;tie=0}
+ acc=null;rest=0;const i=sel>=0?sel:cur-1,x=pitches(E,D.key,D.bar)[i];hot=x.m;if(x.m.length){audio();x.m.forEach(m=>sound(m,Math.min(1.2,.3+x.d*.5)))}upd()}
+const pad=$('o-pad'),at=e=>{const r=pad.getBoundingClientRect();return Math.max(SMIN,Math.min(SMAX,Math.round((Y0-(e.clientY-r.top))/(LS/2))+30))};
+const show1=s=>{gh=s;hot=pitches([...D.E.slice(0,sel>=0?sel:cur),{p:[{s,a:acc}],d:1}],D.key,D.bar).at(-1).m;const k=D.E;draw();$('o-msg').textContent='Tón '+hot.map(nm).join(', ')+'. Posuň prst, když to není ono, a pusť.'};
+pad.onpointerdown=e=>{e.preventDefault();stopP();if(rest)return put(null);try{pad.setPointerCapture(e.pointerId)}catch(x){}show1(at(e))};
+pad.onpointermove=e=>{if(gh!=null){const s=at(e);if(s!=gh)show1(s)}};
+pad.onpointerup=()=>{if(gh==null)return;const s=gh;gh=null;put(s)};pad.onpointercancel=()=>{gh=null;draw()};
+$('o-sc').onclick=e=>{const X=$('o-sc').X||[],x=e.clientX-$('o-sc').getBoundingClientRect().left+$('o-sc').scrollLeft;let b=-1,d=24;X.forEach((v,i)=>{if(Math.abs(v-x)<d){d=Math.abs(v-x);b=i}});if(b<0||b==sel){sel=-1;cho=0}else{sel=b;cho=0;const q=D.E[b],k=[4,2,1,.5,.25].find(k=>q.d>=k-1e-6)||.25;dur=k;dot=q.d>k+1e-6?1:0;hot=pitches(D.E,D.key,D.bar)[b].m}draw()};
+$('o-dur').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;dur=+b.dataset.d;dot=0;if(sel>=0)D.E[sel].d=need();upd()};
+$('o-dot').onclick=()=>{dot=dot?0:1;if(sel>=0)D.E[sel].d=need();upd()};
+$('o-rest').onclick=()=>{if(sel>=0)return put(null);rest=0;put(null)};
+$('o-ch').onclick=()=>{cho=cho?0:1;draw();if(cho)$('o-msg').textContent='Klepni druhou notu. Přidá se k '+(sel>=0?'označené.':'poslední.')};
+$('o-tie').onclick=()=>{if(sel>0){const e=D.E[sel];e.tie=e.tie?0:1;return upd()}tie=tie?0:1;draw();if(tie)$('o-msg').textContent='Další nota se spojí s předchozí, nebude se hrát znovu. Dej ji na stejné místo.'};
+document.querySelectorAll('#obk [data-a]').forEach(b=>b.onclick=()=>{const v=+b.dataset.a;if(sel>=0&&D.E[sel].p.length){const p=D.E[sel].p;p.forEach(q=>q.a=q.a===v?null:v);return upd()}acc=acc===v?null:v;draw()});
+$('o-back').onclick=()=>{const i=sel>=0?sel:cur-1;if(i<0)return;D.E.splice(i,1);if(D.E[0]?.tie)D.E[0].tie=0;cur=sel>=0?D.E.length:i;sel=-1;upd()};
+$('o-ins').onclick=()=>{cur=sel+1;sel=-1;draw();$('o-msg').textContent='Nové noty se teď vkládají sem.'};$('o-end').onclick=()=>{sel=-1;cur=D.E.length;cho=0;draw()};
+const stopP=()=>{pvT.forEach(clearTimeout);pvT=[];$('o-play').textContent='Přehrát'};
+$('o-play').onclick=()=>{if(pvT.length)return stopP();const{n}=compose(D.E,D.key,D.bar);if(!n.length)return;audio();const k=60000/D.bpm,b=sel>=0?pitches(D.E,D.key,D.bar)[sel].t:0,z=n.filter(x=>x.t>=b-1e-6);$('o-play').textContent='Zastavit';
+ pvT=z.map(x=>setTimeout(()=>{sound(x.m,x.d*k/1000);hot=[x.m];keys()},(x.t-b)*k));pvT.push(setTimeout(stopP,Math.max(...z.map(x=>x.t+x.d-b))*k))};
+let sure=0;$('o-new').onclick=()=>{if(D.E.length&&!sure){sure=1;$('o-new').textContent='Opravdu smazat vše?';setTimeout(()=>{sure=0;$('o-new').textContent='Začít znovu'},3000);return}sure=0;$('o-new').textContent='Začít znovu';D=blank();sel=-1;cur=0;hot=[];list();upd()};
+$('o-key').innerHTML=[[0,'Bez křížků a béček']].concat([1,2,3,4,5].map(k=>[k,k+'× ♯ na začátku']),[1,2,3,4,5].map(k=>[-k,k+'× ♭ na začátku'])).map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+$('o-key').onchange=e=>{D.key=+e.target.value;upd()};$('o-bar').onchange=e=>{D.bar=+e.target.value;upd()};$('o-bpm').onchange=e=>{D.bpm=+e.target.value;store()};$('o-name').oninput=e=>{D.name=e.target.value;store()};
+const list=()=>{const L=own.filter(o=>o.tr);$('o-load').innerHTML=`<option value="">${D.id?'Upravuješ: '+esc(D.name):'Rozepsaná písnička'}</option>`+L.map(o=>`<option value="${o.id}">Upravit: ${esc(o.t)}</option>`).join('');$('o-load').value=''};
+$('o-load').onchange=e=>{const o=own.find(o=>o.id==e.target.value);if(!o)return;D={...JSON.parse(JSON.stringify(o.tr)),id:o.id,name:o.t};sel=-1;cur=D.E.length;list();upd()};
+$('o-pic').onclick=()=>$('o-file').click();let url;$('o-file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);$('o-img').firstElementChild.src=url;$('o-img').hidden=$('o-zoom').hidden=false};
+$('o-zoom').onclick=()=>{zoom=zoom>=300?100:zoom+100;$('o-img').firstElementChild.style.width=zoom+'%'};
+const shut=()=>{stopP();$('obk').hidden=true;document.body.style.overflow=''};
+$('o-open').onclick=()=>{$('obk').hidden=false;document.body.style.overflow='hidden';$('obk').scrollTop=0;list();draw()};$('o-x').onclick=shut;addEventListener('resize',()=>{if(!$('obk').hidden)draw()});
+$('o-save').onclick=()=>{const c=compose(D.E,D.key,D.bar);if(!c.n.length){$('o-msg').textContent='Nejdřív zapiš aspoň jednu notu.';return}fingers(c.n);
+ const old=own.findIndex(o=>o.id==D.id),o={id:old>=0?D.id:'moje-'+Date.now().toString(36),t:D.name.trim()||'Obkreslená písnička',bpm:D.bpm,...c,tr:{key:D.key,bar:D.bar,bpm:D.bpm,E:D.E}};
+ if(old>=0){own[old]=o;const i=S.findIndex(s=>s.id==o.id);S[i]=mine(o)}else{own.push(o);S.push(mine(o))}if(!keep())alertSave=1;D=blank();cur=0;sel=-1;store();shut();location.hash=o.id}}
+/* Formulář s akordy */
+const cSee=()=>{const{out,bad}=akordy($('c-txt').value),u=[...new Set(out.flat().map(c=>c.nm))];$('c-err').textContent='';
+ $('c-see').innerHTML=u.map(x=>`<b>${esc(x)}</b>`).join('')+(bad.length?`<br>Nerozumím: ${esc([...new Set(bad)].slice(0,8).join(', '))}. ${out.length?'Přeskočím to.':''}`:'')};
+$('c-txt').oninput=cSee;
+$('c-save').onclick=()=>{const{out}=akordy($('c-txt').value);if(!out.length){$('c-err').textContent='Napiš aspoň jeden akord, třeba C G Ami F.';return}
+ const o={id:'moje-'+Date.now().toString(36),t:$('c-name').value.trim()||'Moje akordy',bpm:+$('c-bpm').value,...build(out,+$('c-len').value,$('c-how').value,$('c-inv').checked)};
+ own.push(o);S.push(mine(o));if(!keep())alertSave=1;$('c-name').value=$('c-txt').value='';cSee();location.hash=o.id};
+
+/* ---------- Levá ruka ---------- */
+const FL={48:5,50:4,52:4,53:2,55:1,57:1};
+function left(s){const o=[],add=(m,t,d,part,f)=>o.push({m,t,d,f,part,l:1});
+ if(s.ch){for(const[t,,q,d]of s.ch){const m=q>=7?36+q:48+q;add(m,t,d-.1,s.len.findIndex(([a,z])=>t>=a&&t<z),m<45?5:m<48?4:m<50?3:m<53?2:1)}return o}
+ if(s.le){for(const[t,m,d,f]of s.le){const p=s.len.findIndex(([a,z])=>t>=a-.01&&t<z-.01);if(p>=0)add(m,t,d,p,f)}return o}
+ if(s.lh){const lo=Math.min(...s.n.map(n=>n.m))<57;for(const[t,q]of s.lh){const p=s.len.findIndex(([a,z])=>t>=a&&t<z);if(p>=0){const m=q>8||lo&&q>4?q+36:q+48;add(m,t,s.m||4,p,m<47?5:m<50?4:m<52?3:m<53?2:1)}}return o}
+ if(s.own){s.len.forEach(([a,z],part)=>{for(let t=a;t<z;t+=4){const w=Array(12).fill(0);let any=0;for(const n of s.n){const x=Math.min(n.t+n.d,t+4)-Math.max(n.t,t);if(x>0){w[n.m%12]+=x;any=1}}if(!any)continue;
+   let b=-1,q=0;for(let c=0;c<12;c++)for(const k of[4,3]){const v=w[c]*1.2+w[(c+k)%12]+w[(c+7)%12]-([1,3,6,8,10].includes(c)?.6:0);if(v>b){b=v;q=c}}
+   add(q>8?q+36:q+48,t,4,part,0)}});return o}
+ const L=LH[s.id];
+ if(!L){for(const n of s.n){let f=6-n.f;if(s.id=='stupnice')f=[5,0,4,0,3,2,0,1,0,3,0,2,1][n.m-60];if(s.id=='cerne')f=[1,3,1,3,2,1,3,1][n.m-60];add(n.m-12,n.t,n.d,n.part,f)}return o}
+ const low=Math.min(...s.n.map(n=>n.m))<58,N={C:48,D:50,E:52,F:53,G:low?50:55,A:low?45:57},FG=low&&L[1].join().includes('A')?{45:5,48:3,50:2,52:1,53:1}:FL;
+ L[1].forEach((q,part)=>{let t=s.len[part][0];const a=t;for(const x of q.split(' ')){const e=x.match(/^(.)@(.+):(.+)$/);if(e){add(N[e[1]],a+ +e[2],+e[3],part,FG[N[e[1]]]);continue}
+  const h=x.split('+');for(const c of h){add(N[c],t,L[0]/h.length,part,FG[N[c]]);t+=L[0]/h.length}}});return o}
+
+/* ---------- Uložené nastavení ---------- */
+let st={hand:'r',mode:'wait',speed:.75,stars:{},last:S[0].id,loop:false,acc:false,osn:false,mo:true,bk:true,days:{},err:{},wrong:{},les:null,fav:{},hid:{}};
+try{st={...st,...JSON.parse(localStorage.getItem('klavesy')||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem('klavesy',JSON.stringify(st))}catch(e){}};
+
+/* ---------- Úvod ---------- */
+const star=(on,s=16)=>`<svg width="${s}" height="${s}" viewBox="0 0 20 20"><path d="M10 1l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L10 15.2 4.4 18.300l1.200-6.300L1 7.600l6.300-.8z" fill="${on?'#ffd02e':'#ffffff4d'}"/></svg>`;
+const stars=(n,s)=>`<span class="stars" role="img" aria-label="${n} ze 3 hvězd">${[1,2,3].map(i=>star(i<=n,s)).join('')}</span>`;
+function curve(s){const L=s.len.at(-1)[1],ms=s.n.map(n=>n.m),a=Math.min(...ms),b=Math.max(...ms);
+ return `<svg class="c" viewBox="0 0 92 38" aria-hidden="true">${s.n.map(n=>`<rect x="${n.t/L*92}" y="${31-(n.m-a)/(b-a||1)*28}" width="${Math.max(1.5,n.d/L*92-1)}" height="4" rx="2" fill="#fff" fill-opacity=".85"/>`).join('')}</svg>`}
+function pic(){let h='<defs><linearGradient id="gb" x2="0" y2="1"><stop stop-color="#ffffff8c"/><stop offset=".3" stop-color="#ffffff2e"/><stop offset="1" stop-color="#ffffff47"/></linearGradient></defs><rect width="700" height="190" fill="url(#gb)"/><rect width="700" height="2.500" fill="#fffc"/>';
+ for(let i=0;i<6;i++)h+=`<circle cx="${40+i*34}" cy="26" r="10" fill="#3a0c12"/><path d="M${40+i*34} 26l${[-4,0,5,3,-5,2][i]} -8" stroke="#fff" stroke-width="2.500"/>`;
+ h+='<rect x="262" y="13" width="120" height="27" rx="4" fill="#3a0c12"/><rect x="272" y="25" width="16" height="4" fill="#ffd02e"/><rect x="292" y="20" width="16" height="4" fill="#ffd02e"/><rect x="312" y="16" width="30" height="4" fill="#ffd02e"/>';
+ const lit={7:1,9:1,11:1};
+ for(let i=0;i<21;i++){const x=14+i*32;h+=`<rect x="${x}" y="54" width="30.500" height="110" fill="${lit[i]?'#ffd02e':'#fffaf5'}"/>`}
+ for(let i=0;i<20;i++)if(![2,6].includes(i%7))h+=`<rect x="${36+i*32}" y="54" width="18" height="60" rx="2" fill="#260a0d"/><rect x="${39+i*32}" y="54" width="5" height="52" fill="#5b3034"/>`;
+ $('pic').innerHTML=h+'<rect x="14" y="50" width="672" height="5" fill="#3a0c12"/>'}
+let tab='';
+$('tabs').onclick=e=>{const g=e.target.dataset.g;if(g){tab=g;home()}};
+const theme=g=>{const e=document.documentElement;e.dataset.th=g;$('tc').content=getComputedStyle(e).getPropertyValue('--base').trim()};
+const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ago=n=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()-n);return d};
+const by=id=>S.find(s=>s.id==id),V=()=>S.filter(s=>!st.hid[s.id]);
+
+/* ---------- Dnešní lekce ---------- */
+let cs=null; // právě hraný krok lekce
+const weak=()=>Object.entries(st.err).flatMap(([id,o])=>by(id)&&!st.hid[id]?Object.entries(o).filter(([p,v])=>v>=.15&&by(id).len[p]).map(([p,v])=>({id,p:+p,v})):[]).sort((a,b)=>b.v-a.v);
+function lesson(){const t=day();if(st.les?.d==t&&st.les.s.every(x=>by(x.id)&&!st.hid[x.id]))return st.les;
+ const v=V(),W=(v.some(s=>s.g=='Rozcvičky')?v:S).filter(s=>s.g=='Rozcvičky'),dn=Math.floor(ago(0)/864e5),w=W.find(s=>!st.stars[s.id])||W[dn%W.length],o=[{id:w.id,p:-1,k:'Rozcvička',mode:'wait'}];
+ const b=weak().find(x=>x.id!=w.id);if(b)o.push({id:b.id,p:b.p,k:'Co minule nešlo',loop:1});
+ const md=t.slice(5),xm=md>='12-01'||md<='01-06',u=v.some(s=>s.g!='Rozcvičky'&&!s.own)?v:S,q=u.filter(s=>['Dětské','Lidové','Známé'].includes(s.g)),ko=u.filter(s=>s.g=='Koledy'),pool=xm?[...ko,...q]:[...q,...ko];
+ const n=pool.find(s=>!st.stars[s.id])||[...pool].sort((a,b)=>st.stars[a.id]-st.stars[b.id])[dn%5];
+ o.push({id:n.id,p:0,k:'Nová písnička',loop:1},{id:n.id,p:1,k:'Přidej druhou část',mode:'wait'},{id:n.id,p:-1,k:'A teď celé',mode:'wait'});
+ if(!b){const f=pool.filter(s=>st.stars[s.id]>1&&s!=n);if(f.length)o.push({id:f[dn%f.length].id,p:-1,k:'Pro radost v tempu',mode:'time'});else o.splice(1,0,{id:W[(W.indexOf(w)+1)%W.length].id,p:-1,k:'Druhá rozcvička',mode:'wait'})}
+ st.les={d:t,s:o,i:0};save();return st.les}
+const mins=L=>Math.max(5,Math.round(L.s.reduce((a,x)=>{const s=by(x.id),[u,z]=x.p<0?[0,s.len.at(-1)[1]]:s.len[x.p];return a+40+(z-u)/s.bpm*60/.7*(x.loop?6:2)},0)/60));
+const what=x=>esc(by(x.id).t)+(x.p<0?'':', část '+(x.p+1));
+function lessonCard(){const L=lesson(),done=L.i>=L.s.length;
+ $('l-sub').textContent=done?'Hotovo. Zítra ti připravím další.':L.i?'Hotovo '+L.i+' z '+L.s.length+' kroků.':L.s.length+(L.s.length<5?' kroky':' kroků')+', zhruba '+mins(L)+' minut.';
+ $('l-list').innerHTML=L.s.map((x,i)=>`<li class="${i<L.i?'d':i==L.i?'n':''}"><i>${i<L.i?'<svg width="14" height="14" fill="none" stroke="#260a0d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7.500l3.500 3.500L12 3.500"/></svg>':''}</i><div>${x.k}: ${what(x)}</div></li>`).join('');
+ $('l-go').textContent=done?'Projet lekci znovu':L.i?'Pokračovat v lekci':'Začít lekci'}
+function goStep(i){const L=lesson();if(i>=L.s.length){L.i=L.s.length;save();cs=null;history.replaceState(null,'','#');route();return}
+ const x=L.s[i];cs={...x,i};history.replaceState(null,'','#'+x.id);open(by(x.id),x.p);say('Krok '+(i+1)+'/'+L.s.length+': '+x.k,5000)}
+$('l-go').onclick=()=>{const L=lesson();if(L.i>=L.s.length){L.i=0;save()}goStep(L.i)};
+
+/* ---------- Pokrok ---------- */
+function progress(){stop();micOff();$('home').hidden=$('play').hidden=true;$('prog').hidden=false;theme('Známé');scrollTo(0,0);
+ const D=n=>st.days[day(ago(n))]||0;let k=D(0)>=30?0:1,run=0;while(D(k)>=30){k++;run++}
+ let wk=0;const wd=(new Date().getDay()+6)%7;for(let i=0;i<=wd;i++)wk+=D(i);const all=V().length,can=V().filter(s=>st.stars[s.id]==3).length;
+ $('p-num').innerHTML=[[run,run==1?'den v řadě':run>1&&run<5?'dny v řadě':'dní v řadě'],[Math.round(wk/60),'minut tento týden'],[can,'melodií na tři hvězdy z '+all]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ let h=['Po','Út','St','Čt','Pá','So','Ne'].map(x=>`<span>${x}</span>`).join('');for(let i=21+wd;i>=wd-6;i--){const d=ago(i),v=i<0?0:D(i);h+=`<i class="${v>=600?'b':v>=30?'a':''}${i==0?' t':''}${i<0?' f':''}" title="${Math.round(v/60)} min">${d.getDate()}</i>`}$('p-cal').innerHTML=h;
+ const w=weak().slice(0,4),nw=Object.entries(st.wrong).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ $('p-bad').innerHTML='<h2>Kde chybuješ</h2>'+(w.length?w.map((x,i)=>`<button data-w="${i}"><div><b>${esc(by(x.id).t)}, část ${x.p+1}</b><span>${Math.round(x.v*100)} % tónů vedle</span></div><u>Procvičit</u></button>`).join(''):'<p>Zatím nic. Zahraj pár písniček a uvidíš tu místa, která stojí za procvičení.</p>')
+  +(nw.length?'<p>Tóny, které ti ujíždějí nejčastěji:</p>'+nw.map(x=>`<div class="nb"><b>${CZ[x[0]]}</b><i style="width:${x[1]/nw[0][1]*100}%"></i><span>${x[1]}×</span></div>`).join(''):'');
+ $('p-bad').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const x=w[b.dataset.w];cs=null;st.loop=true;save();$('prog').hidden=true;history.replaceState(null,'','#'+x.id);open(by(x.id),x.p)}}
+$('stat').onclick=()=>location.hash='pokrok';
+$('p-back').onclick=()=>{history.replaceState(null,'','#');route()};
+
+/* ---------- Volné hraní: názvy tónů a akordů ---------- */
+const CH=[['047',' dur'],['037',' moll'],['0'+'47a','7'],['047b',' maj7'],['037a',' moll7'],['036',' zmenšený'],['048',' zvětšený'],['057','sus4'],['027','sus2'],['04a','7'],['0369',' zmenšený7'],['07','5']];
+function chord(L){if(!L.length)return'';const p=[...new Set(L.map(m=>m%12))];if(p.length<2)return nm(L[0]);const bass=L[0]%12;
+ for(const r of[bass,...p.filter(x=>x!=bass)]){const k=p.map(x=>(x-r+12)%12).sort((a,b)=>a-b).map(x=>x.toString(16)).join(''),c=CH.find(x=>x[0]==k);if(c&&(p.length>2||r==bass))return CZ[r]+c[1]+(r!=bass?' / '+CZ[bass]:'')}
+ return L.map(nm).join(' ')}
+let fl=[],ft=0,tr=[];
+function freeOn(){clearTimeout(ft);ft=setTimeout(()=>{const L=[...held].sort((a,b)=>a-b),c=chord(L);if(!c)return;$('f-ch').children[0].textContent=c;$('f-ch').children[1].textContent=L.map(m=>nm(m)).join(' · ');if(fl.at(-1)!=c){fl.push(c);fl=fl.slice(-12);$('f-log').innerHTML=fl.slice(0,-1).map(x=>`<i>${x}</i>`).join('')}},45)}
+function free(){stop();micOff();$('home').hidden=$('play').hidden=$('prog').hidden=true;$('free').hidden=false;theme('Moje');held.clear();fl=[];tr=[];$('f-log').innerHTML='';$('f-ch').children[0].textContent='Hraj cokoli';$('f-ch').children[1].textContent=md.n?'Uvidíš název tónu nebo akordu.':'Dotkni se kláves, i několika najednou. S kabelem hraj na skutečné.';awake();requestAnimationFrame(freeDraw)}
+$('fr').onclick=()=>location.hash='volne';$('f-back').onclick=()=>{held.clear();history.replaceState(null,'','#');route()};
+const fc=$('fc'),fg=fc.getContext('2d');let FK={};
+function freeDraw(){if($('free').hidden)return;const W=fc.clientWidth,H=fc.clientHeight,d=Math.min(3,devicePixelRatio||1);if(fc.width!=Math.round(W*d)||fc.height!=Math.round(H*d)){fc.width=Math.round(W*d);fc.height=Math.round(H*d)}const g=fg;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+ const a=md.n?36:60,b=md.n?96:W>600?84:76,wh=[];for(let m=a;m<=b;m++)if(!black(m))wh.push(m);const w=W/wh.length,kh=st.osn?Math.min(H*.42,md.n?Math.max(70,w*5.2):190):Math.min(H*.5,md.n?Math.max(90,w*6):270),y0=H-kh;FK={};
+ wh.forEach((m,i)=>FK[m]={x:i*w,w});for(let m=a;m<=b;m++)if(black(m))FK[m]={x:FK[m-1].x+w*.69,w:w*.62,b:1};FK.y=y0;FK.h=kh;
+ const box=(x,y,w,h,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)};
+ for(const bl of[0,1])for(let m=a;m<=b;m++){const k=FK[m];if(!!k.b!=!!bl)continue;g.fillStyle=held.has(m)?'#ffd02e':k.b?'#260a0d':'#f4efe8';box(k.x+(k.b?0:.6),y0,k.w-(k.b?0:1.2),k.b?kh*.6:kh-3,[0,0,Math.min(10,k.w/3),Math.min(10,k.w/3)]);g.fill();g.fillStyle=k.b&&!held.has(m)?'#fff':'#260a0d';g.textAlign='center';keyTxt(g,m,k.x+k.w/2,k.b?y0+kh*.6-7:H-12,k.w,k.b?14:17)}
+ const now=performance.now();for(const m of held)if(!tr.some(x=>x.m==m&&!x.e))tr.push({m,s:now});for(const x of tr)if(!x.e&&!held.has(x.m))x.e=now;tr=tr.filter(x=>!x.e||(now-x.e)*.09<y0);
+ if(!st.osn){for(const x of tr){const k=FK[x.m];if(!k)continue;const lo=y0-(x.e?(now-x.e)*.09:0),hi=Math.max(-20,y0-(now-x.s)*.09),h=Math.max(6,lo-hi),bw=Math.min(k.w-3,70),q=g.createLinearGradient(0,hi,0,lo);q.addColorStop(0,'#fff0a8');q.addColorStop(1,'#ffd02e');g.globalAlpha=Math.max(.12,lo/y0);g.fillStyle=q;box(k.x+(k.w-bw)/2,lo-h,bw,h,Math.min(bw/2,h/2,12));g.fill();g.globalAlpha=1}return requestAnimationFrame(freeDraw)}
+ const land=side.matches,sx=land?250:16,sw=W-sx-16,sp=Math.max(4,Math.min(11,(y0-24)/17)),top=(y0-sp*16)/2+sp*5.5;
+ if(y0>70){g.fillStyle='#fffaf5f2';box(sx,(y0-sp*16.5)/2,sw,sp*16.5,18);g.fill();const sys=[['G',top+sp*1.6],['F',top+sp*8.1]];
+  for(const[c,b]of sys){g.strokeStyle='#260a0d88';g.lineWidth=1;for(let i=0;i<5;i++){g.beginPath();g.moveTo(sx+10,b-i*sp);g.lineTo(sx+sw-10,b-i*sp);g.stroke()}g.save();g.translate(sx+12,b);g.scale(sp/250,-sp/250);g.fillStyle='#260a0d';g.fill(CLEF[c]);g.restore()}
+  let pv=null;for(const m of[...held].sort((a,b)=>a-b)){const gs=m>=60,[c,b]=sys[gs?0:1],p=DIA[m%12]+7*(Math.floor(m/12)-1)-(gs?30:18),y=b-p*sp/2,cx=sx+sw*.5+(pv!=null&&p-pv==1?sp*1.25:0);pv=p;g.strokeStyle='#260a0d';g.lineWidth=1.2;for(let q=-2;q>=p;q-=2){g.beginPath();g.moveTo(cx-sp,b-q*sp/2);g.lineTo(cx+sp,b-q*sp/2);g.stroke()}for(let q=10;q<=p;q+=2){g.beginPath();g.moveTo(cx-sp,b-q*sp/2);g.lineTo(cx+sp,b-q*sp/2);g.stroke()}
+   g.fillStyle=gs?'#d0201f':'#0b6fae';g.beginPath();g.ellipse(cx,y,sp*.68,sp*.5,-.35,0,7);g.fill();if(black(m)){g.font=`600 ${sp*2}px Outfit,sans-serif`;g.textAlign='center';g.fillText('♯',cx-sp*1.5,y+sp*.7)}}}
+ requestAnimationFrame(freeDraw)}
+const fp={};fc.addEventListener('pointerdown',e=>{const r=fc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top-FK.y;if(y<0)return;let q;for(const s in FK){const k=FK[s];if(k.w&&x>=k.x&&x<k.x+k.w){if(k.b){if(y<FK.h*.6){q=+s;break}}else q??=+s}}for(const s in FK){const k=FK[s];if(k.b&&x>=k.x&&x<k.x+k.w&&y<FK.h*.6)q=+s}if(q==null)return;e.preventDefault();fp[e.pointerId]=q;held.add(q);sound(q,.8);freeOn()});
+for(const t of['pointerup','pointercancel','pointerleave'])fc.addEventListener(t,e=>{if(fp[e.pointerId]!=null){held.delete(fp[e.pointerId]);delete fp[e.pointerId]}});
+
+function home(){stop();$('free').hidden=true;micOff();cs=null;$('play').hidden=$('prog').hidden=true;$('home').hidden=false;lessonCard();
+ const l=V().find(s=>s.id==st.last)||V()[0]||S[0];
+ $('go').textContent=(Object.keys(st.stars).length||l!=S[0]?'Pokračovat: ':'Začít: ')+l.t;
+ const G=['Oblíbené',...new Set(V().map(s=>s.g))];if(!G.includes(tab))tab=l.g;theme(tab);$('tabs').innerHTML=G.map(g=>`<button data-g="${g}" aria-pressed="${g==tab}">${g}</button>`).join('');rows()}
+/* Seznam: hledání bez ohledu na háčky a čárky, oblíbené a mazání */
+let edit=false;const flat=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const sv=(f,p)=>`<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="${f}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
+const STAR='M12 3l2.700 5.700 6.200.8-4.500 4.300 1.100 6.200L12 17l-5.500 3 1.100-6.200L3.100 9.500l6.200-.8z',BIN='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5';
+function rows(){const q=flat($('find').value.trim()),A=V(),L=q?A.filter(s=>q.split(/\s+/).every(w=>flat(s.t+' '+s.s+' '+s.g).includes(w))):tab=='Oblíbené'?A.filter(s=>st.fav[s.id]):A.filter(s=>s.g==tab),h=Object.keys(st.hid).filter(by).length;
+ $('tabs').hidden=!!q;$('edit').textContent=edit?'Hotovo':'Upravit';$('edit').setAttribute('aria-pressed',edit);$('clr').hidden=!$('find').value;
+ $('list').innerHTML=(L.map(s=>`<li><button class="go" data-s="${s.id}"><div><b>${esc(s.t)}</b><span>${st.stars[s.id]?stars(st.stars[s.id]):''}${q?s.g+' · '+s.s:s.s}</span></div>${curve(s)}</button>${edit?`<button class="ico" data-d="${s.id}" aria-label="Smazat ${esc(s.t)}">${sv('none',BIN)}</button>`:`<button class="ico${st.fav[s.id]?' on':''}" data-f="${s.id}" aria-pressed="${!!st.fav[s.id]}" aria-label="Oblíbená: ${esc(s.t)}">${sv(st.fav[s.id]?'currentColor':'none',STAR)}</button>`}</li>`).join('')
+  ||`<li class="no">${q?'Nic takového tu není. Zkus kratší slovo, nebo si písničku nahraj z MIDI.':tab=='Oblíbené'?'Zatím nemáš žádnou oblíbenou. Klepni u písničky na hvězdičku.':'Tady nic nezbylo.'}</li>`)
+  +(h&&(edit||!L.length)?`<li class="no"><button id="back2" class="glass">Obnovit smazané (${h})</button></li>`:'')}
+$('find').oninput=rows;$('find').onkeydown=e=>{if(e.key=='Enter')e.target.blur()};$('clr').onclick=()=>{$('find').value='';rows()};
+$('edit').onclick=()=>{edit=!edit;rows()};
+$('list').onclick=e=>{const t=e.target,d=t.closest('[data-d]'),f=t.closest('[data-f]');
+ if(t.closest('#back2')){st.hid={};save();home();return}
+ if(f){const i=f.dataset.f;if(st.fav[i])delete st.fav[i];else st.fav[i]=1;save();rows();return}
+ if(d){const i=d.dataset.d,s=by(i);if(s.own&&!s.fam&&!d.dataset.sure){d.dataset.sure=1;d.classList.add('sure');d.textContent='Smazat navždy?';return}
+  if(s.own&&!s.fam){own=own.filter(o=>o.id!=i);S.splice(S.indexOf(s),1);delete st.stars[i];delete st.err[i];keep()}else st.hid[i]=1;
+  delete st.fav[i];if(st.last==i)st.last=(V()[0]||S[0]).id;save();const y=scrollY;home();scrollTo(0,y);return}
+ const b=t.closest('[data-s]');if(b)location.hash=b.dataset.s};
+$('go').onclick=()=>location.hash=(V().find(s=>s.id==st.last)||V()[0]||S[0]).id;
+$('back').onclick=()=>{history.replaceState(null,'','#');route()};
+function route(){const s=by(location.hash.slice(1));cs=null;s?open(s):location.hash=='#pokrok'?progress():location.hash=='#volne'?free():home()}
+addEventListener('hashchange',route);
+
+/* ---------- Zvuk ---------- */
+let ac;
+const sess=t=>{try{navigator.audioSession.type=t}catch(e){}};
+function audio(){if(!ac)sess('playback');ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume().catch(()=>{});return ac}
+function tone(m,d=1){const c=audio(),t=c.currentTime,f=440*2**((m-69)/12),g=c.createGain();g.connect(c.destination);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.006);g.gain.exponentialRampToValueAtTime(.09,t+.35);g.gain.exponentialRampToValueAtTime(.0008,t+.5+d);
+ [[1,1],[2,.35],[3,.12],[4,.06]].forEach(([k,a])=>{const o=c.createOscillator(),v=c.createGain();o.frequency.value=f*k;v.gain.value=a;o.connect(v).connect(g);o.start(t);o.stop(t+.6+d)})}
+function click(hi){const c=audio(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.value=hi?1500:1000;g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.06)}
+
+/* ---------- Rozpoznání tónu z mikrofonu ---------- */
+/*DET*/
+function pitch(b,sr){const N=b.length,lo=Math.floor(sr/1500),hi=Math.min(N>>1,Math.ceil(sr/85)),W=N-hi,c=new Float32Array(hi+1);
+ for(let l=0;l<=hi;l++){let a=0,e=0;for(let i=0;i<W;i++){const x=b[i],y=b[i+l];a+=x*y;e+=x*x+y*y}c[l]=e?2*a/e:0}
+ let l=1;while(l<hi&&c[l]>0)l++;
+ const pk=[];while(l<hi){while(l<hi&&c[l]<=0)l++;let k=l;while(l<hi&&c[l]>0){if(c[l]>c[k])k=l;l++}if(k>=lo&&k<hi)pk.push(k)}
+ if(!pk.length)return null;const mx=Math.max(...pk.map(k=>c[k]));if(mx<.8)return null;
+ const k=pk.find(k=>c[k]>=mx*.92),y0=c[k-1],y1=c[k],y2=c[k+1],q=y0-2*y1+y2,f=sr/(k+(q?(y0-y2)/(2*q):0));
+ return Math.round(69+12*Math.log2(f/440))}
+function detector(emit){let hist=[],on=-1,wait=false,last=null,cand=null,n=0;
+ return(b,sr,ms)=>{let e=0;const K=512;for(let i=b.length-K;i<b.length;i++)e+=b[i]*b[i];e=Math.sqrt(e/K);
+  const base=hist.length?Math.min(...hist):0;hist.push(e);if(hist.length>4)hist.shift();
+  if(e<.004){cand=null;n=0;if(!wait)last=null;return null}
+  if(e>.007&&e>base*1.4&&ms-on>110){on=ms;wait=true;cand=null;n=0}
+  const m=pitch(b,sr);if(m==null){n=0;return null}
+  if(m===cand)n++;else{cand=m;n=1}
+  if(wait&&ms-on>45&&n>=2){wait=false;last=m;emit(m,true)}
+  else if(!wait&&m!==last&&n>=5){last=m;emit(m,false)}
+  return m}}
+function expect(){let H={},off={};const X=new Float32Array(2048),win=X.map((_,i)=>.5-.5*Math.cos(2*Math.PI*i/2047));
+ const amp=(sr,m)=>{const w=2*Math.PI*440*2**((m-69)/12)/sr,c=2*Math.cos(w);let p=0,q=0;for(let i=0;i<2048;i++){const v=X[i]+c*p-q;q=p;p=v}return Math.sqrt(Math.max(0,p*p+q*q-c*p*q))/512};
+ return(b,sr,ms,all,want,hit)=>{for(let i=0;i<2048;i++)X[i]=(b[4*i]+b[4*i+1]+b[4*i+2]+b[4*i+3])/4*win[i];const s=sr/4,A={};let mx=0;
+  for(const m of all)for(const k of[m-12,m,m+12])if(!(k in A)){A[k]=amp(s,k);mx=Math.max(mx,A[k])}
+  const up=k=>A[k]>.0012&&A[k]>mx*.08&&H[k]&&H[k].length>2&&A[k]>1.4*Math.min(...H[k])&&A[k]>amp(s,k-1)&&A[k]>amp(s,k+1);
+  for(const n of want){const c=n.m%12;if(ms<(off[c]||0))continue;if([n.m,n.m+12,n.m-12].some(up)){off[c]=ms+200;want.filter(x=>x.m%12==c).forEach(hit)}}
+  for(const k in A){if(ms<(off[k%12]||0))H[k]=[];else{(H[k]??=[]).push(A[k]);if(H[k].length>8)H[k].shift()}}}}
+/*END*/
+let mic=null;const md={n:0,a:null,o:null,nm:'Klávesy',e:''};
+function micOff(){if(mic){mic.s.getTracks().forEach(t=>t.stop());clearInterval(mic.i);mic.src.disconnect();mic=null;sess('playback');size()}label()}
+async function micOn(){
+ try{sess('play-and-record');const c=audio(),s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  if($('play').hidden){s.getTracks().forEach(t=>t.stop());return}
+  await c.resume();
+  const src=c.createMediaStreamSource(s),a=c.createAnalyser();a.fftSize=2048;src.connect(a);const b=new Float32Array(2048),a2=c.createAnalyser(),b2=new Float32Array(8192),ex=expect();a2.fftSize=8192;src.connect(a2);
+  const two=()=>(st.hand=='b'||song?.ch)&&(run=='wait'||run=='time');
+  const d=detector((m,strong)=>{if(!two())return noteOn(m,'mic',strong);if(strong&&run=='wait'){const t=performance.now();setTimeout(()=>{if(two()&&run=='wait'&&okT<t-250){const w=cur();miss(w);say('Ještě ne, hledej '+names(w))}},350)}});let q=0;
+  mic={s,src,i:setInterval(()=>{a.getFloatTimeDomainData(b);const now=performance.now(),m=d(b,c.sampleRate,now);if(two()){a2.getFloatTimeDomainData(b2);ex(b2,c.sampleRate,now,new Set(notes.map(n=>n.m)),run=='wait'?(pos>-.6?cur():[]):notes.filter(n=>!n.hit&&!n.miss&&Math.abs((pos-n.t)/bps()-.1)<.28),n=>{good(n);pos=run=='wait'?Math.max(pos,n.t):pos;okT=now;say('')})}if(m!=null){$('mic').textContent='Slyším '+nm(m);q=0}else if(++q>30)$('mic').textContent='Poslouchám'},22)};
+  $('mic').setAttribute('aria-pressed',true);$('mic').textContent='Poslouchám';size();say(st.acc?'Nasaď si sluchátka, ať neslyším doprovod.':'Zahraj cokoli. Vpravo nahoře uvidíš, co slyším.',4000)
+ }catch(e){micOff();say(e&&e.name=='NotFoundError'?'Nenašel jsem žádný mikrofon. Hraj zatím na displeji.':'Mikrofon není povolený. Povol ho pro tuhle stránku v nastavení Safari. Zatím hraj na displeji.',9000)}}
+$('mic').onclick=async()=>{if(mic)return micOff();if(md.n)return conn();
+ if(!hasMidi())return micOn();say('Hledám klávesy…',4000);await midiOn();if(md.n)say('Klávesy jsou připojené. Hraj.');else{say('');conn()}};
+
+/* ---------- Klávesy přes MIDI (prohlížeč s Web MIDI, Safari ho nemá) ---------- */
+const hasMidi=()=>!!(navigator.requestMIDIAccess||window.midiweb),virt=p=>/midiweb|network|session|iac|bus \d/i.test(p.name||''),real=()=>!!(md.n||mic);
+function label(){$('mic').setAttribute('aria-pressed',!!md.n);$('mic').textContent=md.n?md.nm+' ✓':hasMidi()?'Připojit':'Mikrofon'}
+async function midiOn(){for(let i=0;i<8&&!navigator.requestMIDIAccess;i++)await new Promise(r=>setTimeout(r,150));
+ try{md.a??=await navigator.requestMIDIAccess();md.a.onstatechange=bind;bind();md.e=''}catch(e){md.n=0;md.e=e?.name=='NotAllowedError'?'deny':'none';label()}}
+function linked(p){const was=md.n;md.n=1;md.nm=/casio/i.test(p?.name||'')?'Casio':'Klávesy';if(mic)micOff();label();if(!was){st.midi=1;save();size();if(!$('play').hidden)say('Klávesy jsou připojené. Hraj.')}}
+function bind(){const live=p=>p.state!='disconnected',I=[...md.a.inputs.values()].filter(live),O=[...md.a.outputs?.values()||[]].filter(p=>live(p)&&!virt(p));
+ I.forEach(p=>p.onmidimessage=e=>midiIn(e,p));if(O[0]&&md.o!=O[0]){md.o=O[0];try{md.o.send([0xC1,0]);md.o.send([0xC2,0])}catch(e){}}if(!O[0])md.o=null;
+ const k=I.find(p=>!virt(p));if(k)linked(k);else if(md.n){md.n=0;held.clear();label();size();if(!$('play').hidden)say('Klávesy se odpojily.',5000)}else label()}
+const held=new Set();
+function midiIn(e,p){const[c,m,v]=e.data,k=c&240;if(k!=144&&k!=128)return;if(k==144&&v>0){if(!md.n)linked(p);held.add(m);if(!$('free').hidden)freeOn();else if(!$('play').hidden)keyIn(m)}else held.delete(m)}
+/* Zvuk hraje přímo z kláves na druhém kanálu, jinak z telefonu */
+function sound(m,d=1){if(md.o&&st.mo)try{const t=performance.now();md.o.send([0x91,m,72]);md.o.send([0x81,m,0],t+Math.max(.15,d)*1000);return}catch(e){}tone(m,d)}
+function soft(m,d,bass){if(md.o&&st.mo)try{const t=performance.now();md.o.send([0x92,m,bass?58:36]);md.o.send([0x82,m,0],t+Math.max(.1,d)*1000);return}catch(e){}
+ const c=audio(),t=c.currentTime,g=c.createGain(),o=c.createOscillator();o.type='triangle';o.frequency.value=440*2**((m-69)/12);o.connect(g).connect(c.destination);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(bass?.2:.05,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.12+d);o.start(t);o.stop(t+.15+d)}
+function tick(hi){if(md.o&&st.mo)try{const n=hi?76:77;md.o.send([0x99,n,85]);md.o.send([0x89,n,0],performance.now()+90);return}catch(e){}click(hi)}
+/* Ovládání bez sahání na telefon: první tón spustí hru, krajní C potvrzují */
+function keyIn(m){if(!$('res').hidden){const b=$('res').querySelectorAll('button');if(m==96)b[0].click();else if(m==36)b[b.length-1].click();return}
+ if(!$('opts').hidden)return;if(run&&run!='demo'&&m==36&&!notes.some(n=>n.m==36))return play();
+ if(!run){const f=cur();if(m==96)return play();if(f.some(n=>st.hand=='b'?n.m==m:(n.m-m)%12==0)){play();if(run!='wait')return}}
+ noteOn(m,'midi')}
+/* Celá obrazovka: kde to prohlížeč umí, rovnou; v MIDIWeb přes jeho odkaz; na iPhonu jen z ikony na ploše */
+const DE=document.documentElement,fsOn=()=>document.fullscreenElement||document.webkitFullscreenElement,fsCan=DE.requestFullscreen||DE.webkitRequestFullscreen;
+function fsUi(){const ios=/iPhone|iPod/.test(navigator.userAgent),app=navigator.standalone||matchMedia('(display-mode:standalone)').matches,mw=!!window.midiweb,h=app||!(fsCan||ios||mw)||mw&&Math.min(screen.width,screen.height)-Math.min(innerWidth,innerHeight)<24;
+ $('fs1').hidden=$('max').hidden=!!h;const t=fsOn()?'Zmenšit':'Celá obrazovka';$('fs1').textContent=t;$('max').ariaLabel=t}
+function fsGo(){if(window.midiweb){location.href=here;return}
+ if(fsCan){if(fsOn())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else try{fsCan.call(DE)?.catch?.(()=>{})}catch(e){}return}
+ if(run)load();$('fsd').hidden=false;$('fsx').focus()}
+$('fs1').onclick=$('max').onclick=fsGo;$('fsx').onclick=()=>$('fsd').hidden=true;$('fsd').onclick=e=>{if(e.target==$('fsd'))$('fsd').hidden=true};
+for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,fsUi);addEventListener('resize',fsUi);[0,900,2500].forEach(t=>setTimeout(fsUi,t));
+const here='midiweb://open-url?url='+encodeURIComponent(location.origin+location.pathname)+'&fullscreen=1';
+function conn(){load();const mw=!!window.midiweb,b=(o,t,c='')=>`<button data-o="${o}" class="${c||'pl'}">${t}</button>`;
+ $('opts').firstElementChild.innerHTML=`<h2>${md.n?md.nm+' je připojené':'Připojení kláves'}</h2><p>${md.n?(md.o?'Ukázky, doprovod i metronom hrají přímo z kláves.':'Klávesy slyším. Zvuk ukázek hraje z telefonu.')+' První tón spustí písničku, nejvyšší C potvrdí další krok a nejnižší C ji pustí znovu.'
+  :md.e=='deny'?'Přístup k MIDI je pro tuhle stránku zakázaný. Povol ho v nastavení prohlížeče a zkus to znovu.':hasMidi()?'Klávesy zatím nevidím. Zapni je, zapoj kabel do konektoru USB TO HOST a zkus to znovu.':'Safari klávesy přes kabel nevidí. Otevři aplikaci v bezplatném prohlížeči MIDIWeb.'}</p>`
+  +(md.n?b('','Hotovo','main'):hasMidi()?b('retry','Zkusit znovu','main'):`<a class="main" href="${here}">Otevřít v MIDIWeb</a>`)
+  +(!md.n&&window.midiweb?.bluetoothMIDIAvailable&&window.midiweb.openBluetoothMIDI?b('bt','Připojit přes Bluetooth'):'')+(mw?`<a class="pl" href="${here}">Celá obrazovka</a>`:'')
+  +(md.n?'':b('micro','Hrát přes mikrofon')+b('','Zavřít'));$('opts').hidden=false}
+if(st.midi||window.midiweb)midiOn();label();[400,1200,3000].forEach(t=>setTimeout(()=>{if(!md.n&&!mic){label();if(window.midiweb&&!md.a&&!md.e)midiOn()}},t));
+
+/* ---------- Hra ---------- */
+let song,part=-1,notes=[],end=0,okT=0,pos=0,run=null,errs,keys={},lastT=0,beat,sayT=0;
+function say(t,ms=2600){$('say').textContent=t;clearTimeout(sayT);if(t)sayT=setTimeout(()=>$('say').textContent='',ms)}
+let lp=null,bk=[],bi=0,acc=[],fx=[],still=matchMedia('(prefers-reduced-motion:reduce)').matches,played=0,lastHit=0;
+function open(s,p=-1){song=s;part=p<s.len.length?p:-1;theme(s.g);$('prog').hidden=$('free').hidden=true;st.last=s.id;tab=s.g;save();$('home').hidden=true;$('play').hidden=false;$('name').textContent=s.t;load();ui();scrollTo(0,0);if(alertSave){alertSave=0;say('Písnička se nevešla do paměti, po zavření zmizí.',6000)}}
+const cur=()=>{const f=notes.find(n=>!n.hit);return f?notes.filter(n=>!n.hit&&Math.abs(n.t-f.t)<.02):[]};
+const names=w=>w.map(n=>nm(n.m)).join(' + ');
+const line=()=>{song.l??=left(song);return st.hand=='r'?song.n:st.hand=='l'?song.l:[...song.n,...song.l].sort((a,b)=>a.t-b.t||a.m-b.m)};
+function load(){stop();const[a,z]=part<0?[0,song.len.at(-1)[1]]:song.len[part];
+ notes=line().filter(n=>part<0||n.part==part).map(n=>({...n,t:n.t-a,hit:0,miss:0,bad:0}));end=z-a;pos=-1;
+ acc=wantAcc()?(st.hand=='r'?song.l:song.n).filter(n=>part<0||n.part==part).map(n=>({...n,t:n.t-a})):[];
+ const L=st.hand!='r'||wantAcc();bk=st.bk&&song.bk?song.bk.filter(n=>n[0]>=a-.01&&n[0]<z&&!(n[3]&&L)).map(n=>[n[0]-a,n[1],n[2],n[3]]):[];bi=0;range()}
+const wantAcc=()=>st.acc&&st.hand!='b';
+const mode=()=>cs?.mode||st.mode,loopOn=()=>cs?!!cs.loop:st.loop;
+function ui(){$('m-wait').setAttribute('aria-pressed',mode()=='wait');$('m-time').setAttribute('aria-pressed',mode()=='time');$('start').textContent=loopOn()?'Začít smyčku':'Začít hrát';$('tempo').textContent=Math.round(st.speed*100)+' %';$('tempo').ariaLabel='Rychlost '+$('tempo').textContent;$('hand').innerHTML=(st.hand!='r'?'<i style="background:#4fc8f5"></i>':'')+(st.hand!='l'?'<i style="background:#ffd02e"></i>':'')+{r:'Pravá',l:'Levá',b:'Obě'}[st.hand];$('hand').ariaLabel='Ruka: '+{r:'pravá',l:'levá',b:'obě'}[st.hand];
+ $('parts').innerHTML=(cs?'<button class="pill" data-p="next">Další krok</button>':'')+`<button class="pill" data-p="demo"><span>Přehrát </span>${side.matches?'Ukázka':'ukázku'}</button>`+[-1,...song.p.keys()].map(i=>`<button class="pill" data-p="${i}" aria-pressed="${i==part}">${i<0?'Celé':'<span>Část </span>'+(i+1)}</button>`).join('')}
+$('parts').onclick=e=>{const p=e.target.closest('[data-p]')?.dataset.p;if(p==null)return;if(p=='next')return goStep(cs.i+1);if(p=='demo'){if(run=='demo')return load();load();begin('demo');return}part=+p;load();ui()};
+for(const m of['wait','time'])$('m-'+m).onclick=()=>{st.mode=m;if(cs)cs.mode=m;save();load();ui()};
+$('tempo').onclick=()=>{if(loopOn())say('Ve smyčce řídí tempo aplikace.');const v=[.5,.75,1];st.speed=v[(v.indexOf(st.speed)+1)%3];save();ui()};
+$('hand').onclick=()=>{st.hand={r:'l',l:'b',b:'r'}[st.hand];save();load();ui();say(st.hand=='b'?W<500?'Obě ruce. Otoč telefon na šířku, klávesy budou větší.':'Obě ruce: modrá je levá, žlutá pravá.':st.hand=='l'?'Levá ruka, modré noty.':'Pravá ruka, žluté noty.',4500)};
+$('halt').onclick=()=>load();
+const play=()=>{load();if(loopOn())lp={s:'wait',v:.6};begin(lp?'wait':mode())};
+$('start').onclick=play;
+const OPT0=[['loop','Smyčka se zrychlováním','Opakuje vybranou část. Po čistém zahrání přidá tempo.'],['acc','Druhou ruku hraje aplikace','Ty hraješ jednu, aplikace druhou. S mikrofonem si vezmi sluchátka, s kabelem je nepotřebuješ.'],['pr','Čísla prstů','Na padajících notách bude místo názvu klávesy číslo prstu. 1 je palec, 5 malíček.'],['osn','Noty v osnově','Nad padajícími notami běží i notový zápis.']];
+function opts(){const o=k=>k=='loop'?loopOn():st[k],OPT=[...OPT0,...(song.bk?.length?[['bk','Doprovod z MIDI','V ukázce a v tempu hraje basa a akordy z původního souboru.']]:[]),...(md.o?[['mo','Zvuk z kláves','Ukázky, doprovod a metronom hrají z reproduktorů kláves.']]:[])];$('opts').firstElementChild.innerHTML='<h2>Možnosti</h2>'+OPT.map(x=>`<button data-o="${x[0]}" aria-pressed="${!!o(x[0])}"><span>${x[1]}<small>${x[2]}</small></span><u></u></button>`).join('')+(md.n?'':'<button class="pl" data-o="conn">Připojit klávesy</button>')+'<button class="main" data-o="">Hotovo</button>';$('opts').hidden=false}
+$('opt').onclick=()=>{if(!$('opts').hidden){$('opts').hidden=true;return}load();opts()};
+$('opts').onclick=e=>{const b=e.target.closest('[data-o]'),k=b?.dataset.o;if(!b){if(e.target==$('opts'))$('opts').hidden=true;return}if(!k){$('opts').hidden=true;return}
+ if(k=='conn')return conn();if(k=='bt'){window.midiweb.openBluetoothMIDI();return}if(k=='micro'){$('opts').hidden=true;micOn();return}if(k=='retry'){md.a=null;b.textContent='Hledám…';midiOn().then(conn);return}
+ if(k=='loop'&&cs)cs.loop=!cs.loop;else st[k]=!st[k];save();load();ui();opts();if(k=='acc'&&st.acc&&st.hand=='b')say('Doprovod hraje, když máš vybranou jen jednu ruku.',4000)};
+let wl=null;
+async function awake(){try{if(!wl||wl.released)wl=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!$('play').hidden||!$('free').hidden))awake()});
+function begin(m){audio();awake();run=m;$('play').classList.add('run');errs=0;pos=m=='time'?-(song.m||4):-1;beat=null;lastHit=performance.now();$('start').hidden=true;say('');size()}
+function stop(){if(md.o&&run)try{md.o.send([0xB1,123,0]);md.o.send([0xB2,123,0])}catch(e){}run=null;lp=null;fx=[];$('opts').hidden=true;bank();$('play').classList.remove('run');$('start').hidden=false;$('res').hidden=true;$('cnt').textContent='';keys={}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&run){load()}});
+const bps=()=>song.bpm/60*(lp?lp.v:st.speed);
+/* Čas cvičení se ukládá po dnech, bez dlouhých pauz */
+function bank(){if(played>=1){const d=day();st.days[d]=(st.days[d]||0)+Math.round(played);save()}played=0}
+function good(n){n.hit=1;n.ht=lastHit=performance.now();flash(n.m,'ok');if(!still)fx.push({m:n.m,l:n.l,t:n.ht,s:[...Array(7)].map((_,i)=>[(i-3)*.32+(i*37%10-5)*.02,.7+(i*53%10)/14])})}
+function miss(w){w.forEach(n=>{if(!n.bad){n.bad=1;const c=n.m%12;st.wrong[c]=(st.wrong[c]||0)+1}})}
+
+/* Společný vstup: displej, mikrofon i budoucí MIDI volají noteOn */
+function noteOn(m,src='midi',strong=true){
+ const loose=src=='mic'||src=='midi'&&st.hand!='b',same=n=>loose?(n.m-m)%12==0:n.m==m;
+ if(run=='wait'){const w=cur(),n=w.find(same);if(!w.length)return;
+  if(n){w.filter(x=>x.m==n.m).forEach(good);pos=Math.max(pos,n.t);say('')}
+  else if(strong){miss(w);const k=show(m,src);flash(k,'no');say('To bylo '+nm(m)+', hledej '+names(w))}
+  else return}
+ else if(run=='time'){const lat=src=='mic'?.08:0,w=.28;let best=null,bd=9;
+  for(const n of notes)if(!n.hit&&!n.miss&&same(n)){const d=(pos-n.t)/bps()-lat;if(Math.abs(d)<w&&Math.abs(d)<Math.abs(bd)){best=n;bd=d}}
+  if(best){notes.filter(x=>!x.hit&&x.m==best.m&&Math.abs(x.t-best.t)<.02).forEach(good);say(bd<-.13?'Trochu brzy':bd>.13?'Trochu pozdě':'Přesně',700)}else if(strong)flash(show(m,src),'no')}
+ else flash(show(m,src),'ok')}
+const show=(m,src)=>{if(src!='touch'){while(m<R.a)m+=12;while(m>R.b)m-=12}return m};
+const flash=(m,k)=>keys[m]={k,t:performance.now()};
+window.klavesy={noteOn:(m)=>noteOn(m,'midi',true)};
+
+function finish(){const demo=run=='demo',md2=md,mr=run;if(demo){load();return}
+ const ok=notes.filter(n=>n.hit&&!n.bad).length,q=ok/notes.length,s=q>=.9?3:q>=.7?2:1,w={},all={};
+ notes.forEach(n=>{all[n.part]=(all[n.part]||0)+1;if(!n.hit||n.bad){w[n.part]=(w[n.part]||0)+1;if(!n.hit){const c=n.m%12;st.wrong[c]=(st.wrong[c]||0)+1}}});
+ const E=st.err[song.id]??={};for(const p in all){const v=(w[p]||0)/all[p];E[p]=Math.round((E[p]==null?v:E[p]*.4+v*.6)*100)/100}
+ if(part<0&&!lp)st.stars[song.id]=Math.max(s,st.stars[song.id]||0);bank();save();
+ const pc=v=>Math.round(v*100)+' %';let won=false;
+ if(lp){let m;const k={...lp};
+  if(k.s=='wait'){if(q>=.9){k.s='time';m='Čistě. Teď v tempu '+pc(k.v)}else m='Ještě jednou v klidu'}
+  else if(q>=.9){if(k.v>=.99)won=true;else{k.v=Math.round(k.v*10+1)/10;m='Čistě. Zrychluju na '+pc(k.v)}}
+  else if(q<.5&&k.v>.5){k.v=Math.round(k.v*10-1)/10;m='Zpomalím na '+pc(k.v)}else m='Ještě jednou, '+pc(k.v);
+  if(!won){load();lp=k;begin(k.s);say(m,3500);return}}
+ run=null;lp=null;$('play').classList.remove('run');size();
+ const worst=Object.keys(w).sort((a,b)=>w[b]/all[b]-w[a]/all[a])[0],next=S.slice(S.indexOf(song)+1).find(x=>!st.hid[x.id]),b=[];
+ if(cs){const L=lesson();L.i=Math.max(L.i,cs.i+1);save();const x=L.s[cs.i+1];b.push(x?['Další krok: '+what(x),()=>goStep(cs.i+1)]:['Dokončit lekci',()=>goStep(L.s.length)])}
+ else{
+  if(part<0&&worst!=null&&s<3)b.push(['Procvičit část '+(+worst+1)+' ve smyčce',()=>{part=+worst;st.loop=true;save();load();ui()}]);
+  if(part>=0)b.push(['Zahrát celé',()=>{part=-1;st.loop=false;save();load();ui()}]);
+  if(mr=='wait'&&s==3&&part<0)b.push(['Zkusit v tempu',()=>{st.mode='time';save();load();ui()}]);
+  if(part<0&&s>1&&next)b.push(['Další: '+esc(next.t),()=>location.hash=next.id])}
+ b.push(['Hrát znovu',play]);
+ $('res').firstElementChild.innerHTML=stars(s,40)+`<h2>${won?'Zvládáš to v plném tempu':cs&&cs.i+1>=lesson().s.length?'Dnešní lekce je hotová':s==3?'Výborně':s==2?'Jde to':'První pokus je za tebou'}</h2><p>${ok} z ${notes.length} tónů ${mr=='wait'?'napoprvé':'ve správný čas'}.${md2.n?' Nejvyšší C pokračuje, nejnižší C hraje znovu.':''}</p>`+b.map((x,i)=>`<button class="${i?'':'main'}">${x[0]}</button>`).join('');
+ $('res').querySelectorAll('button').forEach((x,i)=>x.onclick=b[i][1]);$('res').hidden=false}
+
+/* ---------- Plátno ---------- */
+const side=matchMedia('(orientation:landscape) and (max-height:500px)');
+const cv=$('cv'),g=cv.getContext('2d');let W=0,H=0,T=0,Q=null,R={a:60,b:72,k:[]};
+function range(){const v=line().map(n=>n.m);let a=Math.min(...v),b=Math.max(...v);const wh=()=>{let c=0;for(let m=a;m<=b;m++)c+=!black(m);return c};
+ const min=side.matches||innerWidth>600?18:8;for(let i=0;wh()<min&&i<99;i++)if((i%2||a<=36)&&b<96||a<=24)b++;else a--;if(black(a))a--;if(black(b))b++;R={a,b};size()}
+function place(){const s=$('start'),b=side.matches?$('bar'):$('wrap');if(s.parentNode!=b)b.append(s)}
+side.addEventListener?.('change',()=>{place();if(song){range();ui()}});
+function size(){place();W=cv.clientWidth;H=cv.clientHeight;if(!W||!song)return;T=side.matches?0:$('hud').offsetHeight;Q=null;if(st.osn){const two=st.hand=='b',sp=side.matches?(two?(H>340?5.4:4.6):H>340?7.4:6.4):two?6:8;Q={y:T+(side.matches?6:8),sp,two,h:sp*(two?16.5:10.5)};T=Q.y+Q.h}$('play').style.setProperty('--T',T+'px');const d=Math.min(3,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+ const wh=[];for(let m=R.a;m<=R.b;m++)if(!black(m))wh.push(m);const w=W/wh.length;R.h=real()?side.matches?Math.max(66,H*.25):Math.max(110,H*.2):side.matches?Math.min(150,Math.max(100,H*.33)):Math.min(250,Math.max(92,H*.36));R.w=w;R.k={};
+ wh.forEach((m,i)=>{R.k[m]={x:i*w,w}});for(let m=R.a;m<=R.b;m++)if(black(m))R.k[m]={x:R.k[m-1].x+w*.69,w:w*.62,b:1}}
+const ro=new ResizeObserver(size);ro.observe(cv);
+function rr(x,y,w,h,r){g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)}
+function draw(now){const y0=H-R.h,ppb=Math.min(110,Math.max(56,(y0-T)/3.4));g.clearRect(0,0,W,H);const hs=new Set([...held].map(m=>show(m,'midi')));
+ for(const m in R.k){const k=R.k[m];if(k.b){g.fillStyle='#2b000a1f';g.fillRect(k.x,0,k.w,y0)}else if(m%12==0||m%12==5){g.fillStyle=m%12?'#ffffff1f':'#ffffff40';g.fillRect(k.x,0,1,y0)}}
+ for(let b=Math.ceil(pos);b<pos+y0/ppb;b++){g.fillStyle='#ffffff1a';g.fillRect(0,y0-(b-pos)*ppb,W,1)}
+ const nl=run=='demo'?[]:run=='time'?(f=>f?notes.filter(n=>!n.hit&&!n.miss&&Math.abs(n.t-f.t)<.02):[])(notes.find(n=>!n.hit&&!n.miss)):cur();g.textAlign='center';
+ for(const bl of[0,1])for(const n of notes){const k=R.k[n.m];if(!!k.b!=!!bl)continue;const h=n.d*ppb-4,y=y0-(n.t-pos)*ppb-h-2;if(y>y0||y+h<0)continue;
+  const w=Math.min(k.b?k.w:k.w-4,76),x=k.x+(k.w-w)/2;g.save();g.beginPath();g.rect(0,0,W,y0);g.clip();
+  const ag=n.ht?Math.max(0,Math.min(1,(now-n.ht)/450)):1;g.globalAlpha=(n.miss?.25:n.hit?1-.82*ag:1)*(y+h/2<T?.4:1);const q=Math.min(w/2,h/2,14),gr=g.createLinearGradient(x,y,x+w,y+h),C=n.hit&&ag<1?['#ffffff','#fff6cf','#ffffff']:nl.includes(n)?n.l?['#c9f3ff','#4fc8f5','#8fe0ff']:['#fff0a8','#ffd02e','#ffdf6b']:n.l?['#d3e6fff2','#8fb6f0d9','#b9d4ffe6']:k.b?['#ffc9c2f2','#ff9a91cc','#ffb3abe6']:['#fffffff2','#ffffffbf','#ffffffe0'];C.forEach((c,i)=>gr.addColorStop(i/2,c));g.fillStyle=gr;rr(x,y,w,h,q);g.fill();g.strokeStyle='#ffffffd9';g.lineWidth=1.2;rr(x+.6,y+.6,w-1.2,h-1.2,q);g.stroke();
+  g.fillStyle='#260a0d';const tx=st.pr&&n.f?String(n.f):nm(n.m),fs=Math.min(20,h*.95,tx.length>1?w*.68:w*.95);if(tx.length>1&&w<13&&h>22)keyTxt(g,n.m,x+w/2,Math.min(y+h-5,y0-4),w,11);else if(fs>=7){g.font=`700 ${fs}px Outfit,sans-serif`;g.fillText(tx,x+w/2,Math.min(h<fs*2?y+h/2+fs*.35:y+h-fs*.5,y0-5))}g.restore()}
+ g.fillStyle='#ffffffb3';g.fillRect(0,y0-1,W,2);
+ for(const n of acc){const k=R.k[n.m],y=y0-(n.t-pos)*ppb-n.d*ppb+2;if(!k||y>y0||y+n.d*ppb<T)continue;const w=Math.min(k.w-10,46);g.save();g.beginPath();g.rect(0,T,W,y0-T);g.clip();g.strokeStyle='#ffffff80';g.lineWidth=1.5;g.setLineDash([5,5]);rr(k.x+(k.w-w)/2,y,w,n.d*ppb-6,Math.min(w/2,12));g.stroke();g.restore()}
+ if(song.ch){const a=part<0?0:song.len[part][0],z=part<0?1e9:song.len[part][1];g.textAlign='right';for(const c of song.ch){if(c[0]<a||c[0]>=z)continue;const t=c[0]-a,on=t<=pos+.05&&pos<t+c[3];if(t+c[3]<=pos||t>pos+y0/ppb)continue;
+  const y=Math.min(y0-14,y0-(t-pos)*ppb-14);if(y<T+30)continue;g.font=(on?'700 28px':'600 20px')+' Outfit,sans-serif';const w=g.measureText(c[1]).width+22,h=on?38:30;g.fillStyle=on?'#ffd02ef2':'#260a0dcc';rr(W-w-8,y-h+9,w,h,h/2);g.fill();g.fillStyle=on?'#260a0d':'#fff';g.fillText(c[1],W-19,y)}g.textAlign='center'}
+ if(Q)staff(now,nl);
+ for(const bl of[0,1])for(const s in R.k){const m=+s,k=R.k[m];if(!!k.b!=!!bl)continue;const f=keys[m],a=f&&now-f.t<(f.k=='no'?380:240)?f.k:hs.has(m)?'ok':null,nx=nl.find(n=>n.m==m),t=nx&&(run!='time'||nx.t-pos<1);
+  const h=k.b?R.h*.6:R.h;g.fillStyle=a=='no'?'#d92a2f':t&&nx.l?'#4fc8f5':a=='ok'||t?'#ffd02e':k.b?'#260a0d':'#fffaf5';
+  if(k.b)rr(k.x,y0+2,k.w,h,[0,0,9,9]);else rr(k.x+1,y0+2,k.w-2,h-5,[0,0,12,12]);if(!a&&!t&&!k.b)g.globalAlpha=.9;g.fill();g.globalAlpha=1;if(k.b){g.fillStyle='#ffffff33';rr(k.x+3,y0+4,k.w-6,h-10,[2,2,7,7]);g.save();g.clip();g.fillRect(k.x+3,y0+4,Math.max(3,k.w*.22),h);g.restore()}
+  g.fillStyle=a=='no'||k.b&&!a&&!t?'#fff':'#260a0d';keyTxt(g,m,k.x+k.w/2,k.b?y0+h-7:R.h<92?H-11:H-16,k.w,k.b?14:18);
+  if(st.pr&&nx?.f&&t&&!a&&R.h>=92){const cy=k.b?y0+h-36:H-54;g.fillStyle='#260a0d';g.beginPath();g.arc(k.x+k.w/2,cy,Math.min(14,k.w/2-1),0,7);g.fill();g.fillStyle='#fff';g.font='600 16px Outfit,sans-serif';if(nx.f)g.fillText(nx.f,k.x+k.w/2,cy+6)}}}
+/* Záře a jiskry po trefeném tónu */
+function glow(now){const y0=H-R.h;fx=fx.filter(f=>now-f.t<520);for(const f of fx){const k=R.k[f.m];if(!k)continue;const p=Math.max(0,(now-f.t)/520),e=1-(1-p)**3,x=k.x+k.w/2,c=f.l?'143,224,255':'255,224,120';
+  const b=g.createLinearGradient(0,y0,0,y0-120);b.addColorStop(0,`rgba(${c},${.75*(1-p)})`);b.addColorStop(1,`rgba(${c},0)`);g.fillStyle=b;g.fillRect(k.x+2,y0-120,k.w-4,120);
+  g.strokeStyle=`rgba(${c},${.9*(1-p)})`;g.lineWidth=3*(1-p)+.5;g.beginPath();g.ellipse(x,y0,8+k.w*.75*e,4+16*e,0,Math.PI,2*Math.PI);g.stroke();
+  g.fillStyle=`rgba(255,255,255,${1-p})`;for(const[a,v]of f.s){const d=70*e*v;g.beginPath();g.arc(x+Math.sin(a)*d,y0-Math.cos(a)*d+26*p*p,2.4*(1-p)+.6,0,7);g.fill()}}}
+/* Notová osnova. Tvary klíčů: Noto Music, licence OFL */
+const CLEFG='M314 801Q300 854 291 906Q282 958 282 1012Q282 1059 288 1100Q295 1142 307 1177Q320 1217 341 1252Q362 1288 386 1311Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524 1156Q534 1106 534 1049Q534 978 515 908Q496 837 460 775Q423 713 372 666L407 498Q422 500 432 501Q442 502 447 502Q508 502 556 468Q604 433 632 377Q661 321 661 254Q661 177 622 116Q582 54 503 25Q508 8 532 -117Q538 -147 541 -164Q544 -182 545 -195Q546 -208 546 -225Q546 -275 522 -314Q497 -354 456 -376Q414 -398 363 -398Q311 -398 271 -378Q231 -359 208 -324Q185 -290 185 -245Q185 -197 212 -165Q238 -133 287 -133Q329 -133 356 -164Q382 -194 382 -236Q382 -272 357 -299Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472 -320Q511 -275 511 -205Q511 -188 507 -160Q503 -131 493 -91Q483 -51 478 -25Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96 184Q50 266 50 361Q50 451 91 530Q132 609 192 675Q253 741 314 801ZM341 826Q364 838 390 870Q416 903 440 945Q464 987 479 1030Q494 1072 494 1106Q494 1142 483 1163Q472 1184 445 1184Q421 1184 398 1162Q376 1140 358 1104Q341 1067 331 1022Q321 977 321 930Q321 898 328 872Q334 846 341 826ZM495 55Q593 97 593 227Q593 270 571 306Q549 341 512 362Q475 383 429 383ZM398 379Q371 373 347 354Q323 334 308 306Q294 279 294 248Q294 223 307 196Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 302 151Q271 176 254 212Q236 247 236 287Q236 330 254 370Q271 410 302 442Q334 474 374 490L345 641Q229 547 174 456Q120 366 120 277Q120 212 154 156Q188 100 247 66Q306 31 380 31Q400 31 420 35Q441 39 464 45Z',CLEF={G:new Path2D(CLEFG),F:new Path2D('M50 123Q216 231 288 301Q336 348 373 408Q410 469 432 536Q453 603 453 669Q453 728 435 774Q417 819 383 845Q349 871 302 871Q284 871 264 867Q245 863 224 855Q181 839 158 814Q135 788 135 765Q135 756 143 752Q151 748 158 748Q168 748 183 752Q190 754 196 755Q203 756 210 756Q248 756 272 734Q296 711 296 674Q296 638 266 612Q236 586 195 586Q146 586 111 617Q76 648 76 697Q76 756 109 802Q142 848 198 874Q255 900 324 900Q400 900 460 867Q520 834 556 776Q591 719 591 646Q591 551 538 464Q511 419 476 379Q442 339 389 298Q336 256 256 208Q176 160 57 101ZM687 809Q710 809 726 793Q742 777 742 754Q742 731 726 716Q710 700 687 700Q664 700 648 716Q632 731 632 754Q632 777 648 793Q664 809 687 809ZM687 589Q710 589 726 573Q742 557 742 534Q742 511 726 496Q710 480 687 480Q664 480 648 496Q632 511 632 534Q632 557 648 573Q664 589 687 589Z')};
+const DIA=[0,0,1,1,2,3,3,4,4,5,5,6],bars=()=>song.own||song.id.startsWith('eliska')?0:song.id=='oda'||song.id=='ovcaci'?4:LH[song.id]?.[0]||4;
+function staff(now,nl){const{y,sp,two,h}=Q,x0=side.matches&&run?62:10,x1=W-(side.matches&&run?mic?160:122:10),w=x1-x0,hx=x0+sp*7.5,px=Math.max(40,sp*6);
+ g.save();g.fillStyle='#fffaf5f2';rr(x0,y,w,h,16);g.fill();g.clip();const ink='#260a0d';
+ const sys=two?[['G',y+sp*7],['F',y+sp*13.700]]:[[st.hand=='l'?'F':'G',y+sp*7.200]];
+ for(const[c,b]of sys){g.strokeStyle='#260a0d88';g.lineWidth=1;for(let i=0;i<5;i++){g.beginPath();g.moveTo(x0+8,b-i*sp);g.lineTo(x1-8,b-i*sp);g.stroke()}
+  g.save();g.translate(x0+10,b);g.scale(sp/250,-sp/250);g.fillStyle=ink;g.fill(CLEF[c]);g.restore()}
+ g.save();g.beginPath();g.rect(hx-sp*2.4,y,x1-hx,h);g.clip();
+ const br=bars(),off=part<0?0:song.len[part][0];if(br)for(let t=Math.ceil((off+pos-1)/br)*br-off;t<=end&&(t-pos)*px<w;t+=br)for(const[,b]of sys){if(t<=0)continue;const x=hx+(t-pos)*px-sp*1.1;g.strokeStyle='#260a0d88';g.lineWidth=1.2;g.beginPath();g.moveTo(x,b);g.lineTo(x,b-4*sp);g.stroke()}
+ for(const n of notes){const x=hx+(n.t-pos)*px;if(x<hx-sp*4||x>x1+sp)continue;const[c,b]=n.l&&two?sys[1]:sys[0],k=DIA[n.m%12]+7*(Math.floor(n.m/12)-1),p=k-(c=='G'?30:18),ny=b-p*sp/2;
+  g.globalAlpha=n.hit||n.miss?.3:1;g.fillStyle=g.strokeStyle=nl.includes(n)?n.l?'#0b6fae':'#d0201f':ink;
+  g.lineWidth=1.2;for(let q=-2;q>=p;q-=2){g.beginPath();g.moveTo(x-sp,b-q*sp/2);g.lineTo(x+sp,b-q*sp/2);g.stroke()}for(let q=10;q<=p;q+=2){g.beginPath();g.moveTo(x-sp,b-q*sp/2);g.lineTo(x+sp,b-q*sp/2);g.stroke()}
+  g.beginPath();g.ellipse(x,ny,sp*.62,sp*.46,-.35,0,7);if(n.d>=2){g.lineWidth=sp*.22;g.stroke()}else g.fill();
+  if(n.d<4){const u=p<4,sx=x+(u?1:-1)*sp*.58,e=ny+(u?-1:1)*sp*3.1;g.lineWidth=1.5;g.beginPath();g.moveTo(sx,ny);g.lineTo(sx,e);g.stroke();if(n.d<1){g.lineWidth=2;g.beginPath();g.moveTo(sx,e);g.quadraticCurveTo(sx+sp*.9,e+(u?1:-1)*sp*.7,sx+sp*.7,e+(u?1:-1)*sp*1.6);g.stroke()}}
+  if(n.d==1.5||n.d==3){g.beginPath();g.arc(x+sp*1.15,ny-(p%2?0:sp*.3),sp*.17,0,7);g.fill()}
+  if(black(n.m)){g.font=`600 ${sp*2}px Outfit,sans-serif`;g.textAlign='center';g.fillText('♯',x-sp*1.35,ny+sp*.7)}}
+ g.restore();g.globalAlpha=1;g.restore();g.textAlign='center'}
+function step(now){requestAnimationFrame(step);const dt=Math.max(0,Math.min(.05,(now-lastT)/1000));lastT=now;
+ if(!$('play').hidden&&W&&R.k){
+  $('pg').style.transform=`scaleX(${run?Math.max(0,Math.min(1,pos/end)):0})`;
+  if(run){const was=pos;pos+=dt*bps();if(run!='demo'&&now-lastHit<15000)played+=dt;
+   if(run=='wait'){const w=cur()[0];if(w)pos=Math.min(pos,w.t)}
+   if(run=='demo')for(const n of notes)if(n.t>was&&n.t<=pos||n.t==0&&was<0&&pos>=0){if(!n.hit){n.hit=1;sound(n.m,n.d/bps()*.85);flash(n.m,'ok')}}
+   if((run=='demo'||run=='time'&&!mic)&&bk.length)while(bi<bk.length&&bk[bi][0]<=pos){const n=bk[bi++];soft(n[1],n[2]/bps()*.9,n[3])}
+   if(run!='demo'&&acc.length){const w=run=='wait'?cur()[0]:null;for(const n of acc)if(!n.hit&&n.t<=pos&&!(w&&w.t<=n.t+.01)){n.hit=1;sound(n.m,n.d/bps()*.85);flash(n.m,'ok')}}
+   if(run=='time'){const b=Math.floor(pos);if(b!=beat){beat=b;if(!mic)tick(b%(song.m||4)==0);$('cnt').textContent=b<0?-b:''}
+    for(const n of notes)if(!n.hit&&!n.miss&&(pos-n.t)/bps()>.4)n.miss=1}
+   if(pos>=end+(run=='time'?.8:.1))finish()}
+  draw(now);glow(now)}}
+
+/* Dotyk a počítačová klávesnice */
+const at=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top-(H-R.h);if(y<0)return;let w;for(const s in R.k){const k=R.k[s];if(x>=k.x&&x<k.x+k.w){if(k.b){if(y<R.h*.6)return+s}else w=+s}}return w};
+cv.addEventListener('pointerdown',e=>{const m=at(e);if(m==null)return;e.preventDefault();sound(m,.5);noteOn(m,'touch')});
+const PCK={a:60,w:61,s:62,e:63,d:64,f:65,t:66,g:67,z:68,y:68,h:69,u:70,j:71,k:72,o:73,l:74,p:75};
+addEventListener('keydown',e=>{const m=PCK[e.key];if($('play').hidden||m==null||e.repeat||e.metaKey||e.ctrlKey)return;sound(m,.5);noteOn(m,'touch')});
+pic();route();requestAnimationFrame(step);
+if(famC){const v=famC.v;famLoad(famC.c).then(()=>{if(famC.v!=v&&!$('home').hidden)home()}).catch(e=>{if(e=='kod'){$('fam-in').hidden=false;$('fam-ok').hidden=true;$('fam-m').textContent='Kód se změnil, zadej nový.'}})}
+}
+</script>
+</body>
+</html>
