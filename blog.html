@@ -1,349 +1,87 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog | MOMENTly – Inspirace a styl</title>
-    <meta name="description" content="Tipy pro fotografy i klienty. Jak najít svůj styl, jak vybrat fotografa, co je AI matching a proč na stylu záleží.">
-    <link rel="canonical" href="https://momently.cz/blog">
-    <meta name="theme-color" content="#7C9380">
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --linen: #EAE3D3; --linen-light: #F6F2E8; --linen-dark: #D8CDB6;
-            --sage: #7C9380; --sage-dark: #3D5443; --sage-mist: #D8E0D0;
-            --text: #2A2820; --text-mid: #6B6458; --text-light: #9B9488; --white: #FDFAF4;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { background-color: var(--linen-light); font-family: 'Figtree', sans-serif; color: var(--text); overflow-x: hidden; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog | MOMENTly – Inspirace a styl</title>
+<meta name="description" content="Tipy pro fotografy i klienty. Jak najít svůj styl, jak vybrat fotografa a proč na stylu záleží.">
+<link rel="canonical" href="https://momently.cz/blog">
 
-        nav { display: flex; justify-content: space-between; align-items: center; padding: 32px 6%; position: fixed; width: 100%; box-sizing: border-box; z-index: 1000; transition: all 0.4s ease; }
-        nav.scrolled { background: rgba(246,242,232,0.94); backdrop-filter: blur(16px); padding: 18px 6%; border-bottom: 1px solid rgba(216,205,182,0.6); }
-        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-        .logo img { height: 44px; width: auto; }
-        .logo-text { font-family: 'Newsreader', serif; font-size: 1.35rem; font-weight: 400; color: var(--text); letter-spacing: -0.3px; }
-        .logo-text em { font-style: italic; color: var(--sage-dark); }
-        .nav-links { display: flex; gap: 28px; list-style: none; }
-        .nav-links a { text-decoration: none; color: var(--text-mid); font-size: 0.88rem; font-weight: 400; transition: color 0.2s; }
-        .nav-links a:hover, .nav-links a.active { color: var(--sage-dark); }
-        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 5px; }
-        .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
-        .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-        .hamburger.open span:nth-child(2) { opacity: 0; }
-        .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-        .mobile-menu { display: none; position: fixed; inset: 0; background: var(--linen-light); z-index: 999; flex-direction: column; justify-content: center; align-items: center; gap: 36px; }
-        .mobile-menu.open { display: flex; }
-        .mobile-menu a { font-family: 'Newsreader', serif; font-size: 2rem; font-weight: 300; color: var(--text); text-decoration: none; transition: color 0.2s; }
-        .mobile-menu a:hover { color: var(--sage-dark); }
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MOMENTly">
+<meta property="og:title" content="Blog | MOMENTly – Inspirace a styl">
+<meta property="og:description" content="Tipy pro fotografy i klienty. Jak najít svůj styl, jak vybrat fotografa a proč na stylu záleží.">
+<meta property="og:url" content="https://momently.cz/blog">
+<meta property="og:image" content="https://momently.cz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3D5443">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static.css">
 
-        /* PAGE HERO */
-        .page-hero { padding: 160px 6% 80px; text-align: center; position: relative; overflow: hidden; }
-        .page-hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(124,147,128,0.12) 0%, transparent 65%); z-index: 0; }
-        .page-hero-content { position: relative; z-index: 2; }
-        .eyebrow { font-size: 0.7rem; font-weight: 500; letter-spacing: 3.5px; text-transform: uppercase; color: var(--sage); margin-bottom: 22px; opacity: 0; animation: fadeUp 0.7s ease forwards 0.1s; }
-        h1 { font-family: 'Newsreader', serif; font-size: clamp(3rem, 7vw, 5rem); line-height: 1.07; font-weight: 300; letter-spacing: -2px; color: var(--text); margin-bottom: 20px; opacity: 0; animation: fadeUp 0.9s ease forwards 0.25s; }
-        h1 em { font-style: italic; color: var(--sage-dark); font-weight: 300; }
-        .hero-subtitle { font-size: 1.05rem; line-height: 1.7; color: var(--text-mid); font-weight: 300; max-width: 500px; margin: 0 auto; opacity: 0; animation: fadeUp 0.9s ease forwards 0.4s; }
-
-        /* BLOG GRID */
-        .blog-section { padding: 60px 6% 100px; }
-        .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 28px; max-width: 1200px; margin: 0 auto; }
-        .blog-card { background: var(--white); border: 1px solid var(--linen-dark); border-radius: 16px; overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
-        .blog-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(42,40,32,0.1); }
-        .blog-card-img { height: 220px; background: var(--linen); position: relative; overflow: hidden; }
-        .blog-card-img-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
-        .blog-card-img-num { font-family: 'Newsreader', serif; font-size: 5rem; font-weight: 300; font-style: italic; color: var(--linen-dark); }
-        .blog-card-body { padding: 28px 26px 32px; flex: 1; display: flex; flex-direction: column; }
-        .blog-tag { font-size: 0.65rem; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: var(--sage); margin-bottom: 12px; }
-        .blog-card-body h2 { font-family: 'Newsreader', serif; font-size: 1.4rem; font-weight: 400; color: var(--text); line-height: 1.3; margin-bottom: 12px; }
-        .blog-card-body p { font-size: 0.88rem; line-height: 1.65; color: var(--text-mid); font-weight: 300; flex: 1; }
-        .blog-card-footer { margin-top: 20px; display: flex; align-items: center; gap: 8px; }
-        .read-more { font-size: 0.82rem; font-weight: 500; color: var(--sage-dark); }
-        .read-arrow { font-size: 0.9rem; color: var(--sage); transition: transform 0.2s; }
-        .blog-card:hover .read-arrow { transform: translateX(4px); }
-
-        footer { background: var(--text); color: var(--text-light); padding: 60px 6% 40px; }
-        .footer-inner { max-width: 1200px; margin: 0 auto; }
-        .footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; margin-bottom: 48px; flex-wrap: wrap; }
-        .footer-brand .logo-text { color: var(--linen-light); }
-        .footer-brand .logo-text em { color: var(--sage); }
-        .footer-brand p { margin-top: 12px; font-size: 0.85rem; color: var(--text-light); max-width: 240px; line-height: 1.6; }
-        .footer-links h4 { font-size: 0.7rem; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-light); margin-bottom: 16px; }
-        .footer-links ul { list-style: none; }
-        .footer-links li { margin-bottom: 10px; }
-        .footer-links a { text-decoration: none; color: rgba(253,250,244,0.65); font-size: 0.88rem; transition: color 0.2s; }
-        .footer-links a:hover { color: var(--linen-light); }
-        .footer-bottom { border-top: 1px solid rgba(253,250,244,0.08); padding-top: 28px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-        .footer-bottom p { font-size: 0.8rem; }
-
-        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
-        .reveal.visible { opacity: 1; transform: none; }
-
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
-            .hamburger { display: flex; }
-            .blog-grid { grid-template-columns: 1fr; }
-            .footer-top { flex-direction: column; }
-        }
-    </style>
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="f856d13e-8d20-4abc-b4cc-339a3f9d7a20" data-domains="momently.cz" data-exclude-search="true"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f856d13e-8d20-4abc-b4cc-339a3f9d7a20" data-domains="momently.cz" data-exclude-search="true"></script>
 </head>
 <body>
-<nav id="main-nav">
-    <a href="/" class="logo">
-        <img src="moment-logo.png" alt="MOMENTly logo">
-    </a>
-    <ul class="nav-links">
-        <li><a href="/">Najít fotografa</a></li>
-        <li><a href="o-aplikaci.html">Jak to funguje</a></li>
-        <li><a href="fotografove.html">Pro fotografy</a></li>
-        <li><a href="kameramani.html">Pro kameramany</a></li>
-        <li><a href="blog.html" class="active">Blog</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
-    </ul>
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
+<header class="site-header">
+  <nav class="site-nav glass" aria-label="Hlavní">
+    <a class="site-logo" href="/">MOMENT<em>ly</em></a>
+    <div class="site-links"><a href="/">Katalog</a><a href="/map">Mapa</a><a href="/swipe">Swipe</a><a href="/photomatch">PhotoMatch</a><a href="/jak-to-funguje.html">Jak to funguje</a></div>
+    <div class="site-actions"><a class="plain" href="/login">Přihlásit se</a><a class="btn" href="/register">Registrace</a></div>
+    <button class="site-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-</nav>
-
-<div class="mobile-menu" id="mobile-menu">
-    <a href="/">Najít fotografa</a>
-    <a href="o-aplikaci.html">Jak to funguje</a>
-    <a href="fotografove.html">Pro fotografy</a>
-    <a href="kameramani.html">Pro kameramany</a>
-    <a href="blog.html">Blog</a>
-    <a href="faq.html">FAQ</a>
-    <a href="kontakt.html">Kontakt</a>
-</div>
-
-<section class="page-hero">
-    <div class="page-hero-bg"></div>
-    <div class="page-hero-content">
-        <p class="eyebrow">MOMENTly blog</p>
-        <h1>Inspirace a <em>styl.</em></h1>
-        <p class="hero-subtitle">Tipy pro fotografy i klienty. Jak najít svůj styl, jak vybrat správného fotografa, a proč na vizuálním rukopisu záleží.</p>
-    </div>
+  </nav>
+  <div class="site-menu glass" id="site-menu">
+    <a href="/">Katalog</a>
+    <a href="/map">Mapa</a>
+    <a href="/swipe">Swipe</a>
+    <a href="/photomatch">PhotoMatch</a>
+    <a href="/jak-to-funguje.html">Jak to funguje</a>
+    <a href="/fotografove.html">Pro fotografy</a>
+    <a href="/kameramani.html">Pro kameramany</a>
+    <a href="/blog.html" aria-current="page">Blog</a>
+    <a href="/faq.html">FAQ</a>
+    <a href="/kontakt.html">Kontakt</a>
+    <a href="/login">Přihlásit se</a>
+    <a class="btn" href="/register">Registrace</a>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <p class="eyebrow">MOMENTly blog</p>
+  <h1>Inspirace a <em>styl</em></h1>
+  <p class="lead">Tipy pro fotografy i klienty. Jak najít svůj styl, jak vybrat správného fotografa a proč na vizuálním rukopisu záleží.</p>
 </section>
-
-<section class="blog-section">
-    <div class="blog-grid">
-        <a href="blog-ai-styl.html" class="blog-card reveal">
-            <div class="blog-card-img">
-                <div class="blog-card-img-placeholder">
-                    <span class="blog-card-img-num">01</span>
-                </div>
-            </div>
-            <div class="blog-card-body">
-                <p class="blog-tag">AI & Styl</p>
-                <h2>Jak AI rozumí vašemu vizuálnímu stylu</h2>
-                <p>Proč nestačí klíčová slova a jak počítač "vidí" světlo, barvu a náladu fotografie.</p>
-                <div class="blog-card-footer">
-                    <span class="read-more">Číst článek</span>
-                    <span class="read-arrow">→</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="blog-svetlo.html" class="blog-card reveal">
-            <div class="blog-card-img">
-                <div class="blog-card-img-placeholder">
-                    <span class="blog-card-img-num">02</span>
-                </div>
-            </div>
-            <div class="blog-card-body">
-                <p class="blog-tag">Fotografická technika</p>
-                <h2>Světlo, které dělá fotografii fotografií</h2>
-                <p>Zlatá hodinka, okno vs. studio, diffúzní světlo. Proč je světlo důležitější než drahý foťák.</p>
-                <div class="blog-card-footer">
-                    <span class="read-more">Číst článek</span>
-                    <span class="read-arrow">→</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="blog-nova-era.html" class="blog-card reveal">
-            <div class="blog-card-img">
-                <div class="blog-card-img-placeholder">
-                    <span class="blog-card-img-num">03</span>
-                </div>
-            </div>
-            <div class="blog-card-body">
-                <p class="blog-tag">Nový přístup</p>
-                <h2>Nová éra hledání fotografa</h2>
-                <p>Konec scrollování desítek Instagramů. Jak AI matching mění způsob, jakým lidé nacházejí svého fotografa.</p>
-                <div class="blog-card-footer">
-                    <span class="read-more">Číst článek</span>
-                    <span class="read-arrow">→</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="blog-barvy.html" class="blog-card reveal">
-            <div class="blog-card-img">
-                <div class="blog-card-img-placeholder">
-                    <span class="blog-card-img-num">04</span>
-                </div>
-            </div>
-            <div class="blog-card-body">
-                <p class="blog-tag">Styl & Estetika</p>
-                <h2>Barvy jako vizuální podpis</h2>
-                <p>Teplá béžová, studená modrá nebo desaturovaný film? Jak barevná paleta definuje váš styl.</p>
-                <div class="blog-card-footer">
-                    <span class="read-more">Číst článek</span>
-                    <span class="read-arrow">→</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="blog-portfolio.html" class="blog-card reveal">
-            <div class="blog-card-img">
-                <div class="blog-card-img-placeholder">
-                    <span class="blog-card-img-num">05</span>
-                </div>
-            </div>
-            <div class="blog-card-body">
-                <p class="blog-tag">Pro fotografy</p>
-                <h2>Portfolio, které přitahuje správné klienty</h2>
-                <p>Které fotky vybrat, kolik jich mít, a proč méně je někdy opravdu více.</p>
-                <div class="blog-card-footer">
-                    <span class="read-more">Číst článek</span>
-                    <span class="read-arrow">→</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="blog-pribehy.html" class="blog-card reveal">
-            <div class="blog-card-img">
-                <div class="blog-card-img-placeholder">
-                    <span class="blog-card-img-num">06</span>
-                </div>
-            </div>
-            <div class="blog-card-body">
-                <p class="blog-tag">Příběhy</p>
-                <h2>Příběhy, které stojí za zachycení</h2>
-                <p>Rozhovory s fotografy a jejich klienty. Jak vznikají nezapomenutelné snímky a co za nimi stojí.</p>
-                <div class="blog-card-footer">
-                    <span class="read-more">Číst článek</span>
-                    <span class="read-arrow">→</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="blog-svatebni-fotograf.html" class="blog-card reveal">
-            <div class="blog-card-img">
-                <div class="blog-card-img-placeholder">
-                    <span class="blog-card-img-num">07</span>
-                </div>
-            </div>
-            <div class="blog-card-body">
-                <p class="blog-tag">Průvodce</p>
-                <h2>Jak vybrat svatebního fotografa</h2>
-                <p>Na co se ptát, co zkontrolovat a proč styl důležitější než recenze.</p>
-                <div class="blog-card-footer">
-                    <span class="read-more">Číst článek</span>
-                    <span class="read-arrow">→</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="blog-cena-fotografa.html" class="blog-card reveal">
-            <div class="blog-card-img">
-                <div class="blog-card-img-placeholder">
-                    <span class="blog-card-img-num">08</span>
-                </div>
-            </div>
-            <div class="blog-card-body">
-                <p class="blog-tag">Pro klienty</p>
-                <h2>Kolik stojí dobrý fotograf?</h2>
-                <p>Rozpis cen a co za ně dostanete. Proč nejlevnější volba bývá ta nejdražší.</p>
-                <div class="blog-card-footer">
-                    <span class="read-more">Číst článek</span>
-                    <span class="read-arrow">→</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="blog-ai-fotografie.html" class="blog-card reveal">
-            <div class="blog-card-img">
-                <div class="blog-card-img-placeholder">
-                    <span class="blog-card-img-num">09</span>
-                </div>
-            </div>
-            <div class="blog-card-body">
-                <p class="blog-tag">Budoucnost</p>
-                <h2>AI a fotografie: hrozba nebo nástroj?</h2>
-                <p>Jak AI mění fotografický průmysl a proč lidský styl a rukopis zůstávají nenahraditelné.</p>
-                <div class="blog-card-footer">
-                    <span class="read-more">Číst článek</span>
-                    <span class="read-arrow">→</span>
-                </div>
-            </div>
-        </a>
-    </div>
+<section class="section blog-grid">
+  <a href="/blog-ai-styl.html" class="blog-card glass"><span class="tag">AI &amp; Styl</span><h2>Jak AI pozná tvůj styl</h2><p>Proč nestačí klíčová slova a jak počítač „vidí“ světlo, barvu a náladu fotografie.</p><span class="meta">Číst článek →</span></a>
+  <a href="/blog-svetlo.html" class="blog-card glass"><span class="tag">Fotografická technika</span><h2>Světlo, které dělá fotografii fotografií</h2><p>Zlatá hodinka, okno vs. studio, měkké světlo. Proč je světlo důležitější než drahý foťák.</p><span class="meta">Číst článek →</span></a>
+  <a href="/blog-nova-era.html" class="blog-card glass"><span class="tag">Nový přístup</span><h2>Nová éra hledání fotografa</h2><p>Konec scrollování desítek Instagramů. Jak hledání podle stylu mění cestu ke správnému fotografovi.</p><span class="meta">Číst článek →</span></a>
+  <a href="/blog-barvy.html" class="blog-card glass"><span class="tag">Styl &amp; Estetika</span><h2>Barvy jako vizuální podpis</h2><p>Teplá béžová, studená modrá, nebo tlumený film? Jak barevná paleta určuje tvůj styl.</p><span class="meta">Číst článek →</span></a>
+  <a href="/blog-portfolio.html" class="blog-card glass"><span class="tag">Pro fotografy</span><h2>Portfolio, které přitahuje správné klienty</h2><p>Které fotky vybrat, kolik jich mít a proč je méně někdy opravdu více.</p><span class="meta">Číst článek →</span></a>
+  <a href="/blog-pribehy.html" class="blog-card glass"><span class="tag">Příběhy</span><h2>MOMENTly v praxi</h2><p>Tři pohledy na to, co se změní, když tě klienti hledají podle stylu.</p><span class="meta">Číst článek →</span></a>
+  <a href="/blog-svatebni-fotograf.html" class="blog-card glass"><span class="tag">Průvodce</span><h2>Jak vybrat svatebního fotografa</h2><p>Na co se ptát, co zkontrolovat a proč je styl důležitější než recenze.</p><span class="meta">Číst článek →</span></a>
+  <a href="/blog-cena-fotografa.html" class="blog-card glass"><span class="tag">Pro klienty</span><h2>Kolik stojí dobrý fotograf?</h2><p>Přehled cen a co za ně dostaneš. Proč nejlevnější volba bývá ta nejdražší.</p><span class="meta">Číst článek →</span></a>
+  <a href="/blog-ai-fotografie.html" class="blog-card glass"><span class="tag">Budoucnost</span><h2>AI a fotografie: hrozba, nebo nástroj?</h2><p>Jak AI mění fotografický průmysl a proč lidský rukopis zůstává nenahraditelný.</p><span class="meta">Číst článek →</span></a>
 </section>
-
-<footer>
-    <div class="footer-inner">
-        <div class="footer-top">
-            <div class="footer-brand">
-                <span class="logo-text">MOMENT<em>ly</em></span>
-                <p>Propojujeme tvůrce s klienty pomocí AI stylu. CZ & SK.</p>
-            </div>
-            <div class="footer-links">
-                <h4>Tvůrci</h4>
-                <ul>
-                    <li><a href="fotografove.html">Pro fotografy</a></li>
-                    <li><a href="kameramani.html">Pro kameramany</a></li>
-                </ul>
-            </div>
-            <div class="footer-links">
-                <h4>Informace</h4>
-                <ul>
-                    <li><a href="blog.html">Blog</a></li>
-                    <li><a href="faq.html">FAQ</a></li>
-                    <li><a href="kontakt.html">Kontakt</a></li>
-                </ul>
-            </div>
-            <div class="footer-links">
-                <h4>Právní</h4>
-                <ul>
-                    <li><a href="/terms?tab=privacy">Ochrana soukromí</a></li>
-                    <li><a href="/terms">Podmínky použití</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>© 2026 MOMENTly · Provozovatel: Tomáš Prudík, IČO 19836759, Radomská 469/1, 181 00 Praha 8 – Bohnice · fyzická osoba zapsaná v živnostenském rejstříku</p>
-            <p>Vytvořeno s láskou v Česku 🇨🇿</p>
-        </div>
-    </div>
+</main>
+<footer class="site-footer">
+  <div class="top">
+    <a class="brand" href="/">MOMENT<em>ly</em></a>
+    <div class="links"><a href="/jak-to-funguje.html">Jak to funguje</a><a href="/fotografove.html">Pro fotografy</a><a href="/kameramani.html">Pro kameramany</a><a href="/blog.html">Blog</a><a href="/faq.html">FAQ</a><a href="/kontakt.html">Kontakt</a><a href="/terms">Podmínky</a><a href="/terms?tab=privacy">Ochrana soukromí</a></div>
+  </div>
+  <p class="operator">© 2026 MOMENTly. Provozovatel: Tomáš Prudík, IČO 19836759, Radomská 469/1, 181 00 Praha 8 – Bohnice · fyzická osoba podnikající, zapsaná v živnostenském rejstříku</p>
 </footer>
-
 <script>
-    const nav = document.getElementById('main-nav');
-    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
-
-    const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobile-menu');
-    hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('open');
-        mobileMenu.classList.toggle('open');
-        document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  (function () {
+    var b = document.querySelector('.site-burger'), m = document.getElementById('site-menu');
+    b.addEventListener('click', function () {
+      var open = m.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-        hamburger.classList.remove('open');
-        mobileMenu.classList.remove('open');
-        document.body.style.overflow = '';
-    }));
-
-    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  })();
 </script>
 </body>
 </html>

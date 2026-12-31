@@ -1,184 +1,85 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kontakt | MOMENTly</title>
-    <meta name="description" content="Napište nám. Odpovíme do 24 hodin.">
-    <link rel="canonical" href="https://momently.cz/kontakt">
-    <meta name="theme-color" content="#7C9380">
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --linen: #EAE3D3; --linen-light: #F6F2E8; --linen-dark: #D8CDB6;
-            --sage: #7C9380; --sage-dark: #3D5443; --sage-mist: #D8E0D0;
-            --text: #2A2820; --text-mid: #6B6458; --text-light: #9B9488; --white: #FDFAF4;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { background-color: var(--linen-light); font-family: 'Figtree', sans-serif; color: var(--text); overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt | MOMENTly</title>
+<meta name="description" content="Máš otázku, nápad nebo zpětnou vazbu? Napiš nám na info@momently.cz. Obvykle odpovíme do 24 hodin.">
+<link rel="canonical" href="https://momently.cz/kontakt">
 
-        nav { display: flex; justify-content: space-between; align-items: center; padding: 32px 6%; position: fixed; width: 100%; box-sizing: border-box; z-index: 1000; transition: all 0.4s ease; }
-        nav.scrolled { background: rgba(246,242,232,0.94); backdrop-filter: blur(16px); padding: 18px 6%; border-bottom: 1px solid rgba(216,205,182,0.6); }
-        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-        .logo img { height: 44px; width: auto; }
-        .logo-text { font-family: 'Newsreader', serif; font-size: 1.35rem; font-weight: 400; color: var(--text); letter-spacing: -0.3px; }
-        .logo-text em { font-style: italic; color: var(--sage-dark); }
-        .nav-links { display: flex; gap: 28px; list-style: none; }
-        .nav-links a { text-decoration: none; color: var(--text-mid); font-size: 0.88rem; font-weight: 400; transition: color 0.2s; }
-        .nav-links a:hover, .nav-links a.active { color: var(--sage-dark); }
-        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 5px; }
-        .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
-        .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-        .hamburger.open span:nth-child(2) { opacity: 0; }
-        .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-        .mobile-menu { display: none; position: fixed; inset: 0; background: var(--linen-light); z-index: 999; flex-direction: column; justify-content: center; align-items: center; gap: 36px; }
-        .mobile-menu.open { display: flex; }
-        .mobile-menu a { font-family: 'Newsreader', serif; font-size: 2rem; font-weight: 300; color: var(--text); text-decoration: none; transition: color 0.2s; }
-        .mobile-menu a:hover { color: var(--sage-dark); }
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MOMENTly">
+<meta property="og:title" content="Kontakt | MOMENTly">
+<meta property="og:description" content="Máš otázku, nápad nebo zpětnou vazbu? Napiš nám na info@momently.cz. Obvykle odpovíme do 24 hodin.">
+<meta property="og:url" content="https://momently.cz/kontakt">
+<meta property="og:image" content="https://momently.cz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3D5443">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static.css">
 
-        /* MAIN */
-        main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 120px 6% 80px; }
-        .contact-inner { text-align: center; max-width: 560px; }
-        .eyebrow { font-size: 0.7rem; font-weight: 500; letter-spacing: 3.5px; text-transform: uppercase; color: var(--sage); margin-bottom: 24px; opacity: 0; animation: fadeUp 0.7s ease forwards 0.1s; }
-        h1 { font-family: 'Newsreader', serif; font-size: clamp(3rem, 7vw, 5rem); line-height: 1.07; font-weight: 300; letter-spacing: -2px; color: var(--text); margin-bottom: 24px; opacity: 0; animation: fadeUp 0.9s ease forwards 0.25s; }
-        h1 em { font-style: italic; color: var(--sage-dark); font-weight: 300; }
-        .contact-desc { font-size: 1.05rem; line-height: 1.7; color: var(--text-mid); font-weight: 300; margin-bottom: 48px; opacity: 0; animation: fadeUp 0.9s ease forwards 0.4s; }
-
-        .contact-card { background: var(--white); border: 1px solid var(--linen-dark); border-radius: 20px; padding: 48px; opacity: 0; animation: fadeUp 0.9s ease forwards 0.55s; }
-        .contact-email-label { font-size: 0.68rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--text-light); margin-bottom: 12px; }
-        .contact-email { font-family: 'Newsreader', serif; font-size: 1.6rem; font-weight: 300; color: var(--sage-dark); text-decoration: none; transition: color 0.2s; display: block; margin-bottom: 32px; }
-        .contact-email:hover { color: var(--sage); }
-        .contact-divider { height: 1px; background: var(--linen-dark); margin-bottom: 28px; }
-        .contact-note { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; }
-
-        footer { background: var(--text); color: var(--text-light); padding: 60px 6% 40px; }
-        .footer-inner { max-width: 1200px; margin: 0 auto; }
-        .footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; margin-bottom: 48px; flex-wrap: wrap; }
-        .footer-brand .logo-text { color: var(--linen-light); }
-        .footer-brand .logo-text em { color: var(--sage); }
-        .footer-brand p { margin-top: 12px; font-size: 0.85rem; color: var(--text-light); max-width: 240px; line-height: 1.6; }
-        .footer-links h4 { font-size: 0.7rem; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-light); margin-bottom: 16px; }
-        .footer-links ul { list-style: none; }
-        .footer-links li { margin-bottom: 10px; }
-        .footer-links a { text-decoration: none; color: rgba(253,250,244,0.65); font-size: 0.88rem; transition: color 0.2s; }
-        .footer-links a:hover { color: var(--linen-light); }
-        .footer-bottom { border-top: 1px solid rgba(253,250,244,0.08); padding-top: 28px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-        .footer-bottom p { font-size: 0.8rem; }
-
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
-            .hamburger { display: flex; }
-            .contact-card { padding: 32px 24px; }
-            .footer-top { flex-direction: column; }
-        }
-    </style>
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="f856d13e-8d20-4abc-b4cc-339a3f9d7a20" data-domains="momently.cz" data-exclude-search="true"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f856d13e-8d20-4abc-b4cc-339a3f9d7a20" data-domains="momently.cz" data-exclude-search="true"></script>
 </head>
 <body>
-<nav id="main-nav">
-    <a href="/" class="logo">
-        <img src="moment-logo.png" alt="MOMENTly logo">
-    </a>
-    <ul class="nav-links">
-        <li><a href="/">Najít fotografa</a></li>
-        <li><a href="o-aplikaci.html">Jak to funguje</a></li>
-        <li><a href="fotografove.html">Pro fotografy</a></li>
-        <li><a href="kameramani.html">Pro kameramany</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="kontakt.html" class="active">Kontakt</a></li>
-    </ul>
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
+<header class="site-header">
+  <nav class="site-nav glass" aria-label="Hlavní">
+    <a class="site-logo" href="/">MOMENT<em>ly</em></a>
+    <div class="site-links"><a href="/">Katalog</a><a href="/map">Mapa</a><a href="/swipe">Swipe</a><a href="/photomatch">PhotoMatch</a><a href="/jak-to-funguje.html">Jak to funguje</a></div>
+    <div class="site-actions"><a class="plain" href="/login">Přihlásit se</a><a class="btn" href="/register">Registrace</a></div>
+    <button class="site-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-</nav>
-
-<div class="mobile-menu" id="mobile-menu">
-    <a href="/">Najít fotografa</a>
-    <a href="o-aplikaci.html">Jak to funguje</a>
-    <a href="fotografove.html">Pro fotografy</a>
-    <a href="kameramani.html">Pro kameramany</a>
-    <a href="blog.html">Blog</a>
-    <a href="faq.html">FAQ</a>
-    <a href="kontakt.html">Kontakt</a>
-</div>
-
+  </nav>
+  <div class="site-menu glass" id="site-menu">
+    <a href="/">Katalog</a>
+    <a href="/map">Mapa</a>
+    <a href="/swipe">Swipe</a>
+    <a href="/photomatch">PhotoMatch</a>
+    <a href="/jak-to-funguje.html">Jak to funguje</a>
+    <a href="/fotografove.html">Pro fotografy</a>
+    <a href="/kameramani.html">Pro kameramany</a>
+    <a href="/blog.html">Blog</a>
+    <a href="/faq.html">FAQ</a>
+    <a href="/kontakt.html" aria-current="page">Kontakt</a>
+    <a href="/login">Přihlásit se</a>
+    <a class="btn" href="/register">Registrace</a>
+  </div>
+</header>
 <main>
-    <div class="contact-inner">
-        <p class="eyebrow">Kontakt</p>
-        <h1>Napište <em>nám.</em></h1>
-        <p class="contact-desc">Máte otázku, nápad nebo zpětnou vazbu? Rádi vám odpovíme. Obvykle do 24 hodin.</p>
-
-        <div class="contact-card">
-            <p class="contact-email-label">E-mail</p>
-            <a href="mailto:info@momently.cz" class="contact-email">info@momently.cz</a>
-            <div class="contact-divider"></div>
-            <p class="contact-note">Jsme malý tým se srdcem v Česku. Každou zprávu čteme osobně a odpovídáme upřímně.</p>
-            <div class="contact-divider" style="margin-top:22px"></div>
-            <p class="contact-email-label">Provozovatel</p>
-            <p class="contact-note">Tomáš Prudík<br>IČO 19836759<br>Radomská 469/1, 181 00 Praha 8 – Bohnice<br>Fyzická osoba zapsaná v živnostenském rejstříku</p>
-        </div>
-    </div>
+<section class="hero">
+  <p class="eyebrow">Kontakt</p>
+  <h1>Napiš <em>nám</em></h1>
+  <p class="lead">Máš otázku, nápad nebo zpětnou vazbu? Rádi ti odpovíme, obvykle do 24 hodin.</p>
+</section>
+<section class="section narrow panel glass">
+  <p class="eyebrow">E-mail</p>
+  <p><a href="mailto:info@momently.cz" class="serif contact-email">info@momently.cz</a></p>
+  <p class="muted">Každou zprávu čteme osobně.</p>
+  <div class="btn-row"><a href="mailto:info@momently.cz" class="btn">Napsat e-mail</a><a href="/faq.html" class="btn-secondary glass">Časté dotazy</a></div>
+  <hr class="line">
+  <p class="eyebrow">Provozovatel</p>
+  <p class="muted">Tomáš Prudík<br>IČO 19836759<br>Radomská 469/1, 181 00 Praha 8 – Bohnice<br>Fyzická osoba podnikající, zapsaná v živnostenském rejstříku</p>
+</section>
 </main>
-
-<footer>
-    <div class="footer-inner">
-        <div class="footer-top">
-            <div class="footer-brand">
-                <span class="logo-text">MOMENT<em>ly</em></span>
-                <p>Propojujeme tvůrce s klienty pomocí AI stylu. CZ & SK.</p>
-            </div>
-            <div class="footer-links">
-                <h4>Tvůrci</h4>
-                <ul>
-                    <li><a href="fotografove.html">Pro fotografy</a></li>
-                    <li><a href="kameramani.html">Pro kameramany</a></li>
-                </ul>
-            </div>
-            <div class="footer-links">
-                <h4>Informace</h4>
-                <ul>
-                    <li><a href="blog.html">Blog</a></li>
-                    <li><a href="faq.html">FAQ</a></li>
-                    <li><a href="kontakt.html">Kontakt</a></li>
-                </ul>
-            </div>
-            <div class="footer-links">
-                <h4>Právní</h4>
-                <ul>
-                    <li><a href="/terms?tab=privacy">Ochrana soukromí</a></li>
-                    <li><a href="/terms">Podmínky použití</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>© 2026 MOMENTly · Provozovatel: Tomáš Prudík, IČO 19836759, Radomská 469/1, 181 00 Praha 8 – Bohnice · fyzická osoba zapsaná v živnostenském rejstříku</p>
-            <p>Vytvořeno s láskou v Česku 🇨🇿</p>
-        </div>
-    </div>
+<footer class="site-footer">
+  <div class="top">
+    <a class="brand" href="/">MOMENT<em>ly</em></a>
+    <div class="links"><a href="/jak-to-funguje.html">Jak to funguje</a><a href="/fotografove.html">Pro fotografy</a><a href="/kameramani.html">Pro kameramany</a><a href="/blog.html">Blog</a><a href="/faq.html">FAQ</a><a href="/kontakt.html">Kontakt</a><a href="/terms">Podmínky</a><a href="/terms?tab=privacy">Ochrana soukromí</a></div>
+  </div>
+  <p class="operator">© 2026 MOMENTly. Provozovatel: Tomáš Prudík, IČO 19836759, Radomská 469/1, 181 00 Praha 8 – Bohnice · fyzická osoba podnikající, zapsaná v živnostenském rejstříku</p>
 </footer>
-
 <script>
-    const nav = document.getElementById('main-nav');
-    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
-
-    const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobile-menu');
-    hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('open');
-        mobileMenu.classList.toggle('open');
-        document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  (function () {
+    var b = document.querySelector('.site-burger'), m = document.getElementById('site-menu');
+    b.addEventListener('click', function () {
+      var open = m.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-        hamburger.classList.remove('open');
-        mobileMenu.classList.remove('open');
-        document.body.style.overflow = '';
-    }));
+  })();
 </script>
 </body>
 </html>

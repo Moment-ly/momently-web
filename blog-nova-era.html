@@ -1,129 +1,97 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nová éra hledání fotografa | MOMENTly Blog</title>
-    <meta name="description" content="Konec scrollování desítek Instagramů. Jak AI matching mění způsob, jakým lidé nacházejí svého fotografa.">
-    <link rel="canonical" href="https://momently.cz/blog-nova-era">
-    <meta name="theme-color" content="#7C9380">
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root{--linen:#EAE3D3;--linen-light:#F6F2E8;--linen-dark:#D8CDB6;--sage:#7C9380;--sage-dark:#3D5443;--text:#2A2820;--text-mid:#6B6458;--text-light:#9B9488;--white:#FDFAF4;}
-        *{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
-        body{background:var(--linen-light);font-family:'Figtree',sans-serif;color:var(--text);overflow-x:hidden;}
-        nav{display:flex;justify-content:space-between;align-items:center;padding:32px 6%;position:fixed;width:100%;box-sizing:border-box;z-index:1000;transition:all .4s;}
-        nav.scrolled{background:rgba(246,242,232,.94);backdrop-filter:blur(16px);padding:18px 6%;border-bottom:1px solid rgba(216,205,182,.6);}
-        .logo{display:flex;align-items:center;gap:10px;text-decoration:none;}.logo img{height:44px;}
-        .logo-text{font-family:'Newsreader',serif;font-size:1.35rem;font-weight:400;color:var(--text);letter-spacing:-.3px;}
-        .logo-text em{font-style:italic;color:var(--sage-dark);}
-        .nav-links{display:flex;gap:28px;list-style:none;}
-        .nav-links a{text-decoration:none;color:var(--text-mid);font-size:.88rem;font-weight:400;transition:color .2s;}
-        .nav-links a:hover,.nav-links a.active{color:var(--sage-dark);}
-        .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:5px;}
-        .hamburger span{display:block;width:22px;height:1.5px;background:var(--text);border-radius:2px;transition:all .3s;}
-        .hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
-        .hamburger.open span:nth-child(2){opacity:0;}
-        .hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
-        .mobile-menu{display:none;position:fixed;inset:0;background:var(--linen-light);z-index:999;flex-direction:column;justify-content:center;align-items:center;gap:36px;}
-        .mobile-menu.open{display:flex;}
-        .mobile-menu a{font-family:'Newsreader',serif;font-size:2rem;font-weight:300;color:var(--text);text-decoration:none;}
-        .mobile-menu a:hover{color:var(--sage-dark);}
-        .article-wrap{max-width:720px;margin:0 auto;padding:130px 6% 100px;}
-        .back-link{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sage-dark);text-decoration:none;font-weight:500;margin-bottom:40px;transition:opacity .2s;}.back-link:hover{opacity:.7;}
-        .article-tag{display:inline-block;font-size:.65rem;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--sage);margin-bottom:16px;}
-        h1{font-family:'Newsreader',serif;font-size:clamp(2.4rem,6vw,4rem);line-height:1.08;font-weight:300;letter-spacing:-1.5px;color:var(--text);margin-bottom:16px;}
-        h1 em{font-style:italic;color:var(--sage-dark);}
-        .article-meta{font-size:.82rem;color:var(--text-light);margin-bottom:48px;}
-        .article-body p{margin-bottom:24px;color:var(--text-mid);font-weight:300;font-size:1.05rem;line-height:1.85;}
-        .article-body h2{font-family:'Newsreader',serif;font-size:1.7rem;font-weight:300;letter-spacing:-.5px;color:var(--text);margin:48px 0 16px;}
-        .article-body h2 em{font-style:italic;color:var(--sage-dark);}
-        .article-body ul{padding-left:0;margin:0 0 28px;list-style:none;}
-        .article-body ul li{padding:8px 0 8px 20px;border-bottom:1px solid var(--linen-dark);font-size:.95rem;color:var(--text-mid);font-weight:300;position:relative;}
-        .article-body ul li::before{content:'–';position:absolute;left:0;color:var(--sage);}
-        .article-highlight{background:var(--white);border-left:3px solid var(--sage-dark);padding:20px 24px;border-radius:0 12px 12px 0;margin:36px 0;font-family:'Newsreader',serif;font-size:1.2rem;font-weight:300;font-style:italic;color:var(--text-mid);}
-        .article-cta{background:var(--sage-dark);border-radius:16px;padding:40px;margin-top:60px;text-align:center;}
-        .article-cta p{color:rgba(253,250,244,.8);font-size:.95rem;margin-bottom:20px;font-weight:300;}
-        .btn-light{background:var(--white);color:var(--sage-dark);text-decoration:none;padding:12px 26px;border-radius:10px;font-size:.9rem;font-weight:600;display:inline-block;transition:all .2s;}.btn-light:hover{background:var(--linen);transform:translateY(-2px);}
-        footer{background:var(--text);padding:60px 6% 40px;}
-        .footer-inner{max-width:1200px;margin:0 auto;}
-        .footer-top{display:flex;justify-content:space-between;gap:40px;margin-bottom:48px;flex-wrap:wrap;}
-        .footer-brand .logo-text{color:var(--linen-light);}.footer-brand .logo-text em{color:var(--sage);}
-        .footer-brand p{margin-top:12px;font-size:.85rem;color:var(--text-light);max-width:240px;line-height:1.6;}
-        .footer-links h4{font-size:.7rem;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--text-light);margin-bottom:16px;}
-        .footer-links ul{list-style:none;}.footer-links li{margin-bottom:10px;}
-        .footer-links a{text-decoration:none;color:rgba(253,250,244,.65);font-size:.88rem;transition:color .2s;}.footer-links a:hover{color:var(--linen-light);}
-        .footer-bottom{border-top:1px solid rgba(253,250,244,.08);padding-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
-        .footer-bottom p{font-size:.8rem;color:var(--text-light);}
-        @media(max-width:768px){.nav-links{display:none;}.hamburger{display:flex;}.footer-top{flex-direction:column;}}
-    </style>
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="f856d13e-8d20-4abc-b4cc-339a3f9d7a20" data-domains="momently.cz" data-exclude-search="true"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nová éra hledání fotografa | MOMENTly Blog</title>
+<meta name="description" content="Konec procházení desítek Instagramů. Jak hledání podle stylu mění způsob, jakým lidé nacházejí svého fotografa.">
+<link rel="canonical" href="https://momently.cz/blog-nova-era">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MOMENTly">
+<meta property="og:title" content="Nová éra hledání fotografa | MOMENTly Blog">
+<meta property="og:description" content="Konec procházení desítek Instagramů. Jak hledání podle stylu mění způsob, jakým lidé nacházejí svého fotografa.">
+<meta property="og:url" content="https://momently.cz/blog-nova-era">
+<meta property="og:image" content="https://momently.cz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3D5443">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static.css">
+
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f856d13e-8d20-4abc-b4cc-339a3f9d7a20" data-domains="momently.cz" data-exclude-search="true"></script>
 </head>
 <body>
-<nav id="main-nav">
-    <a href="/" class="logo"><img src="moment-logo.png" alt="MOMENTly logo"></a>
-    <ul class="nav-links">
-        <li><a href="/">Najít fotografa</a></li>
-        <li><a href="o-aplikaci.html">Jak to funguje</a></li>
-        <li><a href="fotografove.html">Pro fotografy</a></li>
-        <li><a href="kameramani.html">Pro kameramany</a></li>
-        <li><a href="blog.html" class="active">Blog</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
-    </ul>
-    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-</nav>
-<div class="mobile-menu" id="mobile-menu">
-    <a href="/">Najít fotografa</a>
-    <a href="o-aplikaci.html">Jak to funguje</a>
-    <a href="fotografove.html">Pro fotografy</a>
-    <a href="kameramani.html">Pro kameramany</a>
-    <a href="blog.html">Blog</a>
-    <a href="faq.html">FAQ</a>
-    <a href="kontakt.html">Kontakt</a>
-</div>
-<div class="article-wrap">
-    <a href="blog.html" class="back-link">← Zpět na blog</a>
-    <p class="article-tag">Nový přístup</p>
-    <h1>Nová éra <em>vyhledávání.</em></h1>
-    <p class="article-meta">4 minuty čtení · Trend & budoucnost</p>
-    <div class="article-body">
-        <p>Ještě před pár lety bylo hledání fotografa záležitostí hodiny strávené na Google, procházením desítek webů a porovnáváním portfolií, která se na první pohled zdají podobná – ale přitom jsou tak odlišná. Klienti tápali, fotografové čekali. Výsledek? Spoustu zmeškaných spojení.</p>
-        <div class="article-highlight">„Vizuální vkus nelze popsat slovy. Lze ho ale ukázat. A to MOMENTly dělá."</div>
-        <h2>Konec éry <em>klíčových slov</em></h2>
-        <p>Vyhledávání přes klíčová slova má jeden zásadní problém: styl se slovy popsat nedá. „Svatební fotograf Praha" vrátí stovky výsledků, ale nepoví vám nic o tom, zda fotograf preferuje světlé, vzdušné snímky nebo tmavé a dramatické záběry.</p>
-        <p>Vizuální vyhledávání tento problém řeší elegantně: místo slov použijete obrázek. Nahrajete fotku, která vás oslovuje, a systém za vás udělá zbytek.</p>
-        <h2>Co to znamená <em>pro fotografy</em></h2>
-        <p>Pro fotografy je tato změna revoluční. Místo abyste investovali hodiny do SEO optimalizace nebo placené reklamy, stačí mít silné portfolio. Váš styl mluví za vás – a MOMENTly ho přenáší ke správným lidem.</p>
-        <ul>
-            <li>Méně dotazů od nevhodných klientů</li>
-            <li>Vyšší konverzní poměr – klienti, kteří vás kontaktují, vás opravdu chtějí</li>
-            <li>Zakázky, které vás baví – protože klient si vybral právě váš styl</li>
-        </ul>
-        <h2>Vizuální relevance jako <em>nový standard</em></h2>
-        <p>Věříme, že vizuální vyhledávání se stane standardem pro celý kreativní průmysl. Architekti, grafičtí designéři, interiéroví designéři – všichni profitují ze světa, kde klient může ukázat, co chce, místo aby to pracně popisoval. MOMENTly je prvním krokem tohoto posunu ve fotografii.</p>
-        <div class="article-cta">
-            <p>Zažijte nový způsob hledání fotografa – přes vizuální styl, ne slova.</p>
-            <a href="#" class="btn-light">Stáhnout MOMENTly</a>
-        </div>
+<header class="site-header">
+  <nav class="site-nav glass" aria-label="Hlavní">
+    <a class="site-logo" href="/">MOMENT<em>ly</em></a>
+    <div class="site-links"><a href="/">Katalog</a><a href="/map">Mapa</a><a href="/swipe">Swipe</a><a href="/photomatch">PhotoMatch</a><a href="/jak-to-funguje.html">Jak to funguje</a></div>
+    <div class="site-actions"><a class="plain" href="/login">Přihlásit se</a><a class="btn" href="/register">Registrace</a></div>
+    <button class="site-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+  <div class="site-menu glass" id="site-menu">
+    <a href="/">Katalog</a>
+    <a href="/map">Mapa</a>
+    <a href="/swipe">Swipe</a>
+    <a href="/photomatch">PhotoMatch</a>
+    <a href="/jak-to-funguje.html">Jak to funguje</a>
+    <a href="/fotografove.html">Pro fotografy</a>
+    <a href="/kameramani.html">Pro kameramany</a>
+    <a href="/blog.html" aria-current="page">Blog</a>
+    <a href="/faq.html">FAQ</a>
+    <a href="/kontakt.html">Kontakt</a>
+    <a href="/login">Přihlásit se</a>
+    <a class="btn" href="/register">Registrace</a>
+  </div>
+</header>
+<main>
+<article class="article glass narrow">
+  <a href="/blog.html" class="back-link">← Zpět na blog</a>
+  <p class="article-tag">Nový přístup</p>
+  <h1>Nová éra <em>hledání</em></h1>
+  <p class="article-meta">4 minuty čtení · Trend & budoucnost</p>
+  <div class="article-body">
+<p>Ještě před pár lety znamenalo hledání fotografa hodiny strávené na Googlu, procházení desítek webů a porovnávání portfolií, která na první pohled vypadají podobně – a přitom jsou tak odlišná. Klienti tápali, fotografové čekali. Výsledek? Spousta propásnutých spojení.</p>
+<div class="article-highlight">„Vizuální vkus nejde popsat slovy. Jde ho ale ukázat. A přesně to MOMENTly dělá.“</div>
+<h2>Konec éry <em>klíčových slov</em></h2>
+<p>Hledání přes klíčová slova má jeden zásadní problém: styl se slovy popsat nedá. „Svatební fotograf Praha“ vrátí stovky výsledků, ale neřekne ti nic o tom, jestli fotograf dává přednost světlým, vzdušným snímkům, nebo tmavým a dramatickým záběrům.</p>
+<p>Hledání podle obrázku to řeší elegantně: místo slov použiješ fotku. Nahraješ snímek, který tě oslovuje, a zbytek udělá systém.</p>
+<h2>Co to znamená <em>pro fotografy</em></h2>
+<p>Pro fotografy je to zásadní změna. Místo hodin strávených nad SEO nebo placenou reklamou ti stačí silné portfolio. Tvůj styl mluví za tebe – a MOMENTly ho ukáže správným lidem.</p>
+<ul>
+<li>Méně dotazů od lidí, kteří hledají něco jiného</li>
+<li>Víc skutečných zakázek – kdo se ozve, chce opravdu tebe</li>
+<li>Zakázky, které tě baví – protože si klient vybral právě tvůj styl</li>
+</ul>
+<h2>Vizuální shoda jako <em>nový standard</em></h2>
+<p>Věříme, že hledání podle obrázku se stane standardem v celém kreativním světě. Architekti, grafici, designéři interiérů – všichni těží z toho, když klient může ukázat, co chce, místo aby to pracně popisoval. MOMENTly je první krok tímhle směrem ve fotografii.</p>
+    <div class="article-cta">
+      <p>Zkus nový způsob hledání fotografa – podle vizuálního stylu, ne podle slov.</p>
+      <a href="/" class="btn">Najít fotografa</a>
     </div>
-</div>
-<footer><div class="footer-inner">
-    <div class="footer-top">
-        <div class="footer-brand"><span class="logo-text">MOMENT<em>ly</em></span><p>Propojujeme tvůrce s klienty pomocí AI stylu. CZ & SK.</p></div>
-        <div class="footer-links"><h4>Tvůrci</h4><ul><li><a href="fotografove.html">Pro fotografy</a></li><li><a href="kameramani.html">Pro kameramany</a></li></ul></div>
-        <div class="footer-links"><h4>Informace</h4><ul><li><a href="blog.html">Blog</a></li><li><a href="faq.html">FAQ</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></div>
-        <div class="footer-links"><h4>Právní</h4><ul><li><a href="/terms?tab=privacy">Ochrana soukromí</a></li><li><a href="/terms">Podmínky použití</a></li></ul></div>
-    </div>
-    <div class="footer-bottom"><p>© 2026 MOMENTly · Provozovatel: Tomáš Prudík, IČO 19836759, Radomská 469/1, 181 00 Praha 8 – Bohnice · fyzická osoba zapsaná v živnostenském rejstříku</p><p>Vytvořeno s láskou v Česku 🇨🇿</p></div>
-</div></footer>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="top">
+    <a class="brand" href="/">MOMENT<em>ly</em></a>
+    <div class="links"><a href="/jak-to-funguje.html">Jak to funguje</a><a href="/fotografove.html">Pro fotografy</a><a href="/kameramani.html">Pro kameramany</a><a href="/blog.html">Blog</a><a href="/faq.html">FAQ</a><a href="/kontakt.html">Kontakt</a><a href="/terms">Podmínky</a><a href="/terms?tab=privacy">Ochrana soukromí</a></div>
+  </div>
+  <p class="operator">© 2026 MOMENTly. Provozovatel: Tomáš Prudík, IČO 19836759, Radomská 469/1, 181 00 Praha 8 – Bohnice · fyzická osoba podnikající, zapsaná v živnostenském rejstříku</p>
+</footer>
 <script>
-    const nav=document.getElementById('main-nav');window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
-    const h=document.getElementById('hamburger'),m=document.getElementById('mobile-menu');
-    h.addEventListener('click',()=>{h.classList.toggle('open');m.classList.toggle('open');document.body.style.overflow=m.classList.contains('open')?'hidden':'';});
-    m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{h.classList.remove('open');m.classList.remove('open');document.body.style.overflow='';}));
+  (function () {
+    var b = document.querySelector('.site-burger'), m = document.getElementById('site-menu');
+    b.addEventListener('click', function () {
+      var open = m.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
 </script>
 </body>
 </html>

@@ -1,145 +1,107 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MOMENTly v praxi: příběhy fotografů | MOMENTly Blog</title>
-    <meta name="description" content="Jak MOMENTly změnil práci skutečných fotografů. Příběhy Terezy, Martina a Lucie.">
-    <link rel="canonical" href="https://momently.cz/blog-pribehy">
-    <meta name="theme-color" content="#7C9380">
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root{--linen:#EAE3D3;--linen-light:#F6F2E8;--linen-dark:#D8CDB6;--sage:#7C9380;--sage-dark:#3D5443;--text:#2A2820;--text-mid:#6B6458;--text-light:#9B9488;--white:#FDFAF4;}
-        *{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
-        body{background:var(--linen-light);font-family:'Figtree',sans-serif;color:var(--text);overflow-x:hidden;}
-        nav{display:flex;justify-content:space-between;align-items:center;padding:32px 6%;position:fixed;width:100%;box-sizing:border-box;z-index:1000;transition:all .4s;}
-        nav.scrolled{background:rgba(246,242,232,.94);backdrop-filter:blur(16px);padding:18px 6%;border-bottom:1px solid rgba(216,205,182,.6);}
-        .logo{display:flex;align-items:center;gap:10px;text-decoration:none;}.logo img{height:44px;}
-        .logo-text{font-family:'Newsreader',serif;font-size:1.35rem;font-weight:400;color:var(--text);letter-spacing:-.3px;}
-        .logo-text em{font-style:italic;color:var(--sage-dark);}
-        .nav-links{display:flex;gap:28px;list-style:none;}
-        .nav-links a{text-decoration:none;color:var(--text-mid);font-size:.88rem;font-weight:400;transition:color .2s;}
-        .nav-links a:hover,.nav-links a.active{color:var(--sage-dark);}
-        .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:5px;}
-        .hamburger span{display:block;width:22px;height:1.5px;background:var(--text);border-radius:2px;transition:all .3s;}
-        .hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
-        .hamburger.open span:nth-child(2){opacity:0;}
-        .hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
-        .mobile-menu{display:none;position:fixed;inset:0;background:var(--linen-light);z-index:999;flex-direction:column;justify-content:center;align-items:center;gap:36px;}
-        .mobile-menu.open{display:flex;}
-        .mobile-menu a{font-family:'Newsreader',serif;font-size:2rem;font-weight:300;color:var(--text);text-decoration:none;}
-        .mobile-menu a:hover{color:var(--sage-dark);}
-        .article-wrap{max-width:720px;margin:0 auto;padding:130px 6% 100px;}
-        .back-link{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--sage-dark);text-decoration:none;font-weight:500;margin-bottom:40px;transition:opacity .2s;}.back-link:hover{opacity:.7;}
-        .article-tag{display:inline-block;font-size:.65rem;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--sage);margin-bottom:16px;}
-        h1{font-family:'Newsreader',serif;font-size:clamp(2.4rem,6vw,4rem);line-height:1.08;font-weight:300;letter-spacing:-1.5px;color:var(--text);margin-bottom:16px;}
-        h1 em{font-style:italic;color:var(--sage-dark);}
-        .article-meta{font-size:.82rem;color:var(--text-light);margin-bottom:48px;}
-        .article-body{font-size:1.05rem;line-height:1.85;}
-        .article-body p{margin-bottom:24px;color:var(--text-mid);font-weight:300;}
-        .article-body h2{font-family:'Newsreader',serif;font-size:1.7rem;font-weight:300;letter-spacing:-.5px;color:var(--text);margin:48px 0 16px;}
-        .article-body h2 em{font-style:italic;color:var(--sage-dark);}
-        .article-highlight{background:var(--white);border-left:3px solid var(--sage-dark);padding:20px 24px;border-radius:0 12px 12px 0;margin:36px 0;font-family:'Newsreader',serif;font-size:1.2rem;font-weight:300;font-style:italic;color:var(--text-mid);}
-        .story-card{background:var(--white);border:1px solid var(--linen-dark);border-radius:16px;padding:32px;margin:32px 0;}
-        .story-name{font-size:.7rem;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--sage);margin-bottom:8px;}
-        .story-card h3{font-family:'Newsreader',serif;font-size:1.3rem;font-weight:300;color:var(--text);margin-bottom:12px;}
-        .story-card p{margin-bottom:0;color:var(--text-mid);font-size:.95rem;line-height:1.75;}
-        .article-cta{background:var(--sage-dark);border-radius:16px;padding:40px;margin-top:60px;text-align:center;}
-        .article-cta p{color:rgba(253,250,244,.8);font-size:.95rem;margin-bottom:20px;font-weight:300;}
-        .btn-light{background:var(--white);color:var(--sage-dark);text-decoration:none;padding:12px 26px;border-radius:10px;font-size:.9rem;font-weight:600;display:inline-block;transition:all .2s;}.btn-light:hover{background:var(--linen);transform:translateY(-2px);}
-        footer{background:var(--text);padding:60px 6% 40px;}
-        .footer-inner{max-width:1200px;margin:0 auto;}
-        .footer-top{display:flex;justify-content:space-between;gap:40px;margin-bottom:48px;flex-wrap:wrap;}
-        .footer-brand .logo-text{color:var(--linen-light);}.footer-brand .logo-text em{color:var(--sage);}
-        .footer-brand p{margin-top:12px;font-size:.85rem;color:var(--text-light);max-width:240px;line-height:1.6;}
-        .footer-links h4{font-size:.7rem;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--text-light);margin-bottom:16px;}
-        .footer-links ul{list-style:none;}.footer-links li{margin-bottom:10px;}
-        .footer-links a{text-decoration:none;color:rgba(253,250,244,.65);font-size:.88rem;transition:color .2s;}.footer-links a:hover{color:var(--linen-light);}
-        .footer-bottom{border-top:1px solid rgba(253,250,244,.08);padding-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
-        .footer-bottom p{font-size:.8rem;color:var(--text-light);}
-        @media(max-width:768px){.nav-links{display:none;}.hamburger{display:flex;}.footer-top{flex-direction:column;}}
-    </style>
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="f856d13e-8d20-4abc-b4cc-339a3f9d7a20" data-domains="momently.cz" data-exclude-search="true"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOMENTly v praxi: příběhy fotografů | MOMENTly Blog</title>
+<meta name="description" content="Jak MOMENTly mění práci fotografů. Příběhy Terezy, Martina a Lucie.">
+<link rel="canonical" href="https://momently.cz/blog-pribehy">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MOMENTly">
+<meta property="og:title" content="MOMENTly v praxi: příběhy fotografů | MOMENTly Blog">
+<meta property="og:description" content="Jak MOMENTly mění práci fotografů. Příběhy Terezy, Martina a Lucie.">
+<meta property="og:url" content="https://momently.cz/blog-pribehy">
+<meta property="og:image" content="https://momently.cz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3D5443">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static.css">
+
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f856d13e-8d20-4abc-b4cc-339a3f9d7a20" data-domains="momently.cz" data-exclude-search="true"></script>
 </head>
 <body>
-<nav id="main-nav">
-    <a href="/" class="logo"><img src="moment-logo.png" alt="MOMENTly logo"></a>
-    <ul class="nav-links">
-        <li><a href="/">Najít fotografa</a></li>
-        <li><a href="o-aplikaci.html">Jak to funguje</a></li>
-        <li><a href="fotografove.html">Pro fotografy</a></li>
-        <li><a href="kameramani.html">Pro kameramany</a></li>
-        <li><a href="blog.html" class="active">Blog</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
-    </ul>
-    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-</nav>
-<div class="mobile-menu" id="mobile-menu">
-    <a href="/">Najít fotografa</a>
-    <a href="o-aplikaci.html">Jak to funguje</a>
-    <a href="fotografove.html">Pro fotografy</a>
-    <a href="kameramani.html">Pro kameramany</a>
-    <a href="blog.html">Blog</a>
-    <a href="faq.html">FAQ</a>
-    <a href="kontakt.html">Kontakt</a>
+<header class="site-header">
+  <nav class="site-nav glass" aria-label="Hlavní">
+    <a class="site-logo" href="/">MOMENT<em>ly</em></a>
+    <div class="site-links"><a href="/">Katalog</a><a href="/map">Mapa</a><a href="/swipe">Swipe</a><a href="/photomatch">PhotoMatch</a><a href="/jak-to-funguje.html">Jak to funguje</a></div>
+    <div class="site-actions"><a class="plain" href="/login">Přihlásit se</a><a class="btn" href="/register">Registrace</a></div>
+    <button class="site-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+  <div class="site-menu glass" id="site-menu">
+    <a href="/">Katalog</a>
+    <a href="/map">Mapa</a>
+    <a href="/swipe">Swipe</a>
+    <a href="/photomatch">PhotoMatch</a>
+    <a href="/jak-to-funguje.html">Jak to funguje</a>
+    <a href="/fotografove.html">Pro fotografy</a>
+    <a href="/kameramani.html">Pro kameramany</a>
+    <a href="/blog.html" aria-current="page">Blog</a>
+    <a href="/faq.html">FAQ</a>
+    <a href="/kontakt.html">Kontakt</a>
+    <a href="/login">Přihlásit se</a>
+    <a class="btn" href="/register">Registrace</a>
+  </div>
+</header>
+<main>
+<article class="article glass narrow">
+  <a href="/blog.html" class="back-link">← Zpět na blog</a>
+  <p class="article-tag">Příběhy</p>
+  <h1>MOMENTly <em>v praxi</em></h1>
+  <p class="article-meta">7 minut čtení · Komunita & zkušenosti</p>
+  <div class="article-body">
+<p>Čísla a funkce jsou jedna věc. Ale co říkají fotografové, kteří MOMENTly skutečně používají? Požádali jsme tři z nich, aby se podělili o svou zkušenost – bez příkras a bez filtrů.</p>
+<div class="article-highlight">„Konečně přicházejí klienti, kteří vědí, co chtějí. A to, co chtějí, je přesně to, co dělám.“</div>
+<h2>Tereza N., <em>Praha</em></h2>
+<div class="story-card">
+<p class="story-name">Svatební fotografie · Praha</p>
+<h3>„Přestala jsem odpovídat na dotazy od lidí, kteří chtějí něco jiného.“</h3>
+<p>Tereza fotí svatby už šest let. Má jasný styl – světlý, vzdušný, s důrazem na přirozené momenty a zlatou hodinu. Přesto jí psaly páry, které chtěly tmavé, dramatické záběry nebo přísně řízené pózy. „Trávila jsem čas vysvětlováním, proč jejich představa nesedí k mému stylu. A přitom jsem mohla fotit.“</p>
+<p>Po třech měsících na MOMENTly se to změnilo. „Dotazy jsou jiné. Lidé přicházejí s tím, že viděli moje fotky a přesně tohle chtějí. Nemusím nic vysvětlovat. Prostě se domluvíme a jdeme fotit.“</p>
 </div>
-<div class="article-wrap">
-    <a href="blog.html" class="back-link">← Zpět na blog</a>
-    <p class="article-tag">Příběhy</p>
-    <h1>MOMENTly <em>v praxi.</em></h1>
-    <p class="article-meta">7 minut čtení · Komunita & zkušenosti</p>
-    <div class="article-body">
-        <p>Čísla a funkce jsou jedno. Ale co říkají fotografové, kteří MOMENTly skutečně používají? Požádali jsme tři z nich, aby sdíleli svou zkušenost – bez příkras a bez filtrů.</p>
-        <div class="article-highlight">„Konečně přicházejí klienti, kteří ví, co chtějí. A to, co chtějí, je přesně to, co dělám."</div>
-
-        <h2>Tereza N., <em>Praha</em></h2>
-        <div class="story-card">
-            <p class="story-name">Svatební fotografie · Praha</p>
-            <h3>„Přestala jsem odpovídat na dotazy od lidí, kteří chtějí něco jiného."</h3>
-            <p>Tereza fotí svatby už šest let. Má jasný styl – světlý, vzdušný, s důrazem na přirozené momenty a zlaté hodiny. Přesto dostávala dotazy od párů, kteří chtěli tmavé, dramatické záběry nebo přísně řízené pózy. „Trávila jsem čas vysvětlováním, proč jejich vize nesedí k mému stylu. A přitom jsem mohla fotit."</p>
-            <p style="margin-top:16px;">Po třech měsících na MOMENTly se to změnilo. „Dotazy jsou jiné. Lidé přicházejí s tím, že viděli mé fotky a přesně tohle chtějí. Nemusím nic vysvětlovat. Prostě se domluvíme a jdeme fotit."</p>
-        </div>
-
-        <h2>Martin K., <em>Brno</em></h2>
-        <div class="story-card">
-            <p class="story-name">Produktová fotografie · Brno</p>
-            <h3>„Firmy mě teď oslovují s projekty, které mě baví."</h3>
-            <p>Martin se specializuje na produktovou fotografii pro e-shopy a značky. Jeho rukopis je čistý, minimalistický, s důrazem na materiál a detail. Problém byl, že potenciální klienti ho nacházeli přes obecné vyhledávání a mnohdy hledali něco jiného – rušnější kompozice, lifestyle přístup, který není Martinův svět.</p>
-            <p style="margin-top:16px;">„MOMENTly mi přineslo klienty, kteří hledají přesně ten minimalistický přístup. Jeden projekt vedl k dalšímu – protože zákazník věděl, co dostane, a dostal přesně to."</p>
-        </div>
-
-        <h2>Lucie D., <em>Ostrava</em></h2>
-        <div class="story-card">
-            <p class="story-name">Rodinná fotografie · Ostrava</p>
-            <h3>„Rodinky, které ke mně přicházejí, cítí z fotek přesně to, co já chci předat."</h3>
-            <p>Lucie fotí rodiny s důrazem na autentické chvíle – smích, objetí, pohled. Žádné přísné řazení do řad, žádné nucené úsměvy. „Můj přístup není pro každého. Někdo chce klasické fotky. A to je v pořádku – ale není to pro mě."</p>
-            <p style="margin-top:16px;">MOMENTly jí pomohl najít rodiny, které sdílejí její pohled. „Přijdou na focení uvolněné, protože viděly mé portfolio a ví, co je čeká. Výsledky jsou pak přirozenější – a já mám radost z práce."</p>
-        </div>
-
-        <p>Tři různé příběhy, jeden společný jmenovatel: správné spojení mezi fotografem a klientem udělá rozdíl. Nejen obchodní – ale i tvůrčí.</p>
-        <div class="article-cta">
-            <p>Váš příběh začíná tím, že ukážete svůj styl správným lidem.</p>
-            <a href="#" class="btn-light">Stáhnout MOMENTly</a>
-        </div>
-    </div>
+<h2>Martin K., <em>Brno</em></h2>
+<div class="story-card">
+<p class="story-name">Produktová fotografie · Brno</p>
+<h3>„Firmy mě teď oslovují s projekty, které mě baví.“</h3>
+<p>Martin se specializuje na produktové fotky pro e-shopy a značky. Jeho rukopis je čistý, minimalistický, s důrazem na materiál a detail. Problém byl, že ho lidé nacházeli přes obecné vyhledávání a často hledali něco jiného – rušnější kompozice, lifestyle přístup, který není Martinův svět.</p>
+<p>„MOMENTly mi přineslo klienty, kteří hledají přesně ten minimalistický přístup. Jeden projekt vedl k dalšímu – protože zákazník věděl, co dostane, a dostal přesně to.“</p>
 </div>
-<footer><div class="footer-inner">
-    <div class="footer-top">
-        <div class="footer-brand"><span class="logo-text">MOMENT<em>ly</em></span><p>Propojujeme tvůrce s klienty pomocí AI stylu. CZ & SK.</p></div>
-        <div class="footer-links"><h4>Tvůrci</h4><ul><li><a href="fotografove.html">Pro fotografy</a></li><li><a href="kameramani.html">Pro kameramany</a></li></ul></div>
-        <div class="footer-links"><h4>Informace</h4><ul><li><a href="blog.html">Blog</a></li><li><a href="faq.html">FAQ</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></div>
-        <div class="footer-links"><h4>Právní</h4><ul><li><a href="/terms?tab=privacy">Ochrana soukromí</a></li><li><a href="/terms">Podmínky použití</a></li></ul></div>
+<h2>Lucie D., <em>Ostrava</em></h2>
+<div class="story-card">
+<p class="story-name">Rodinná fotografie · Ostrava</p>
+<h3>„Rodiny, které ke mně přicházejí, cítí z fotek přesně to, co chci předat.“</h3>
+<p>Lucie fotí rodiny s důrazem na autentické chvíle – smích, objetí, pohled. Žádné řazení do řad, žádné nucené úsměvy. „Můj přístup není pro každého. Někdo chce klasické fotky. A to je v pořádku – ale není to pro mě.“</p>
+<p>MOMENTly jí pomohlo najít rodiny, které vidí svět podobně. „Přijdou na focení uvolněné, protože viděly moje portfolio a vědí, co je čeká. Výsledky jsou pak přirozenější – a já mám z práce radost.“</p>
+</div>
+<p>Tři různé příběhy, jeden společný jmenovatel: správné spojení mezi fotografem a klientem udělá rozdíl. Nejen obchodní, ale i tvůrčí.</p>
+    <div class="article-cta">
+      <p>Tvůj příběh začíná tím, že ukážeš svůj styl správným lidem.</p>
+      <a href="/" class="btn">Najít fotografa</a>
     </div>
-    <div class="footer-bottom"><p>© 2026 MOMENTly · Provozovatel: Tomáš Prudík, IČO 19836759, Radomská 469/1, 181 00 Praha 8 – Bohnice · fyzická osoba zapsaná v živnostenském rejstříku</p><p>Vytvořeno s láskou v Česku 🇨🇿</p></div>
-</div></footer>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="top">
+    <a class="brand" href="/">MOMENT<em>ly</em></a>
+    <div class="links"><a href="/jak-to-funguje.html">Jak to funguje</a><a href="/fotografove.html">Pro fotografy</a><a href="/kameramani.html">Pro kameramany</a><a href="/blog.html">Blog</a><a href="/faq.html">FAQ</a><a href="/kontakt.html">Kontakt</a><a href="/terms">Podmínky</a><a href="/terms?tab=privacy">Ochrana soukromí</a></div>
+  </div>
+  <p class="operator">© 2026 MOMENTly. Provozovatel: Tomáš Prudík, IČO 19836759, Radomská 469/1, 181 00 Praha 8 – Bohnice · fyzická osoba podnikající, zapsaná v živnostenském rejstříku</p>
+</footer>
 <script>
-    const nav=document.getElementById('main-nav');window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
-    const h=document.getElementById('hamburger'),m=document.getElementById('mobile-menu');
-    h.addEventListener('click',()=>{h.classList.toggle('open');m.classList.toggle('open');document.body.style.overflow=m.classList.contains('open')?'hidden':'';});
-    m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{h.classList.remove('open');m.classList.remove('open');document.body.style.overflow='';}));
+  (function () {
+    var b = document.querySelector('.site-burger'), m = document.getElementById('site-menu');
+    b.addEventListener('click', function () {
+      var open = m.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
 </script>
 </body>
 </html>

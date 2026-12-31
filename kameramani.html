@@ -1,329 +1,101 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MOMENTly pro kameramany | Více klientů díky AI stylovému matchingu</title>
-    <meta name="description" content="Nahrajte screenshoty z videí a odkaz na YouTube nebo Vimeo. MOMENTly AI vás propojí s klienty, kteří hledají přesně váš vizuální styl.">
-    <link rel="canonical" href="https://momently.cz/kameramani">
-    <meta name="theme-color" content="#7C9380">
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --linen: #EAE3D3; --linen-light: #F6F2E8; --linen-dark: #D8CDB6;
-            --sage: #7C9380; --sage-dark: #3D5443; --sage-mist: #D8E0D0;
-            --text: #2A2820; --text-mid: #6B6458; --text-light: #9B9488; --white: #FDFAF4;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { background-color: var(--linen-light); font-family: 'Figtree', sans-serif; color: var(--text); overflow-x: hidden; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOMENTly pro kameramany | Klienti, kterým sedí tvůj obraz</title>
+<meta name="description" content="Nahraj snímky ze svých videí, přidej odkaz na YouTube nebo Vimeo a MOMENTly tě propojí s klienty, kteří hledají tvůj styl.">
+<link rel="canonical" href="https://momently.cz/kameramani">
 
-        nav { display: flex; justify-content: space-between; align-items: center; padding: 32px 6%; position: fixed; width: 100%; box-sizing: border-box; z-index: 1000; transition: all 0.4s ease; }
-        nav.scrolled { background: rgba(246,242,232,0.94); backdrop-filter: blur(16px); padding: 18px 6%; border-bottom: 1px solid rgba(216,205,182,0.6); }
-        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-        .logo img { height: 44px; width: auto; }
-        .logo-text { font-family: 'Newsreader', serif; font-size: 1.35rem; font-weight: 400; color: var(--text); letter-spacing: -0.3px; }
-        .logo-text em { font-style: italic; color: var(--sage-dark); }
-        .nav-links { display: flex; gap: 28px; list-style: none; }
-        .nav-links a { text-decoration: none; color: var(--text-mid); font-size: 0.88rem; font-weight: 400; transition: color 0.2s; }
-        .nav-links a:hover, .nav-links a.active { color: var(--sage-dark); }
-        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 5px; }
-        .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
-        .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-        .hamburger.open span:nth-child(2) { opacity: 0; }
-        .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-        .mobile-menu { display: none; position: fixed; inset: 0; background: var(--linen-light); z-index: 999; flex-direction: column; justify-content: center; align-items: center; gap: 36px; }
-        .mobile-menu.open { display: flex; }
-        .mobile-menu a { font-family: 'Newsreader', serif; font-size: 2rem; font-weight: 300; color: var(--text); text-decoration: none; transition: color 0.2s; }
-        .mobile-menu a:hover { color: var(--sage-dark); }
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MOMENTly">
+<meta property="og:title" content="MOMENTly pro kameramany | Klienti, kterým sedí tvůj obraz">
+<meta property="og:description" content="Nahraj snímky ze svých videí, přidej odkaz na YouTube nebo Vimeo a MOMENTly tě propojí s klienty, kteří hledají tvůj styl.">
+<meta property="og:url" content="https://momently.cz/kameramani">
+<meta property="og:image" content="https://momently.cz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3D5443">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static.css">
 
-        .hero { position: relative; min-height: 92vh; display: flex; align-items: center; padding: 130px 6% 80px; overflow: hidden; }
-        .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 70% 40%, rgba(124,147,128,0.15) 0%, transparent 70%), radial-gradient(ellipse 50% 60% at 15% 75%, rgba(216,205,182,0.35) 0%, transparent 65%); z-index: 0; }
-        .hero-content { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 60px; max-width: 1200px; width: 100%; margin: 0 auto; }
-        .text-block { flex: 1; max-width: 560px; }
-        .eyebrow { font-size: 0.7rem; font-weight: 500; letter-spacing: 3.5px; text-transform: uppercase; color: var(--sage); margin-bottom: 22px; opacity: 0; animation: fadeUp 0.7s ease forwards 0.15s; }
-        h1 { font-family: 'Newsreader', serif; font-size: clamp(3rem, 6.5vw, 5rem); line-height: 1.07; font-weight: 300; letter-spacing: -2px; color: var(--text); margin-bottom: 28px; opacity: 0; animation: fadeUp 0.9s ease forwards 0.3s; }
-        h1 em { font-style: italic; color: var(--sage-dark); font-weight: 300; }
-        .subtitle { font-size: 1.05rem; line-height: 1.7; color: var(--text-mid); font-weight: 300; margin-bottom: 42px; max-width: 460px; opacity: 0; animation: fadeUp 0.9s ease forwards 0.5s; }
-        .btn-row { display: flex; gap: 12px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.9s ease forwards 0.7s; }
-        .btn-primary { background: var(--sage-dark); color: var(--white); text-decoration: none; padding: 14px 26px; border-radius: 10px; display: flex; align-items: center; gap: 10px; font-size: 0.92rem; font-weight: 500; transition: transform 0.25s, box-shadow 0.25s, background 0.2s; box-shadow: 0 8px 24px rgba(61,84,67,0.22); }
-        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(61,84,67,0.3); background: #2e4234; }
-        .btn-primary svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
-        .btn-text-group { text-align: left; line-height: 1.15; }
-        .btn-text-group span { font-size: 0.62rem; display: block; opacity: 0.72; letter-spacing: 0.5px; font-weight: 400; }
-        .btn-text-group strong { font-size: 0.98rem; font-weight: 600; }
-
-        .phone-wrapper { flex-shrink: 0; opacity: 0; animation: fadeUp 0.9s ease forwards 0.6s; }
-        .phone-frame { width: 240px; height: 480px; background: var(--text); border-radius: 36px; position: relative; overflow: hidden; box-shadow: 0 32px 80px rgba(42,40,32,0.22); }
-        .phone-screen { position: absolute; inset: 2px; border-radius: 34px; background: var(--linen-light); overflow: hidden; }
-        .phone-slide { position: absolute; inset: 0; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
-        .phone-slide.active { opacity: 1; }
-        .phone-overlay { position: absolute; bottom: 0; left: 0; right: 0; height: 50%; background: linear-gradient(to top, rgba(42,40,32,0.7) 0%, transparent 100%); }
-        .phone-badge { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); background: rgba(253,250,244,0.92); backdrop-filter: blur(10px); border-radius: 10px; padding: 8px 14px; text-align: center; white-space: nowrap; }
-        .phone-badge-pct { font-family: 'Newsreader', serif; font-size: 1.4rem; font-weight: 400; color: var(--sage-dark); line-height: 1; }
-        .phone-badge-label { font-size: 0.65rem; color: var(--text-mid); letter-spacing: 1px; text-transform: uppercase; }
-
-        .why-bg { background: var(--white); padding: 100px 6%; }
-        .section-inner { max-width: 1200px; margin: 0 auto; }
-        .section-header { text-align: center; margin-bottom: 64px; }
-        .section-eyebrow { font-size: 0.7rem; font-weight: 500; letter-spacing: 3.5px; text-transform: uppercase; color: var(--sage); margin-bottom: 16px; }
-        h2 { font-family: 'Newsreader', serif; font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 300; letter-spacing: -1.2px; color: var(--text); line-height: 1.15; }
-        h2 em { font-style: italic; color: var(--sage-dark); }
-        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
-        .card { background: var(--linen-light); border: 1px solid var(--linen-dark); border-radius: 16px; padding: 32px 28px; transition: transform 0.2s, box-shadow 0.2s; }
-        .card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(42,40,32,0.08); }
-        .card-num { font-family: 'Newsreader', serif; font-size: 2.4rem; font-weight: 300; font-style: italic; color: var(--linen-dark); margin-bottom: 16px; line-height: 1; }
-        .card h3 { font-family: 'Newsreader', serif; font-size: 1.25rem; font-weight: 400; color: var(--text); margin-bottom: 12px; line-height: 1.3; }
-        .card p { font-size: 0.92rem; line-height: 1.65; color: var(--text-mid); font-weight: 300; }
-
-        .how-bg { background: var(--linen-light); padding: 100px 6%; }
-        .how-steps { margin-top: 60px; }
-        .how-step { display: flex; gap: 48px; align-items: flex-start; padding: 40px 0; border-bottom: 1px solid var(--linen-dark); }
-        .how-step:last-child { border-bottom: none; }
-        .step-num { font-family: 'Newsreader', serif; font-size: 5rem; font-weight: 300; font-style: italic; color: var(--linen-dark); line-height: 1; flex-shrink: 0; width: 100px; }
-        .step-content h3 { font-family: 'Newsreader', serif; font-size: 1.5rem; font-weight: 400; color: var(--text); margin-bottom: 10px; }
-        .step-content p { font-size: 0.95rem; line-height: 1.7; color: var(--text-mid); font-weight: 300; max-width: 480px; }
-
-        .cta-bg { background: var(--sage-dark); padding: 100px 6%; text-align: center; }
-        .cta-bg .section-eyebrow { color: var(--sage-mist); opacity: 0.8; }
-        .cta-bg h2 { color: var(--white); }
-        .cta-bg h2 em { color: var(--sage-mist); }
-        .cta-subtitle { color: rgba(253,250,244,0.75); font-size: 1rem; max-width: 480px; margin: 20px auto 42px; line-height: 1.7; font-weight: 300; }
-        .btn-light { background: var(--white); color: var(--sage-dark); text-decoration: none; padding: 14px 32px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; transition: all 0.2s; display: inline-block; }
-        .btn-light:hover { background: var(--linen); transform: translateY(-2px); }
-
-        footer { background: var(--text); color: var(--text-light); padding: 60px 6% 40px; }
-        .footer-inner { max-width: 1200px; margin: 0 auto; }
-        .footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; margin-bottom: 48px; flex-wrap: wrap; }
-        .footer-brand .logo-text { color: var(--linen-light); }
-        .footer-brand .logo-text em { color: var(--sage); }
-        .footer-brand p { margin-top: 12px; font-size: 0.85rem; color: var(--text-light); max-width: 240px; line-height: 1.6; }
-        .footer-links h4 { font-size: 0.7rem; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-light); margin-bottom: 16px; }
-        .footer-links ul { list-style: none; }
-        .footer-links li { margin-bottom: 10px; }
-        .footer-links a { text-decoration: none; color: rgba(253,250,244,0.65); font-size: 0.88rem; transition: color 0.2s; }
-        .footer-links a:hover { color: var(--linen-light); }
-        .footer-bottom { border-top: 1px solid rgba(253,250,244,0.08); padding-top: 28px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-        .footer-bottom p { font-size: 0.8rem; }
-
-        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
-        .reveal.visible { opacity: 1; transform: none; }
-
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
-            .hamburger { display: flex; }
-            .hero-content { flex-direction: column; gap: 40px; }
-            .phone-wrapper { display: none; }
-            .how-step { flex-direction: column; gap: 12px; }
-            .step-num { font-size: 3rem; width: auto; }
-            .footer-top { flex-direction: column; }
-        }
-    </style>
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="f856d13e-8d20-4abc-b4cc-339a3f9d7a20" data-domains="momently.cz" data-exclude-search="true"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f856d13e-8d20-4abc-b4cc-339a3f9d7a20" data-domains="momently.cz" data-exclude-search="true"></script>
 </head>
 <body>
-<nav id="main-nav">
-    <a href="/" class="logo">
-        <img src="moment-logo.png" alt="MOMENTly logo">
-    </a>
-    <ul class="nav-links">
-        <li><a href="/">Najít fotografa</a></li>
-        <li><a href="o-aplikaci.html">Jak to funguje</a></li>
-        <li><a href="fotografove.html">Pro fotografy</a></li>
-        <li><a href="kameramani.html" class="active">Pro kameramany</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
-    </ul>
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
+<header class="site-header">
+  <nav class="site-nav glass" aria-label="Hlavní">
+    <a class="site-logo" href="/">MOMENT<em>ly</em></a>
+    <div class="site-links"><a href="/">Katalog</a><a href="/map">Mapa</a><a href="/swipe">Swipe</a><a href="/photomatch">PhotoMatch</a><a href="/jak-to-funguje.html">Jak to funguje</a></div>
+    <div class="site-actions"><a class="plain" href="/login">Přihlásit se</a><a class="btn" href="/register">Registrace</a></div>
+    <button class="site-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-</nav>
-
-<div class="mobile-menu" id="mobile-menu">
-    <a href="/">Najít fotografa</a>
-    <a href="o-aplikaci.html">Jak to funguje</a>
-    <a href="fotografove.html">Pro fotografy</a>
-    <a href="kameramani.html">Pro kameramany</a>
-    <a href="blog.html">Blog</a>
-    <a href="faq.html">FAQ</a>
-    <a href="kontakt.html">Kontakt</a>
-</div>
-
+  </nav>
+  <div class="site-menu glass" id="site-menu">
+    <a href="/">Katalog</a>
+    <a href="/map">Mapa</a>
+    <a href="/swipe">Swipe</a>
+    <a href="/photomatch">PhotoMatch</a>
+    <a href="/jak-to-funguje.html">Jak to funguje</a>
+    <a href="/fotografove.html">Pro fotografy</a>
+    <a href="/kameramani.html" aria-current="page">Pro kameramany</a>
+    <a href="/blog.html">Blog</a>
+    <a href="/faq.html">FAQ</a>
+    <a href="/kontakt.html">Kontakt</a>
+    <a href="/login">Přihlásit se</a>
+    <a class="btn" href="/register">Registrace</a>
+  </div>
+</header>
+<main>
 <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-content">
-        <div class="text-block">
-            <p class="eyebrow">Pro kameramany</p>
-            <h1>Ukaž svůj <em>obraz.</em></h1>
-            <p class="subtitle">Nahrajte screenshoty z vašich videí a odkaz na YouTube nebo Vimeo. Naše AI analyzuje váš vizuální styl a propojí vás s klienty, kteří hledají přesně ten váš pohled na svět.</p>
-            <div class="btn-row">
-                <a href="#" class="btn-primary">
-                    <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-                    <div class="btn-text-group"><span>Stáhnout z</span><strong>App Store</strong></div>
-                </a>
-                <a href="#" class="btn-primary">
-                    <svg viewBox="0 0 24 24"><path d="M3.18 23.76c.3.17.64.22.98.15l12.87-12.87-2.61-2.61L3.18 23.76zm15.96-10.73l-2.18-1.26-2.89 2.89 2.89 2.89 2.2-1.27c.63-.36 1.01-1.01 1.01-1.75s-.39-1.38-1.03-1.5zM2.29.29C2.12.48 2 .75 2 1.1v21.78c0 .35.12.62.29.81l.09.08 12.19-12.19v-.27L2.38.21.29.29zm8.45 9.17L2.29.29l10.64 6.14-2.19 3.03z"/></svg>
-                    <div class="btn-text-group"><span>Získat na</span><strong>Google Play</strong></div>
-                </a>
-            </div>
-        </div>
-        <div class="phone-wrapper">
-            <div class="phone-frame">
-                <div class="phone-screen">
-                    <img src="app-screen1.jpg" alt="MOMENTly app" class="phone-slide active">
-                    <img src="app-screen2.jpg" alt="MOMENTly app" class="phone-slide">
-                    <div class="phone-overlay"></div>
-                    <div class="phone-badge">
-                        <div class="phone-badge-pct">91%</div>
-                        <div class="phone-badge-label">shoda stylu</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+  <p class="eyebrow">Pro kameramany</p>
+  <h1>Ukaž svůj <em>obraz</em></h1>
+  <p class="lead">Nahraj snímky ze svých videí a přidej odkaz na YouTube nebo Vimeo. AI porovná tvůj vizuální styl s tím, co klienti hledají.</p>
+  <div class="btn-row"><a href="/register" class="btn">Vytvořit profil</a><a href="/jak-to-funguje.html" class="btn-secondary glass">Jak to funguje</a></div>
 </section>
-
-<section class="why-bg">
-    <div class="section-inner">
-        <div class="section-header reveal">
-            <p class="section-eyebrow">Proč MOMENTly</p>
-            <h2>Klienti, kteří hledají <em>váš obraz</em></h2>
-        </div>
-        <div class="cards-grid">
-            <div class="card reveal">
-                <div class="card-num">01</div>
-                <h3>Klienti kteří hledají váš obraz</h3>
-                <p>Žádné cenové srovnávání. Klienti si vás vybírají protože milují váš vizuální styl – a to je ta nejlepší zakázka.</p>
-            </div>
-            <div class="card reveal">
-                <div class="card-num">02</div>
-                <h3>Screenshoty a odkaz</h3>
-                <p>Nahrajte snímky z videí a odkaz na vaše portfolio. AI analyzuje barvy, kontrast a náladu vašeho záběru.</p>
-            </div>
-            <div class="card reveal">
-                <div class="card-num">03</div>
-                <h3>Vše na jednom místě</h3>
-                <p>Profil, showreel, recenze a kontakt. Žádný web ani YouTube kanál spravovat navíc.</p>
-            </div>
-            <div class="card reveal">
-                <div class="card-num">04</div>
-                <h3>Budujte si reputaci</h3>
-                <p>Každá zakázka přidává hodnocení k vašemu profilu. Čím více spokojených klientů, tím lépe vás AI doporučuje.</p>
-            </div>
-        </div>
-    </div>
+<section class="section">
+  <p class="eyebrow">Proč MOMENTly</p>
+  <h2 style="margin-bottom:24px">Klienti, kteří hledají <em>tvůj obraz</em></h2>
+  <div class="grid">
+    <div class="card glass"><h3>Vybírají si tě podle stylu</h3><p>Klient nejdřív vidí tvoje záběry. Ozve se, protože se mu líbí, jak točíš, ne jen kolik si účtuješ.</p></div>
+    <div class="card glass"><h3>Snímky a odkaz stačí</h3><p>Nahraj snímky z videí a odkaz na svou tvorbu. AI z nich pozná barvy, kontrast a náladu tvých záběrů.</p></div>
+    <div class="card glass"><h3>Vše na jednom místě</h3><p>Profil, portfolio, ceník, kalendář, zprávy, dohody o focení i recenze. Nemusíš to skládat z pěti nástrojů.</p></div>
+    <div class="card glass"><h3>Buduj si reputaci</h3><p>Klienti tě po focení můžou ohodnotit. Recenze zůstanou u tvého profilu a pomůžou dalším s rozhodnutím.</p></div>
+  </div>
 </section>
-
-<section class="how-bg">
-    <div class="section-inner">
-        <div class="section-header reveal">
-            <p class="section-eyebrow">Jak to funguje</p>
-            <h2>Tři kroky k <em>prvnímu klientovi</em></h2>
-        </div>
-        <div class="how-steps">
-            <div class="how-step reveal">
-                <div class="step-num">01</div>
-                <div class="step-content">
-                    <h3>Vytvořte profil</h3>
-                    <p>Nahrajte screenshoty z vašich videí a odkaz na YouTube nebo Vimeo. AI analyzuje váš vizuální styl záběru.</p>
-                </div>
-            </div>
-            <div class="how-step reveal">
-                <div class="step-num">02</div>
-                <div class="step-content">
-                    <h3>AI matching probíhá automaticky</h3>
-                    <p>Když klient nahraje inspiraci, naše AI porovná jeho vkus s vašimi záběry a vypočítá procentuální shodu stylu.</p>
-                </div>
-            </div>
-            <div class="how-step reveal">
-                <div class="step-num">03</div>
-                <div class="step-content">
-                    <h3>Přijímejte poptávky</h3>
-                    <p>Dostanete notifikaci s profilem klienta a výsledkem shody. Vy se rozhodnete, zda chcete spolupracovat.</p>
-                </div>
-            </div>
-        </div>
-    </div>
+<section class="section panel glass">
+  <p class="eyebrow">Jak začít</p>
+  <h2 style="margin-bottom:24px">Tři kroky k <em>prvnímu klientovi</em></h2>
+  <div class="steps">
+    <div class="step"><span class="num">1</span><div><h3>Vytvoř si profil</h3><p>Nahraj snímky ze svých videí a přidej odkaz na YouTube nebo Vimeo.</p></div></div>
+    <div class="step"><span class="num">2</span><div><h3>PhotoMatch porovnává za tebe</h3><p>Když klient nahraje inspiraci, AI ji porovná s tvými snímky a při podobném stylu tě zobrazí ve výsledcích.</p></div></div>
+    <div class="step"><span class="num">3</span><div><h3>Přijímej poptávky</h3><p>Klient ti napíše přímo na MOMENTly. Domluvíte se ve zprávách a ty rozhodneš, jestli zakázku vezmeš.</p></div></div>
+  </div>
 </section>
-
-<section class="cta-bg">
-    <div class="section-inner">
-        <p class="section-eyebrow reveal">Začněte dnes</p>
-        <h2 class="reveal">Připojte se ke kameramanům,<br>kteří nečekají na klienty –<br><em>vybírají si je</em></h2>
-        <p class="cta-subtitle reveal">Aplikace je zdarma. Bez skrytých poplatků.</p>
-        <a href="#" class="btn-light reveal">Stáhnout MOMENTly</a>
-    </div>
+<section class="section panel glass cta">
+  <h2>Ukaž, jak <em>vidíš svět</em></h2>
+  <p>Teď na začátku je profil zdarma. Než začneme cokoli účtovat, dáme ti vědět předem.</p>
+  <div class="btn-row"><a href="/register" class="btn">Vytvořit profil</a></div>
 </section>
-
-<footer>
-    <div class="footer-inner">
-        <div class="footer-top">
-            <div class="footer-brand">
-                <span class="logo-text">MOMENT<em>ly</em></span>
-                <p>Propojujeme tvůrce s klienty pomocí AI stylu. CZ & SK.</p>
-            </div>
-            <div class="footer-links">
-                <h4>Tvůrci</h4>
-                <ul>
-                    <li><a href="fotografove.html">Pro fotografy</a></li>
-                    <li><a href="kameramani.html">Pro kameramany</a></li>
-                </ul>
-            </div>
-            <div class="footer-links">
-                <h4>Informace</h4>
-                <ul>
-                    <li><a href="blog.html">Blog</a></li>
-                    <li><a href="faq.html">FAQ</a></li>
-                    <li><a href="kontakt.html">Kontakt</a></li>
-                </ul>
-            </div>
-            <div class="footer-links">
-                <h4>Právní</h4>
-                <ul>
-                    <li><a href="/terms?tab=privacy">Ochrana soukromí</a></li>
-                    <li><a href="/terms">Podmínky použití</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>© 2026 MOMENTly · Provozovatel: Tomáš Prudík, IČO 19836759, Radomská 469/1, 181 00 Praha 8 – Bohnice · fyzická osoba zapsaná v živnostenském rejstříku</p>
-            <p>Vytvořeno s láskou v Česku 🇨🇿</p>
-        </div>
-    </div>
+</main>
+<footer class="site-footer">
+  <div class="top">
+    <a class="brand" href="/">MOMENT<em>ly</em></a>
+    <div class="links"><a href="/jak-to-funguje.html">Jak to funguje</a><a href="/fotografove.html">Pro fotografy</a><a href="/kameramani.html">Pro kameramany</a><a href="/blog.html">Blog</a><a href="/faq.html">FAQ</a><a href="/kontakt.html">Kontakt</a><a href="/terms">Podmínky</a><a href="/terms?tab=privacy">Ochrana soukromí</a></div>
+  </div>
+  <p class="operator">© 2026 MOMENTly. Provozovatel: Tomáš Prudík, IČO 19836759, Radomská 469/1, 181 00 Praha 8 – Bohnice · fyzická osoba podnikající, zapsaná v živnostenském rejstříku</p>
 </footer>
-
 <script>
-    const nav = document.getElementById('main-nav');
-    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
-
-    const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobile-menu');
-    hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('open');
-        mobileMenu.classList.toggle('open');
-        document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  (function () {
+    var b = document.querySelector('.site-burger'), m = document.getElementById('site-menu');
+    b.addEventListener('click', function () {
+      var open = m.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-        hamburger.classList.remove('open');
-        mobileMenu.classList.remove('open');
-        document.body.style.overflow = '';
-    }));
-
-    const slides = document.querySelectorAll('.phone-slide');
-    let cur = 0;
-    if (slides.length > 1) setInterval(() => {
-        slides[cur].classList.remove('active');
-        cur = (cur + 1) % slides.length;
-        slides[cur].classList.add('active');
-    }, 3000);
-
-    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  })();
 </script>
 </body>
 </html>

@@ -1,0 +1,207 @@
+/* Společný vzhled statických stránek momently.cz (blog, FAQ, Jak to funguje, Pro fotografy…).
+   Stejné barvy, sklo, pozadí, logo, menu a patička jako ve webové aplikaci.
+   Soubor je v moment/public, při každém sestavení se zkopíruje na web. */
+
+:root {
+  --text: #1F2A22;
+  --text2: #3A4A3F;
+  --green: #3D5443;
+  --line: rgba(31, 42, 34, .14);
+  --max: 1240px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Figtree', system-ui, sans-serif;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.6;
+  background: #E6E3D2;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+/* Společné pozadí – samostatná pevná vrstva (stojí při rolování) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #E6E3D2 url(/pozadi.jpg) center / cover no-repeat;
+}
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 3px solid #7C9380; outline-offset: 3px; border-radius: 8px; }
+
+/* ── Sklo ─────────────────────────────────────── */
+.glass {
+  background: linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.34) 50%, rgba(255,255,255,.5));
+  -webkit-backdrop-filter: blur(16px) saturate(1.8);
+  backdrop-filter: blur(16px) saturate(1.8);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 1px 0 0 rgba(255,255,255,.5),
+              inset 0 -1px 1px rgba(255,255,255,.45), inset 0 0 20px rgba(255,255,255,.25),
+              0 16px 36px -18px rgba(31,42,34,.45);
+}
+.glass-dark {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(34,45,38,.56), rgba(20,28,23,.68));
+  -webkit-backdrop-filter: blur(14px) saturate(1.7);
+  backdrop-filter: blur(14px) saturate(1.7);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 14px 30px -16px rgba(0,0,0,.55);
+}
+
+/* ── Typografie ───────────────────────────────── */
+.serif, h1, h2, h3.serif { font-family: 'Newsreader', Georgia, serif; font-weight: 400; }
+h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(30px, 4vw, 42px); line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
+h3 { font-size: 19px; font-weight: 600; line-height: 1.3; }
+em { font-style: italic; }
+.eyebrow { font-weight: 600; color: #2c4033; font-size: 16px; margin-bottom: 6px; }
+.lead { font-size: 19px; line-height: 1.55; max-width: 640px; text-wrap: pretty; }
+p + p { margin-top: 14px; }
+
+/* ── Tlačítka ─────────────────────────────────── */
+.btn, .btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 54px; padding: 0 28px; border-radius: 27px;
+  font: 600 17px 'Figtree', sans-serif; text-decoration: none; border: 0; cursor: pointer;
+  transition: transform .25s cubic-bezier(.3,1.6,.5,1);
+}
+.btn { background: var(--green); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+.btn-secondary { color: var(--text); }
+.btn:hover, .btn-secondary:hover { transform: scale(1.04); }
+.btn:active, .btn-secondary:active { transform: scale(.96); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.link-arrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; min-height: 44px; }
+.link-arrow::after { content: '→'; }
+
+/* ── Menu ─────────────────────────────────────── */
+.site-header { position: sticky; top: 16px; z-index: 50; height: 0; }
+.site-nav {
+  max-width: var(--max); width: calc(100% - 32px); margin: 0 auto; height: 64px; border-radius: 32px;
+  padding: 0 8px 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  background-color: rgba(246,242,232,.42);
+}
+.site-logo { font-family: 'Newsreader', Georgia, serif; font-size: 27px; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+.site-links { display: flex; gap: 28px; font-weight: 600; font-size: 15px; }
+.site-links a, .site-actions a.plain { text-decoration: none; }
+.site-links a:hover, .site-links a[aria-current], .site-actions a.plain:hover { color: var(--green); }
+.site-actions { display: flex; align-items: center; gap: 4px; font-weight: 600; font-size: 15px; }
+.site-actions a.plain { padding: 0 16px; line-height: 48px; }
+.site-actions .btn { height: 48px; padding: 0 24px; font-size: 15px; }
+.site-burger { display: none; width: 48px; height: 48px; border-radius: 24px; border: 0; cursor: pointer; align-items: center; justify-content: center; color: var(--text); }
+.site-menu { display: none; }
+@media (max-width: 1000px) {
+  .site-links, .site-actions { display: none; }
+  .site-nav { padding: 0 8px 0 22px; height: 60px; }
+  .site-logo { font-size: 26px; }
+  .site-burger { display: inline-flex; background: rgba(255,255,255,.45); }
+  .site-menu.open {
+    display: flex; flex-direction: column; gap: 2px; width: calc(100% - 32px); max-width: var(--max);
+    margin: 10px auto 0; border-radius: 30px; padding: 12px; background-color: rgba(246,242,232,.82);
+  }
+  .site-menu a { text-decoration: none; font-weight: 600; font-size: 17px; padding: 12px 16px; border-radius: 20px; }
+  .site-menu a:hover, .site-menu a[aria-current] { background: rgba(255,255,255,.6); }
+  .site-menu .btn { margin-top: 8px; color: #fff; }
+  .site-menu .btn:hover { background: var(--green); }
+}
+
+/* ── Rozvržení ────────────────────────────────── */
+main { max-width: var(--max); margin: 0 auto; padding: 128px 16px 0; }
+.narrow { max-width: 760px; margin-left: auto; margin-right: auto; }
+.section { margin-top: 72px; }
+.panel { border-radius: 36px; padding: clamp(24px, 4vw, 44px); }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card { border-radius: 32px; padding: 26px; }
+.card .num { width: 34px; height: 34px; border-radius: 17px; background: var(--green); color: #fff; display: grid; place-items: center; font-weight: 600; margin-bottom: 14px; }
+.card p { margin-top: 6px; color: var(--text2); }
+.steps { display: grid; gap: 18px; }
+.step { display: flex; gap: 14px; align-items: flex-start; }
+.step .num { flex: none; width: 34px; height: 34px; border-radius: 17px; background: var(--green); color: #fff; display: grid; place-items: center; font-weight: 600; }
+.step p { color: var(--text2); }
+.hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 16px; }
+.hero .btn-row { justify-content: center; margin-top: 8px; }
+.cta { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.cta .btn-row { justify-content: center; margin-top: 6px; }
+.muted { color: var(--text2); }
+.center-text { text-align: center; }
+
+/* ── Článek blogu ─────────────────────────────── */
+.article { border-radius: 38px; padding: clamp(24px, 5vw, 56px); }
+.back-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; text-decoration: none; margin-bottom: 20px; min-height: 44px; }
+.article-tag { font-weight: 600; color: #2c4033; margin-bottom: 8px; }
+.article-meta { color: var(--text2); font-size: 15px; margin: 12px 0 32px; }
+.article-body { font-size: 18px; line-height: 1.75; }
+.article-body p { margin: 0 0 20px; }
+.article-body h2 { font-size: clamp(26px, 3.4vw, 32px); margin: 40px 0 14px; }
+.article-body ul, .article-body ol { margin: 0 0 24px; padding-left: 0; list-style: none; }
+.article-body li { padding: 10px 0 10px 22px; border-bottom: 1px solid var(--line); position: relative; }
+.article-body li::before { content: '–'; position: absolute; left: 0; color: var(--green); }
+.article-body strong { font-weight: 600; }
+.article-highlight {
+  margin: 32px 0; padding: 20px 24px; border-radius: 26px; background: rgba(255,255,255,.55);
+  font-family: 'Newsreader', Georgia, serif; font-size: 22px; line-height: 1.4; font-style: italic;
+}
+.article-cta { margin-top: 48px; border-radius: 32px; padding: 32px 24px; text-align: center; background: rgba(255,255,255,.5); }
+.article-cta p { margin-bottom: 18px; }
+.article-body table { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 16px; }
+.article-body th, .article-body td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+
+/* Příběhy fotografů */
+.story-card { margin: 0 0 24px; padding: 24px; border-radius: 28px; background: rgba(255,255,255,.45); }
+.story-card .story-name { font-size: 15px; color: var(--text2); margin-bottom: 6px; }
+.story-card h3 { margin-bottom: 12px; }
+.story-card p:last-child { margin-bottom: 0; }
+.contact-email { font-size: clamp(28px, 5vw, 40px); }
+.line { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+
+/* ── Blog: seznam ─────────────────────────────── */
+.blog-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.blog-card { border-radius: 32px; padding: 26px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+.blog-card:hover { transform: translateY(-3px); }
+.blog-card .tag { font-weight: 600; color: #2c4033; font-size: 14px; }
+.blog-card h2 { font-size: 26px; }
+.blog-card p { color: var(--text2); font-size: 16px; }
+.blog-card .meta { margin-top: auto; padding-top: 8px; font-size: 14px; color: var(--text2); }
+
+/* ── FAQ ──────────────────────────────────────── */
+.faq { display: grid; gap: 12px; }
+.faq details { border-radius: 28px; padding: 0 24px; }
+.faq summary { cursor: pointer; list-style: none; font-weight: 600; font-size: 18px; padding: 20px 36px 20px 0; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 15px; background: rgba(255,255,255,.7); display: grid; place-items: center; font-weight: 500; }
+.faq details[open] summary::after { content: '−'; background: var(--green); color: #fff; }
+.faq details p { padding-bottom: 20px; color: var(--text2); }
+.faq h2 { margin: 32px 0 4px 6px; font-size: 28px; }
+
+/* ── Kontakt ──────────────────────────────────── */
+.contact-row { display: flex; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.contact-row:last-child { border-bottom: 0; }
+.contact-row .ico { width: 46px; height: 46px; border-radius: 23px; background: rgba(255,255,255,.7); display: grid; place-items: center; flex: none; }
+
+/* ── Jednoduchá karta (obnova hesla) ──────────── */
+body.center { display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+.card-narrow { border-radius: 38px; padding: 40px 28px; max-width: 420px; width: 100%; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.card-narrow .logo { font-family: 'Newsreader', Georgia, serif; font-size: 34px; text-decoration: none; }
+.card-narrow h1 { font-size: 32px; }
+
+/* ── Patička ──────────────────────────────────── */
+.site-footer { max-width: var(--max); margin: 0 auto; padding: 112px 16px 56px; display: flex; flex-direction: column; gap: 24px; }
+.site-footer .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 32px; }
+.site-footer .brand { font-family: 'Newsreader', Georgia, serif; font-size: 27px; text-decoration: none; }
+.site-footer .links { display: flex; flex-wrap: wrap; gap: 12px 26px; font-weight: 500; font-size: 15px; }
+.site-footer .links a { text-decoration: none; }
+.site-footer .links a:hover { color: var(--green); }
+.site-footer .operator { font-size: 14px; line-height: 1.5; color: #4c5a50; }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  main { padding-top: 104px; }
+  .section { margin-top: 48px; }
+  .site-footer { padding-top: 72px; padding-bottom: 40px; }
+  .btn-row .btn, .btn-row .btn-secondary { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .btn-secondary, .blog-card { transition: none; }
+}
