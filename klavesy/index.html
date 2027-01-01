@@ -57,12 +57,12 @@ h1,h2,p{margin:0}
 .stars{display:inline-flex;gap:2px;vertical-align:-2px;margin-right:6px}
 </style>
 <style>
-/* ---------- Příšerka Brumla: nálada je v data-m ---------- */
-.pri{display:block;overflow:visible;width:100%;height:auto}.pri :is(.all,.an,.ey,.pu,.ar,.al,.no>*,.zz>*){transform-box:fill-box}
+/* ---------- Jednorožec Třpytka: nálada je v data-m ---------- */
+.pri{display:block;overflow:visible;width:100%;height:auto}.pri :is(.all,.an,.ey,.pu,.ar,.al,.gl,.no>*,.zz>*){transform-box:fill-box}
 .pri .all{transform-origin:50% 100%;animation:pBr 2.6s ease-in-out infinite}
-.pri .an{transform-origin:50% 100%;animation:pSw 2.2s ease-in-out infinite}.pri .an+.an{animation-delay:-.9s}
+.pri .an{transform-origin:0 0;animation:pSw 2.2s ease-in-out infinite}.pri .gl{transform-origin:50% 50%;animation:pGl 2.3s ease-in-out infinite}[data-m=wow] .gl,[data-m=happy] .gl{animation-duration:.8s}
 .pri .ey{transform-origin:50% 50%;animation:pBl 4.6s infinite}.pri .pu{transition:transform .25s;transform:translate(var(--lx,0),var(--ly,0))}
-.pri .ar{transform-origin:0 0}.pri .al{transform-origin:100% 0}
+.pri .ar,.pri .al{transform-origin:50% 20%}
 .pri .mo,.pri .zz,.pri .no{display:none}.pri .mo.a{display:block}
 [data-m=happy] .mo.a,[data-m=wow] .mo.a,[data-m=dance] .mo.a,[data-m=oops] .mo.a,[data-m=sleep] .mo.a{display:none}
 [data-m=happy] .mo.b,[data-m=wow] .mo.b,[data-m=dance] .mo.b,[data-m=oops] .mo.c,[data-m=sleep] .mo.d{display:block}
@@ -70,7 +70,7 @@ h1,h2,p{margin:0}
 [data-m=wow] .all{animation:pJoy .5s ease-in-out infinite}[data-m=wow] .no,[data-m=dance] .no{display:block}[data-m=wow] .ar{animation:pUp .25s ease-in-out infinite alternate}[data-m=wow] .al{animation:pUpL .25s ease-in-out infinite alternate}
 [data-m=dance] .all{animation:pDan var(--bt,1s) ease-in-out infinite}
 [data-m=oops] .all{animation:pOop .3s ease-in-out 2}
-[data-m=hi] .ar{animation:pUp .3s ease-in-out infinite alternate}
+[data-m=hi] .al{animation:pUp .3s ease-in-out infinite alternate}
 .pri .sl{display:none}[data-m=sleep] .sl,[data-m=sleep] .zz{display:block}[data-m=sleep] .ey{display:none}[data-m=sleep] .all{animation-duration:4s}
 .pri .no>*{animation:pNo 1.5s ease-out infinite;opacity:0}.pri .no>*:nth-child(2){animation-delay:.5s}.pri .no>*:nth-child(3){animation-delay:1s}
 .pri .zz>*{animation:pNo 2.8s ease-out infinite;opacity:0}.pri .zz>*:nth-child(2){animation-delay:1.3s}
@@ -81,12 +81,13 @@ h1,h2,p{margin:0}
 @keyframes pJoy{0%,100%{transform:scale(1.07,.92)}50%{transform:translateY(-20px) rotate(5deg)}}
 @keyframes pDan{0%,50%,100%{transform:scale(1.05,.94)}25%{transform:translateY(-5px) rotate(-7deg)}75%{transform:translateY(-5px) rotate(7deg)}}
 @keyframes pOop{25%{transform:translateX(-5px) rotate(-3deg)}75%{transform:translateX(5px) rotate(3deg)}}
-@keyframes pUp{from{transform:rotate(-75deg)}to{transform:rotate(-115deg)}}
-@keyframes pUpL{from{transform:rotate(75deg)}to{transform:rotate(115deg)}}
+@keyframes pUp{from{transform:rotate(48deg)}to{transform:rotate(82deg)}}
+@keyframes pGl{0%,100%{transform:scale(.25) rotate(0);opacity:.2}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
+@keyframes pUpL{from{transform:rotate(85deg)}to{transform:rotate(50deg)}}
 @keyframes pNo{0%{transform:translateY(8px);opacity:0}25%{opacity:1}100%{transform:translateY(-26px);opacity:0}}
 :root[data-pri="0"] :is(#pri,#bru,#bub,.prr){display:none!important}
 #stage{position:relative;padding-top:88px;margin-top:14px}#stage #pic{margin-top:0}:root[data-pri="0"] #stage{padding-top:10px}
-#bru{position:absolute;right:20px;top:-4px;width:96px;min-height:0;padding:0;background:none;z-index:1;-webkit-tap-highlight-color:transparent}
+#bru{position:absolute;right:16px;top:-14px;width:106px;min-height:0;padding:0;background:none;z-index:1;-webkit-tap-highlight-color:transparent}
 #bub{position:absolute;right:134px;left:0;margin-left:auto;width:fit-content;top:12px;border-radius:22px;padding:10px 16px;background:#fffaf5;color:var(--ink);font-size:16px;line-height:1.25;font-weight:500}
 #bub::after{content:"";position:absolute;right:-7px;top:50%;width:16px;height:16px;background:inherit;transform:translateY(-50%) rotate(45deg);border-radius:3px}
 #pri{position:absolute;pointer-events:none;width:64px;left:50%;top:calc(var(--T,160px) + 20px);margin-left:-32px}
@@ -103,7 +104,7 @@ h1,h2,p{margin:0}
 <h1>Klávesy</h1>
 <p>Polož iPhone na pultík, vyber melodii a hraj noty, které padají.</p>
 <div class="row2"><button id="go" class="glass"></button><button id="stat" class="glass">Pokrok</button><button id="fr" class="glass">Volné hraní</button><button class="glass" id="fs1" hidden>Celá obrazovka</button></div>
-<div id="stage"><div id="bub" role="status"></div><button id="bru" aria-label="Příšerka Brumla" data-m="hi"></button><svg id="pic" viewBox="0 0 700 150" aria-hidden="true"></svg></div>
+<div id="stage"><div id="bub" role="status"></div><button id="bru" aria-label="Jednorožec Třpytka" data-m="hi"></button><svg id="pic" viewBox="0 0 700 150" aria-hidden="true"></svg></div>
 </div></div>
 <section id="les" class="glass">
 <style>
@@ -924,7 +925,7 @@ $('hand').onclick=()=>{st.hand={r:'l',l:'b',b:'r'}[st.hand];save();load();ui();s
 $('halt').onclick=()=>load();
 const play=()=>{load();if(loopOn())lp={s:'wait',v:.6};begin(lp?'wait':mode())};
 $('start').onclick=play;
-const OPT0=[['loop','Smyčka se zrychlováním','Opakuje vybranou část. Po čistém zahrání přidá tempo.'],['acc','Druhou ruku hraje aplikace','Ty hraješ jednu, aplikace druhou. S mikrofonem si vezmi sluchátka, s kabelem je nepotřebuješ.'],['pr','Čísla prstů','Na padajících notách bude místo názvu klávesy číslo prstu. 1 je palec, 5 malíček.'],['pri','Příšerka Brumla','Tancuje, raduje se s tebou a kouká, kterou klávesu hledáš.'],['osn','Noty v osnově','Nad padajícími notami běží i notový zápis.']];
+const OPT0=[['loop','Smyčka se zrychlováním','Opakuje vybranou část. Po čistém zahrání přidá tempo.'],['acc','Druhou ruku hraje aplikace','Ty hraješ jednu, aplikace druhou. S mikrofonem si vezmi sluchátka, s kabelem je nepotřebuješ.'],['pr','Čísla prstů','Na padajících notách bude místo názvu klávesy číslo prstu. 1 je palec, 5 malíček.'],['pri','Jednorožec Třpytka','Tancuje, raduje se s tebou a kouká, kterou klávesu hledáš.'],['osn','Noty v osnově','Nad padajícími notami běží i notový zápis.']];
 function opts(){const o=k=>k=='loop'?loopOn():st[k],OPT=[...OPT0,...(song.bk?.length?[['bk','Doprovod z MIDI','V ukázce a v tempu hraje basa a akordy z původního souboru.']]:[]),...(md.o?[['mo','Zvuk z kláves','Ukázky, doprovod a metronom hrají z reproduktorů kláves.']]:[])];$('opts').firstElementChild.innerHTML='<h2>Možnosti</h2>'+OPT.map(x=>`<button data-o="${x[0]}" aria-pressed="${!!o(x[0])}"><span>${x[1]}<small>${x[2]}</small></span><u></u></button>`).join('')+(md.n?'':'<button class="pl" data-o="conn">Připojit klávesy</button>')+'<button class="main" data-o="">Hotovo</button>';$('opts').hidden=false}
 $('opt').onclick=()=>{if(!$('opts').hidden){$('opts').hidden=true;return}load();opts()};
 $('opts').onclick=e=>{const b=e.target.closest('[data-o]'),k=b?.dataset.o;if(!b){if(e.target==$('opts'))$('opts').hidden=true;return}if(!k){$('opts').hidden=true;return}
@@ -977,7 +978,7 @@ function finish(){const demo=run=='demo',md2=md,mr=run;if(demo){load();return}
   if(mr=='wait'&&s==3&&part<0)b.push(['Zkusit v tempu',()=>{st.mode='time';save();load();ui()}]);
   if(part<0&&s>1&&next)b.push(['Další: '+esc(next.t),()=>location.hash=next.id])}
  b.push(['Hrát znovu',play]);
- $('res').firstElementChild.innerHTML=`<div class="prr" data-m="${s==3?'wow':s==2?'happy':''}">${brumla()}</div>`+stars(s,40)+`<h2>${won?'Zvládáš to v plném tempu':cs&&cs.i+1>=lesson().s.length?'Dnešní lekce je hotová':s==3?'Výborně':s==2?'Jde to':'První pokus je za tebou'}</h2><p>${ok} z ${notes.length} tónů ${mr=='wait'?'napoprvé':'ve správný čas'}.${md2.n?' Nejvyšší C pokračuje, nejnižší C hraje znovu.':''}</p>`+b.map((x,i)=>`<button class="${i?'':'main'}">${x[0]}</button>`).join('');
+ $('res').firstElementChild.innerHTML=`<div class="prr" data-m="${s==3?'wow':s==2?'happy':''}">${trpytka()}</div>`+stars(s,40)+`<h2>${won?'Zvládáš to v plném tempu':cs&&cs.i+1>=lesson().s.length?'Dnešní lekce je hotová':s==3?'Výborně':s==2?'Jde to':'První pokus je za tebou'}</h2><p>${ok} z ${notes.length} tónů ${mr=='wait'?'napoprvé':'ve správný čas'}.${md2.n?' Nejvyšší C pokračuje, nejnižší C hraje znovu.':''}</p>`+b.map((x,i)=>`<button class="${i?'':'main'}">${x[0]}</button>`).join('');
  $('res').querySelectorAll('button').forEach((x,i)=>x.onclick=b[i][1]);$('res').hidden=false}
 
 /* ---------- Plátno ---------- */
@@ -1051,26 +1052,32 @@ const at=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r
 cv.addEventListener('pointerdown',e=>{const m=at(e);if(m==null)return;e.preventDefault();sound(m,.5);noteOn(m,'touch')});
 const PCK={a:60,w:61,s:62,e:63,d:64,f:65,t:66,g:67,z:68,y:68,h:69,u:70,j:71,k:72,o:73,l:74,p:75};
 addEventListener('keydown',e=>{const m=PCK[e.key];if($('play').hidden||m==null||e.repeat||e.metaKey||e.ctrlKey)return;sound(m,.5);noteOn(m,'touch')});
-/* ---------- Příšerka Brumla ---------- */
-let pid=0;const brumla=()=>{const g='br'+ ++pid,n=(x,y,c)=>`<g fill="${c}"><ellipse cx="${x}" cy="${y}" rx="5" ry="4"/><path d="M${x+3} ${y}V${y-15}q7 2 6 9q-2-4-3-4V${y}z"/></g>`;
-return `<svg class="pri" viewBox="0 0 120 126" aria-hidden="true"><defs><linearGradient id="${g}" x2="0" y2="1"><stop stop-color="#a4f3d2"/><stop offset="1" stop-color="#45bd98"/></linearGradient></defs>
-<ellipse cx="60" cy="122" rx="34" ry="4" fill="#0003"/>
-<g class="all"><g fill="#2f9d7e"><ellipse cx="43" cy="117" rx="13" ry="7"/><ellipse cx="77" cy="117" rx="13" ry="7"/></g>
-<g class="an"><path d="M43 42Q40 24 30 17" fill="none" stroke="#2f9d7e" stroke-width="4" stroke-linecap="round"/><ellipse cx="27" cy="16" rx="8" ry="6.500" fill="#ff8a73" transform="rotate(-20 27 16)"/></g>
-<g class="an"><path d="M77 42Q80 24 91 15" fill="none" stroke="#2f9d7e" stroke-width="4" stroke-linecap="round"/><ellipse cx="94" cy="14" rx="8" ry="6.500" fill="#ffd02e" transform="rotate(20 94 14)"/></g>
-<path class="al" d="M23 80Q11 85 11 96" fill="none" stroke="#45bd98" stroke-width="11" stroke-linecap="round"/><path class="ar" d="M97 80Q109 85 109 96" fill="none" stroke="#45bd98" stroke-width="11" stroke-linecap="round"/>
-<path d="M60 32C63 32 65 31 67 26Q71 29 71 34C90 39 101 58 102 78Q106 82 102 86C100 108 84 117 60 117S20 108 18 86Q14 82 18 78C19 58 30 39 48 34Q48 27 52 24Q55 32 60 32Z" fill="url(#${g})"/>
-<ellipse cx="60" cy="103" rx="25" ry="12" fill="#e9fff5" opacity=".75"/><path d="M28 62Q33 47 45 41" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="4" stroke-linecap="round"/>
-<g class="ey"><circle cx="44" cy="65" r="14" fill="#fff"/><circle cx="76" cy="64" r="16" fill="#fff"/><g class="pu"><circle cx="46" cy="67" r="7.500" fill="#26191c"/><circle cx="74" cy="66" r="8.500" fill="#26191c"/><circle cx="48.500" cy="64" r="2.600" fill="#fff"/><circle cx="77" cy="63" r="3" fill="#fff"/></g></g>
-<path class="sl" d="M33 66Q44 76 55 66M64 66Q76 77 88 66" fill="none" stroke="#1d5f4c" stroke-width="3.500" stroke-linecap="round"/>
-<g fill="#ff9c93" opacity=".8"><ellipse cx="29" cy="84" rx="6.500" ry="4"/><ellipse cx="92" cy="85" rx="6.500" ry="4"/></g>
-<g class="mo a"><path d="M49 85Q60 95 71 85" fill="none" stroke="#1d5f4c" stroke-width="3.500" stroke-linecap="round"/><path d="M62 90l3.500 5.500 3-7z" fill="#fff"/></g>
-<g class="mo b"><path d="M47 84H73Q72 101 60 101T47 84Z" fill="#7a1f33"/><path d="M52 97Q60 90 68 97Q64 101 60 101T52 97Z" fill="#ff8a8a"/><path d="M52 84h6l-3 5zM63 84h6l-3 5z" fill="#fff"/></g>
-<path class="mo c" d="M49 91q3.700-5 7.400 0t7.400 0t7.400 0" fill="none" stroke="#1d5f4c" stroke-width="3.500" stroke-linecap="round"/>
-<ellipse class="mo d" cx="60" cy="89" rx="4" ry="5" fill="#1d5f4c"/></g>
-<g class="no">${n(8,44,'#ffd02e')}${n(106,40,'#ff8a73')}${n(54,10,'#fff')}</g>
-<g class="zz" fill="#fff" font-family="Outfit,sans-serif" font-weight="700"><text x="92" y="38" font-size="20">z</text><text x="106" y="24" font-size="15">z</text></g></svg>`};
-const PR=$('pri'),BR=$('bru');PR.innerHTML=brumla();BR.innerHTML=brumla();
+/* ---------- Jednorožec Třpytka ---------- */
+let pid=0;const trpytka=()=>{const g='br'+ ++pid,n=(x,y,c)=>`<g fill="${c}"><ellipse cx="${x}" cy="${y}" rx="5" ry="4"/><path d="M${x+3} ${y}V${y-15}q7 2 6 9q-2-4-3-4V${y}z"/></g>`;
+return `<svg class="pri" viewBox="0 0 120 126" aria-hidden="true"><defs><linearGradient id="${g}" x2="0" y2="1"><stop stop-color="#fbe6c2"/><stop offset="1" stop-color="#e5bf8b"/></linearGradient><linearGradient id="${g}m" x2="1" y2="1"><stop stop-color="#fffaf3"/><stop offset=".55" stop-color="#ffe3ea"/><stop offset="1" stop-color="#f6b9d3"/></linearGradient><linearGradient id="${g}h" x2="0" y2="1"><stop stop-color="#ffc9dc"/><stop offset="1" stop-color="#f0749f"/></linearGradient></defs>
+<ellipse cx="68" cy="122" rx="36" ry="4" fill="#0003"/>
+<g class="all"><g class="an ta"><path d="M92 80C106 70 118 82 114 96C112 104 120 108 115 117C108 122 102 116 103 108C96 108 92 98 92 80Z" fill="url(#${g}m)"/><path d="M98 84Q108 86 107 98Q106 106 110 112" fill="none" stroke="#f3a6c4" stroke-width="2" stroke-linecap="round"/></g>
+<g><rect x="66" y="94" width="12" height="26" rx="6" fill="#d3aa76"/><path d="M66 108h12v6a6 6 0 0 1-6 6a6 6 0 0 1-6-6z" fill="#fff"/><path d="M65.5 114h13v1.500q0 5.500-5.500 5.500h-2q-5.500 0-5.500-5.500z" fill="#5fbfe6"/></g><g><rect x="90" y="92" width="12" height="28" rx="6" fill="#d3aa76"/><path d="M90 108h12v6a6 6 0 0 1-6 6a6 6 0 0 1-6-6z" fill="#fff"/><path d="M89.5 114h13v1.500q0 5.500-5.500 5.500h-2q-5.500 0-5.500-5.500z" fill="#5fbfe6"/></g>
+<path d="M44 92C44 76 58 70 74 71C92 70 102 80 101 92C100 106 88 110 72 110C54 110 44 106 44 92Z" fill="url(#${g})"/>
+<path d="M87.0 80.5L89.9 86.0L96.0 87.1L91.7 91.5L92.6 97.7L87.0 94.9L81.4 97.7L82.3 91.5L78.0 87.1L84.1 86.0Z" fill="#3f7fe0" stroke="#3f7fe0" stroke-width="3" stroke-linejoin="round"/><path d="M87.0 85.4L88.4 88.1L91.4 88.6L89.3 90.7L89.7 93.7L87.0 92.4L84.3 93.7L84.7 90.7L82.6 88.6L85.6 88.1Z" fill="#a9d4ff" stroke="#a9d4ff" stroke-width="1.5" stroke-linejoin="round"/>
+<g><rect x="80" y="96" width="12" height="24" rx="6" fill="#ecc997"/><path d="M80 108h12v6a6 6 0 0 1-6 6a6 6 0 0 1-6-6z" fill="#fff"/><path d="M79.5 114h13v1.500q0 5.500-5.500 5.500h-2q-5.500 0-5.500-5.500z" fill="#5fbfe6"/></g><g class="ar"><g><rect x="56" y="96" width="12" height="24" rx="6" fill="#ecc997"/><path d="M56 108h12v6a6 6 0 0 1-6 6a6 6 0 0 1-6-6z" fill="#fff"/><path d="M55.5 114h13v1.500q0 5.500-5.500 5.500h-2q-5.500 0-5.500-5.500z" fill="#5fbfe6"/></g></g><g class="al"><g><rect x="42" y="94" width="12" height="26" rx="6" fill="#f3d4a5"/><path d="M42 108h12v6a6 6 0 0 1-6 6a6 6 0 0 1-6-6z" fill="#fff"/><path d="M41.5 114h13v1.500q0 5.500-5.500 5.500h-2q-5.500 0-5.500-5.500z" fill="#5fbfe6"/></g></g>
+<path d="M56 24C76 22 86 36 84 48C92 54 90 64 86 68C90 78 82 88 72 86C64 84 62 76 62 70Z" fill="url(#${g}m)"/><path d="M74 34Q80 46 76 56Q82 66 76 78" fill="none" stroke="#f3a6c4" stroke-width="2" stroke-linecap="round"/>
+<path d="M22 38Q14 22 21 14Q33 20 35 32ZM60 31Q63 17 74 14Q79 26 70 40Z" fill="#e5bf8b"/><path d="M24 33Q20 24 22.500 19Q29 24 31 31ZM64 31Q67 22 72.500 19Q74 26 69 34Z" fill="#ffb3c4"/>
+<path d="M45 27C64 27 77 40 77 57C77 76 64 89 45 89S13 76 13 57C13 40 26 27 45 27Z" fill="url(#${g})"/>
+<path d="M45 30C51 38 52 54 50 68H40C38 54 39 38 45 30Z" fill="#fff8ec" opacity=".85"/><ellipse cx="45" cy="77" rx="21" ry="12.500" fill="#f4dfdc"/>
+<path d="M38 31L42 1Q43-1 44.500 1L53 31Q45 36 38 31Z" fill="url(#${g}h)"/><path d="M39.300 24Q45 27 51 22M40.500 16Q44.500 18.500 48.600 14M41.500 8.500Q44 10 46.300 7" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<path d="M44 29C34 24 20 30 17 46C22 42 27 43 30 41C31 44 30 46 29 49C37 46 42 39 44 29ZM46 29C55 24 68 30 73 43C67 41 62 42 59 40C58 43 59 45 60 48C52 45 48 38 46 29Z" fill="url(#${g}m)"/>
+<g class="ey"><g class="pu"><ellipse cx="28" cy="60" rx="7.500" ry="9.500" fill="#33202b"/><ellipse cx="62" cy="60" rx="7.500" ry="9.500" fill="#33202b"/><ellipse cx="28" cy="65" rx="4.500" ry="3.500" fill="#7d5a78"/><ellipse cx="62" cy="65" rx="4.500" ry="3.500" fill="#7d5a78"/><circle cx="30.500" cy="56" r="3.200" fill="#fff"/><circle cx="64.500" cy="56" r="3.200" fill="#fff"/><circle cx="25.500" cy="62" r="1.500" fill="#fff"/><circle cx="59.500" cy="62" r="1.500" fill="#fff"/><path d="M21 55l-4.500-3M20.500 59l-5-.5M69 55l4.500-3M69.500 59l5-.5" stroke="#33202b" stroke-width="2.200" stroke-linecap="round"/></g></g>
+<path class="sl" d="M20 60Q28 69 36 60M54 60Q62 69 70 60" fill="none" stroke="#33202b" stroke-width="3" stroke-linecap="round"/>
+<g fill="#ff8fab" opacity=".65"><ellipse cx="20" cy="73" rx="6" ry="4"/><ellipse cx="70" cy="73" rx="6" ry="4"/></g>
+<g fill="#b98a90"><ellipse cx="38" cy="73" rx="1.800" ry="1.400"/><ellipse cx="52" cy="73" rx="1.800" ry="1.400"/></g>
+<path class="mo a" d="M37 78Q41 83 45 79Q49 83 53 78" fill="none" stroke="#7a3f4f" stroke-width="2.600" stroke-linecap="round"/>
+<g class="mo b"><path d="M36 77H54Q53 88 45 88T36 77Z" fill="#8a2f48"/><path d="M39 85Q45 80 51 85Q48.500 88 45 88T39 85Z" fill="#ff9aab"/></g>
+<path class="mo c" d="M37 81q2.700-3.500 5.400 0t5.400 0t5.400 0" fill="none" stroke="#7a3f4f" stroke-width="2.600" stroke-linecap="round"/>
+<ellipse class="mo d" cx="45" cy="81" rx="3" ry="3.600" fill="#8a2f48"/><circle class="gl" style="animation-delay:-0.3s" cx="53" cy="82" r="1.3" fill="#fff"/><circle class="gl" style="animation-delay:-1.2s" cx="64" cy="76" r="1.5" fill="#ff9cc4"/><circle class="gl" style="animation-delay:-0.8s" cx="72" cy="90" r="1.4" fill="#fff"/><circle class="gl" style="animation-delay:-1.9s" cx="77" cy="84" r="1.2" fill="#ffb400"/><circle class="gl" style="animation-delay:-0.1s" cx="70" cy="101" r="1.5" fill="#ff9cc4"/><circle class="gl" style="animation-delay:-1.5s" cx="94" cy="78" r="1.4" fill="#fff"/><circle class="gl" style="animation-delay:-0.6s" cx="97" cy="100" r="1.3" fill="#ffb400"/><circle class="gl" style="animation-delay:-2.0s" cx="62" cy="90" r="1.2" fill="#ffb400"/><circle class="gl" style="animation-delay:-0.4s" cx="68" cy="30" r="1.5" fill="#ffb400"/><circle class="gl" style="animation-delay:-1.4s" cx="81" cy="46" r="1.5" fill="#8fd3ff"/><circle class="gl" style="animation-delay:-0.9s" cx="72" cy="66" r="1.4" fill="#ffb400"/><circle class="gl" style="animation-delay:-2.1s" cx="86" cy="62" r="1.4" fill="#fff"/><circle class="gl" style="animation-delay:-0.2s" cx="79" cy="79" r="1.3" fill="#8fd3ff"/><circle class="gl" style="animation-delay:-1.7s" cx="106" cy="88" r="1.5" fill="#ffb400"/><circle class="gl" style="animation-delay:-0.5s" cx="112" cy="100" r="1.5" fill="#fff"/><circle class="gl" style="animation-delay:-1.1s" cx="106" cy="104" r="1.3" fill="#8fd3ff"/><circle class="gl" style="animation-delay:-0.7s" cx="36" cy="36" r="1.4" fill="#ffb400"/><circle class="gl" style="animation-delay:-1.8s" cx="56" cy="38" r="1.4" fill="#8fd3ff"/><circle class="gl" style="animation-delay:-1.0s" cx="18" cy="50" r="1.3" fill="#fff"/><circle class="gl" style="animation-delay:-0.3s" cx="16" cy="64" r="1.2" fill="#ffb400"/><circle class="gl" style="animation-delay:-1.6s" cx="73" cy="68" r="1.2" fill="#fff"/><circle class="gl" style="animation-delay:-0.9s" cx="34" cy="82" r="1.2" fill="#fff"/><circle class="gl" style="animation-delay:-2.2s" cx="45" cy="46" r="1.3" fill="#ffb400"/><path class="gl" style="animation-delay:-0.2s" fill="#fff" d="M98 72.6Q99.2 76.8 103.4 78Q99.2 79.2 98 83.4Q96.8 79.2 92.6 78Q96.8 76.8 98 72.6Z"/><path class="gl" style="animation-delay:-1.1s" fill="#fff" d="M70 75.68Q71.0 79.0 74.32 80Q71.0 81.0 70 84.32Q69.0 81.0 65.68 80Q69.0 79.0 70 75.68Z"/><path class="gl" style="animation-delay:-0.7s" fill="#fff" d="M104 91.925Q105.3 96.7 110.075 98Q105.3 99.3 104 104.075Q102.7 99.3 97.925 98Q102.7 96.7 104 91.925Z"/><path class="gl" style="animation-delay:-1.6s" fill="#fff" d="M110 105.95Q110.9 109.1 114.05 110Q110.9 110.9 110 114.05Q109.1 110.9 105.95 110Q109.1 109.1 110 105.95Z"/><path class="gl" style="animation-delay:-1.9s" fill="#fff" d="M80 52.33Q81.2 56.8 85.67 58Q81.2 59.2 80 63.67Q78.8 59.2 74.33 58Q78.8 56.8 80 52.33Z"/><path class="gl" style="animation-delay:-0.5s" fill="#fff" d="M78 35.41Q79.0 39.0 82.59 40Q79.0 41.0 78 44.59Q77.0 41.0 73.41 40Q77.0 39.0 78 35.41Z"/><path class="gl" style="animation-delay:-1.3s" fill="#fff" d="M84 67.95Q84.9 71.1 88.05 72Q84.9 72.9 84 76.05Q83.1 72.9 79.95 72Q83.1 71.1 84 67.95Z"/><path class="gl" style="animation-delay:-0.9s" fill="#fff" d="M62 94.49Q62.8 97.2 65.51 98Q62.8 98.8 62 101.51Q61.2 98.8 58.49 98Q61.2 97.2 62 94.49Z"/><path class="gl" style="animation-delay:-1.7s" fill="#fff" d="M28 33.95Q28.9 37.1 32.05 38Q28.9 38.9 28 42.05Q27.1 38.9 23.95 38Q27.1 37.1 28 33.95Z"/><path class="gl" style="animation-delay:-0.1s" fill="#fff" d="M58 26.95Q58.9 30.1 62.05 31Q58.9 31.9 58 35.05Q57.1 31.9 53.95 31Q57.1 30.1 58 26.95Z"/><path class="gl" style="animation-delay:-2.1s" fill="#fff" d="M92 88.22Q92.8 91.2 95.78 92Q92.8 92.8 92 95.78Q91.2 92.8 88.22 92Q91.2 91.2 92 88.22Z"/><path class="gl" style="animation-delay:-0.4s" fill="#ffe27a" d="M8 27.925Q9.3 32.7 14.075 34Q9.3 35.3 8 40.075Q6.7 35.3 1.9249999999999998 34Q6.7 32.7 8 27.925Z"/><path class="gl" style="animation-delay:-1.4s" fill="#ffe27a" d="M99 33.25Q100.5 38.5 105.75 40Q100.5 41.5 99 46.75Q97.5 41.5 92.25 40Q97.5 38.5 99 33.25Z"/><path class="gl" style="animation-delay:-1.0s" fill="#ffc4dc" d="M12 86.6Q13.2 90.8 17.4 92Q13.2 93.2 12 97.4Q10.8 93.2 6.6 92Q10.8 90.8 12 86.6Z"/><path class="gl" style="animation-delay:-0.6s" fill="#bfe9ff" d="M114 58.6Q115.2 62.8 119.4 64Q115.2 65.2 114 69.4Q112.8 65.2 108.6 64Q112.8 62.8 114 58.6Z"/><path class="gl" style="animation-delay:-2.0s" fill="#bfe9ff" d="M22 9.14Q23.1 12.9 26.86 14Q23.1 15.1 22 18.86Q20.9 15.1 17.14 14Q20.9 12.9 22 9.14Z"/><path class="gl" style="animation-delay:-1.2s" fill="#ffc4dc" d="M74 6.6Q75.2 10.8 79.4 12Q75.2 13.2 74 17.4Q72.8 13.2 68.6 12Q72.8 10.8 74 6.6Z"/></g>
+<g class="no">${n(6,50,'#ffd02e')}${n(104,42,'#ff8fb5')}${n(70,8,'#fff')}</g>
+<g class="zz" fill="#fff" font-family="Outfit,sans-serif" font-weight="700"><text x="84" y="34" font-size="20">z</text><text x="98" y="20" font-size="15">z</text></g></svg>`};
+const PR=$('pri'),BR=$('bru');PR.innerHTML=trpytka();BR.innerHTML=trpytka();
 let prT=0,streak=0,stT=0,buT,buI=0;
 const look=(e,x,y)=>{e.style.setProperty('--lx',x+'px');e.style.setProperty('--ly',y+'px')};
 const mood=(m,ms=0)=>{prT=ms?performance.now()+ms:0;if(PR.dataset.m!=m||m=='happy'&&!still){PR.dataset.m='';void PR.offsetWidth;PR.dataset.m=m}};
@@ -1084,7 +1091,7 @@ function prStep(now){if(!st.pri||now<prT)return;let m='';if(run=='demo'||run=='t
  const n=run&&run!='demo'&&cur()[0],k=n&&R.k[n.m];if(k){const a=PR.offsetLeft+PR.offsetWidth/2,x=Math.max(-5,Math.min(5,Math.round((k.x+k.w/2-a)/40)));if(PR._x!=x){PR._x=x;look(PR,x,4)}}else if(PR._x!=null){PR._x=null;look(PR,0,0)}}
 const BUB=['Hihi, to lechtá!','Nejradši mám noty. K svačině.','Zkus to nejdřív pomalu. Rychlost přijde sama.','Pět minut denně udělá divy.','Když se to nedaří, hraj jen jednu část.','Umím i tancovat. Pusť ukázku!'];
 function bubble(t){$('bub').textContent=t}
-function hello(){priUi();const m=Math.round((st.days[day()]||0)/60),h=new Date().getHours();clearTimeout(buT);BR.dataset.m='hi';buT=setTimeout(()=>BR.dataset.m='',2400);bubble(m>0?'Dneska už máme '+m+' min. Paráda!':!Object.keys(st.stars).length?'Ahoj, já jsem Brumla. Zahrajeme si?':h>=22||h<5?'Ještě jednu před spaním?':h<10?'Dobré ráno! Dáme si něco do not?':'Ahoj! Co si dneska zahrajeme?')}
+function hello(){priUi();const m=Math.round((st.days[day()]||0)/60),h=new Date().getHours();clearTimeout(buT);BR.dataset.m='hi';buT=setTimeout(()=>BR.dataset.m='',2400);bubble(m>0?'Dneska už máme '+m+' min. Paráda!':!Object.keys(st.stars).length?'Ahoj, já jsem Třpytka. Zahrajeme si?':h>=22||h<5?'Ještě jednu před spaním?':h<10?'Dobré ráno! Dáme si něco do not?':'Ahoj! Co si dneska zahrajeme?')}
 BR.onclick=()=>{clearTimeout(buT);BR.dataset.m='';void BR.offsetWidth;BR.dataset.m='wow';buT=setTimeout(()=>BR.dataset.m='',1500);bubble(BUB[buI++%BUB.length]);const a=[72,76,79,84][buI%4];tone(a,.12);setTimeout(()=>tone(a+4,.12),110);setTimeout(()=>tone(a+7,.2),220)};
 addEventListener('pointerdown',e=>{if($('home').hidden||e.target.closest('#bru'))return;const r=BR.getBoundingClientRect(),c=v=>Math.max(-5,Math.min(5,v/40));look(BR,c(e.clientX-r.left-r.width/2),c(e.clientY-r.top-r.height/2))});
 
