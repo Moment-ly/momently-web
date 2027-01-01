@@ -205,3 +205,9 @@ body.center { display: flex; align-items: center; justify-content: center; paddi
   html { scroll-behavior: auto; }
   .btn, .btn-secondary, .blog-card { transition: none; }
 }
+
+/* Mobil: odkazy v patičce a loga jdou pohodlně trefit prstem (aspoň 44 px) */
+@media (max-width: 1000px) {
+  .site-logo, .site-footer .brand, .site-footer .links a, .contact-email { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+  .site-footer .links { gap: 0 24px; }
+}
